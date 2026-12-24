@@ -1,0 +1,26 @@
+name: sync-index
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch html from cdn
+        run: curl -sSL "https://aka.doubaocdn.com/s/9ZDrXJEmOk" -o index.html
+      - name: Verify
+        run: |
+          ls -l index.html
+          head -c 200 index.html
+          grep -q "第 20 关" index.html
+      - name: Commit and push
+        run: |
+          git config user.name "doubao-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "题库更新：新增老师原卷 88 题（第 14-20 关，含多选题）" || echo no-change
+          git push origin HEAD:main

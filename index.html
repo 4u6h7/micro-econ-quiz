@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>微观经济学 · 闯关刷题</title>
+<style>
+:root{
+  --bg:#080c17; --bg2:#0f1730; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.10);
+  --txt:#eaf0ff; --dim:#93a1c4; --accent:#4f8dfd; --ok:#34d399; --no:#fb7185; --gold:#fbbf24;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#1b2a55 0%,transparent 60%),
+             radial-gradient(800px 500px at 100% 100%,#1a1533 0%,transparent 55%),
+             var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  min-height:100%;
+  overflow-x:hidden;
+}
+#app{max-width:600px;margin:0 auto;padding:18px 16px 40px;position:relative}
+.screen{display:none;animation:fade .28s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 首页 ---------- */
+.brand{text-align:center;margin:14px 0 6px}
+.brand h1{font-size:23px;margin:0 0 6px;letter-spacing:.5px;font-weight:800}
+.brand h1 span{background:linear-gradient(90deg,#6ea8ff,#a78bfa,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:0;color:var(--dim);font-size:12.5px;letter-spacing:.4px}
+.statbar{display:flex;gap:8px;margin:16px 0 14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:800;letter-spacing:.5px}
+.stat i{display:block;font-style:normal;font-size:11px;color:var(--dim);margin-top:2px}
+.sec-title{font-size:12.5px;color:var(--dim);letter-spacing:1px;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+
+.level{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;transition:.18s;position:relative;overflow:hidden}
+.level:active{transform:scale(.985)}
+.level.locked{opacity:.45;filter:saturate(.3)}
+.level .no{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;background:linear-gradient(135deg,#3b6fd4,#6d4fd4);box-shadow:0 6px 16px rgba(79,141,253,.28)}
+.level.done .no{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 16px rgba(52,211,153,.25)}
+.level .info{flex:1;min-width:0}
+.level .info b{display:block;font-size:14.5px;margin-bottom:3px}
+.level .info small{color:var(--dim);font-size:11.5px}
+.level .stars{font-size:13px;letter-spacing:2px;color:#3a4568}
+.level .stars .on{color:var(--gold);text-shadow:0 0 10px rgba(251,191,36,.5)}
+.level .go{color:var(--dim);font-size:18px}
+
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#4f8dfd,#7c5cf5);box-shadow:0 10px 24px rgba(79,141,253,.28);transition:.16s;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.btn.small{padding:10px;font-size:13px;border-radius:12px}
+
+/* ---------- 顶栏 ---------- */
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hud .back{width:36px;height:36px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--dim);flex:0 0 36px}
+.hud .meta{flex:1;min-width:0}
+.hud .meta b{font-size:13.5px;display:block}
+.hud .meta small{font-size:11px;color:var(--dim)}
+.hud .hp{font-size:15px;letter-spacing:1px;white-space:nowrap}
+.hud .hp .dead{filter:grayscale(1);opacity:.35}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--gold)}
+
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4f8dfd,#a78bfa);transition:width .3s ease}
+
+/* ---------- 题卡 ---------- */
+.qcard{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:14px;position:relative;overflow:hidden}
+.qcard .tag{display:inline-block;font-size:10.5px;color:#9fb6e8;background:rgba(79,141,253,.16);border:1px solid rgba(79,141,253,.28);padding:3px 8px;border-radius:99px;margin-bottom:10px;letter-spacing:.6px}
+.qcard .qtext{font-size:16.5px;line-height:1.72;font-weight:600;letter-spacing:.2px}
+.qcard.right{border-color:rgba(52,211,153,.55);box-shadow:0 0 0 1px rgba(52,211,153,.25),0 16px 40px rgba(52,211,153,.12)}
+.qcard.wrong{border-color:rgba(251,113,133,.55);box-shadow:0 0 0 1px rgba(251,113,133,.25),0 16px 40px rgba(251,113,133,.10);animation:shake .38s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--txt);font-size:14.5px;line-height:1.55;font-family:inherit;transition:.15s;width:100%}
+.opt:active{transform:scale(.99);background:rgba(255,255,255,.1)}
+.opt .k{width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#c8d6f5}
+.opt.correct{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.6)}
+.opt.correct .k{background:var(--ok);color:#062b1e}
+.opt.picked-wrong{background:rgba(251,113,133,.15);border-color:rgba(251,113,133,.6)}
+.opt.picked-wrong .k{background:var(--no);color:#3a0713}
+.opt.dim{opacity:.45}
+.tfwrap{display:flex;gap:10px}
+.tfwrap .opt{justify-content:center;align-items:center;font-size:16px;font-weight:700;padding:20px 10px}
+
+.feedback{border-radius:16px;padding:14px;margin-top:14px;font-size:13.5px;line-height:1.68;animation:fade .25s}
+.feedback.ok{background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.38)}
+.feedback.bad{background:rgba(251,113,133,.10);border:1px solid rgba(251,113,133,.38)}
+.feedback b{display:block;margin-bottom:5px;font-size:14px}
+.feedback .k{color:#cfe0ff}
+
+.float{position:fixed;pointer-events:none;font-weight:900;font-size:18px;animation:fly .9s ease-out forwards;z-index:60;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+@keyframes fly{0%{opacity:0;transform:translateY(6px) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translateY(-52px) scale(1.15)}}
+.combo{position:fixed;left:50%;top:16%;transform:translateX(-50%);font-size:15px;font-weight:900;color:var(--gold);opacity:0;z-index:59;letter-spacing:1px}
+.combo.show{animation:combo .8s ease}
+@keyframes combo{0%{opacity:0;transform:translateX(-50%) scale(.6)}30%{opacity:1;transform:translateX(-50%) scale(1.15)}100%{opacity:0;transform:translateX(-50%) scale(1) translateY(-24px)}}
+
+/* ---------- 闪卡 / 关键词 / 计算 ---------- */
+.flash{background:linear-gradient(160deg,rgba(79,141,253,.14),rgba(167,139,250,.10));border:1px dashed rgba(140,170,255,.45);border-radius:18px;padding:20px 16px;text-align:center}
+.flash.open{border-style:solid;text-align:left}
+.flash-hint{color:#9fb6e8;font-size:13px;letter-spacing:.5px;line-height:1.7}
+.flash-hint b{display:block;color:var(--gold);font-size:14px;margin-bottom:4px}
+.flash-body .def{font-size:14.5px;line-height:1.8;color:#eaf0ff}
+.flash-body .keys{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.flash-body .keys span{font-size:12px;color:#bfe3ff;background:rgba(79,141,253,.18);border:1px solid rgba(79,141,253,.35);border-radius:8px;padding:4px 8px}
+.flash-body .note{font-size:12.5px;color:var(--dim);line-height:1.7}
+.chips{display:grid;grid-template-columns:1fr;gap:8px}
+.chip{text-align:left;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:var(--txt);font-size:13.5px;line-height:1.55;font-family:inherit;transition:.15s}
+.chip:active{transform:scale(.99)}
+.chip.on{border-color:rgba(140,170,255,.9);background:rgba(79,141,253,.20);box-shadow:0 0 0 1px rgba(79,141,253,.35)}
+.chip.correct{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.6)}
+.chip.miss{border-color:rgba(251,191,36,.75);background:rgba(251,191,36,.12)}
+.chip.picked-wrong{background:rgba(251,113,133,.15);border-color:rgba(251,113,133,.6)}
+.chips-tip{font-size:11.5px;color:var(--dim);margin:10px 2px 12px;letter-spacing:.3px}
+.numwrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:12px}
+.numwrap input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:22px;font-weight:800;font-family:inherit;padding:10px 0;letter-spacing:1px}
+.numwrap input::placeholder{font-size:14px;font-weight:400;color:#5a678a;letter-spacing:0}
+.numwrap .unit{color:var(--dim);font-size:14px}
+.steps{margin:6px 0 0;padding-left:18px;color:#cfe0ff;font-size:12.8px;line-height:1.85}
+.steps li{margin-bottom:3px}
+
+/* ---------- 解析配图 ---------- */
+.fig{margin:10px 0 12px;padding:8px 6px 4px;background:rgba(8,14,28,.55);border:1px solid rgba(120,150,220,.22);border-radius:14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:11.5px;color:#9fb0d0;line-height:1.6;padding:4px 6px 2px;letter-spacing:.2px}
+
+
+/* ---------- 配对 / 排序 / 看图题干 ---------- */
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mitem{text-align:left;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:12px;padding:11px 10px;color:var(--txt);font-size:12.5px;line-height:1.5;font-family:inherit;transition:.15s;width:100%;min-height:56px;display:flex;align-items:center}
+.mitem:active{transform:scale(.985)}
+.mitem.on{border-color:rgba(140,170,255,.95);background:rgba(79,141,253,.22);box-shadow:0 0 0 1px rgba(79,141,253,.35)}
+.mitem.correct{border-color:rgba(52,211,153,.62);background:rgba(52,211,153,.16);color:#d6f5e8}
+.mitem.done{pointer-events:none;opacity:.92}
+.mitem.bad{border-color:rgba(251,113,133,.75);background:rgba(251,113,133,.18)}
+.orderwrap{display:flex;flex-direction:column;gap:8px}
+.oitem{display:flex;gap:10px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:13px;padding:12px 13px;color:var(--txt);font-size:13.5px;line-height:1.55;font-family:inherit;transition:.15s;width:100%}
+.oitem .n{width:21px;height:21px;flex:0 0 21px;border-radius:7px;background:rgba(255,255,255,.1);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#c8d6f5}
+.oitem.done{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.58)}
+.oitem.done .n{background:var(--ok);color:#062b1e}
+.oitem.bad{border-color:rgba(251,113,133,.75);background:rgba(251,113,133,.16)}
+.qcard .fig{margin-top:12px}
+
+/* ---------- 结算 ---------- */
+.result{text-align:center;padding:22px 0 8px}
+.result .big{font-size:52px;font-weight:900;letter-spacing:1px;line-height:1;background:linear-gradient(135deg,#fbbf24,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .sub{color:var(--dim);font-size:12.5px;margin-top:8px;letter-spacing:.6px}
+.result .stars{font-size:26px;letter-spacing:6px;margin:14px 0 4px;color:#33405f}
+.result .stars .on{color:var(--gold);text-shadow:0 0 18px rgba(251,191,36,.6)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.kv b{display:block;font-size:18px;font-weight:800}
+.kv i{font-style:normal;font-size:11px;color:var(--dim)}
+
+.wrongitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;font-size:13px;line-height:1.65}
+.wrongitem .q{font-weight:700;margin-bottom:6px}
+.wrongitem .a{color:var(--ok);margin-bottom:4px}
+.wrongitem .e{color:var(--dim);font-size:12.5px}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:40px 0}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 首页 ================= -->
+  <section id="s-home" class="screen active">
+    <div class="brand">
+      <h1>微观经济学 · <span>闯关刷题</span></h1>
+      <p>87 道题　｜　8 个关卡　｜　答错掉血，连击加分</p>
+    </div>
+
+    <div class="statbar">
+      <div class="stat"><b id="h-xp">0</b><i>总经验</i></div>
+      <div class="stat"><b id="h-acc">—</b><i>正确率</i></div>
+      <div class="stat"><b id="h-streak">0</b><i>最高连击</i></div>
+    </div>
+
+    <div class="sec-title"><span>关卡地图</span><span id="h-progress">0 / 8</span></div>
+    <div id="levels"></div>
+
+    <div class="sec-title"><span>其他玩法</span></div>
+    <button class="btn ghost" style="margin-bottom:10px" onclick="startRush()">⚡ 60 秒极速挑战</button>
+    <button class="btn ghost" style="margin-bottom:10px" onclick="showWrong()">📕 我的错题本（<span id="h-wrong">0</span>）</button>
+    <button class="btn ghost small" onclick="resetAll()">重置全部进度</button>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section id="s-play" class="screen">
+    <div class="hud">
+      <div class="back" onclick="quit()">←</div>
+      <div class="meta">
+        <b id="p-title">第 1 关</b>
+        <small id="p-sub">0 / 0</small>
+      </div>
+      <div class="hp" id="p-hp">❤❤❤</div>
+      <div class="timer" id="p-timer" style="display:none">60</div>
+    </div>
+    <div class="bar"><i id="p-bar"></i></div>
+
+    <div class="qcard" id="p-card">
+      <span class="tag" id="p-tag">单选题</span>
+      <div class="qtext" id="p-q">题目</div>
+    </div>
+
+    <div id="p-opts" class="opts"></div>
+    <div id="p-fb"></div>
+  </section>
+
+  <!-- ================= 结算 ================= -->
+  <section id="s-result" class="screen">
+    <div class="result">
+      <div class="big" id="r-score">0</div>
+      <div class="sub" id="r-desc">本关得分</div>
+      <div class="stars" id="r-stars">★★★</div>
+    </div>
+    <div class="grid2">
+      <div class="kv"><b id="r-acc">0%</b><i>正确率</i></div>
+      <div class="kv"><b id="r-combo">0</b><i>最高连击</i></div>
+      <div class="kv"><b id="r-right">0</b><i>答对</i></div>
+      <div class="kv"><b id="r-wrong">0</b><i>答错</i></div>
+    </div>
+    <div id="r-tip" class="feedback" style="display:none"></div>
+    <button class="btn" id="r-next" onclick="nextAction()">继续</button>
+    <button class="btn ghost" style="margin-top:9px" onclick="go('home')">返回首页</button>
+    <button class="btn ghost" style="margin-top:9px" onclick="showWrong()">看错题解析</button>
+  </section>
+
+  <!-- ================= 错题本 ================= -->
+  <section id="s-wrong" class="screen">
+    <div class="hud">
+      <div class="back" onclick="go('home')">←</div>
+      <div class="meta"><b>错题本</b><small>答错过的题会自动收进来</small></div>
+    </div>
+    <div id="wronglist"></div>
+    <button class="btn" style="margin-top:12px" onclick="retryWrong()">重新挑战错题</button>
+    <button class="btn ghost small" style="margin-top:9px" onclick="clearWrong()">清空错题本</button>
+  </section>
+
+</div>
+
+<script>
+/* ================= 题库 ================= */
+const QS = [
+/* ---- 第1关：供需与弹性 ---- */
+{id:'c1',t:'c',lv:1,q:'经济学研究的核心问题是（　　）',o:['如何增加货币发行量','如何实现稀缺资源的有效配置','如何消除贫富差距','如何扩大生产规模'],a:1,e:'经济学研究稀缺资源的配置，也就是“生产什么、如何生产、为谁生产”。消除贫富差距属于分配问题，增加货币发行属于宏观调控。'},
+{id:'c2',t:'c',lv:1,q:'其他条件不变，下列会使某正常商品的需求曲线向左移动的是（　　）',o:['该商品自身价格上升','替代品价格上升','消费者收入减少','该商品自身价格下降'],a:2,e:'只有价格以外的因素才让曲线移动。收入减少使正常品需求减少，曲线左移；自身价格变化只是沿曲线移动。'},
+{id:'c3',t:'c',lv:1,q:'当市场价格高于均衡价格时，市场上通常会出现（　　）',o:['短缺，价格继续上升','均衡，价格不变','短缺，价格下降','过剩，价格趋于下降'],a:3,e:'价格高于均衡价，供给量大于需求量形成过剩，卖者竞相降价，价格回落。'},
+{id:'c4',t:'c',lv:1,q:'若某商品的需求价格弹性大于 1，则该商品降价后销售收入将（　　）',o:['增加','减少','不变','先增加后减少'],a:0,e:'富有弹性时销量增幅超过价格降幅，TR＝P·Q 上升，这就是“薄利多销”。'},
+{id:'c5',t:'c',lv:1,q:'若某商品的收入弹性为 0.5，则该商品属于（　　）',o:['低档品','必需品','奢侈品','吉芬商品'],a:1,e:'0＜Em＜1 是必需品；Em＜0 是低档品；Em＞1 是奢侈品。'},
+{id:'c6',t:'c',lv:1,q:'政府对某商品实行低于均衡价格的最高限价，通常会导致（　　）',o:['市场过剩','市场价格上升','供给量增加','市场短缺，出现排队与黑市交易'],a:3,e:'限价低于均衡价，需求量大于供给量，出现短缺，随后是排队、配给、黑市和变相涨价。'},
+{id:'j1',t:'f',lv:1,q:'需求量的变动是由商品自身价格变动引起的，表现为同一条需求曲线上点的移动。',a:1,e:'正确。这是“需求量的变动”的定义；非价格因素引起的是“需求的变动”，表现为曲线平移。'},
+{id:'j2',t:'f',lv:1,q:'其他条件不变时，供给增加会使供给曲线向左移动。',a:0,e:'错误。供给增加是曲线向右移动，向左是供给减少。'},
+{id:'j3',t:'f',lv:1,q:'若某商品的需求富有弹性，则降价会使该商品的总收益减少。',a:0,e:'错误。富有弹性时降价总收益增加，缺乏弹性（Ed＜1）降价才使收益减少。'},
+{id:'j4',t:'f',lv:1,q:'在均衡价格下市场出清，既不存在短缺也不存在过剩。',a:1,e:'正确。需求量等于供给量，买家买得到、卖家卖得掉，价格没有变动压力。'},
+{id:'j5',t:'f',lv:1,q:'农产品需求富有弹性是“谷贱伤农”现象产生的原因。',a:0,e:'错误。原因正好相反：农产品需求缺乏弹性，丰收使价格大跌而销量增幅有限，总收益反而下降。'},
+{id:'j6',t:'f',lv:1,q:'两种商品的交叉价格弹性为负值，说明二者是替代品。',a:0,e:'错误。交叉弹性为正才是替代品（Y 涨价，X 需求增加）；为负是互补品。'},
+
+/* ---- 第2关：消费者选择 ---- */
+{id:'c7',t:'c',lv:2,q:'消费者对某商品的边际效用随消费量增加而递减，这一规律主要解释了（　　）',o:['需求曲线向右下方倾斜','供给曲线向右上方倾斜','恩格尔定律','规模报酬递减'],a:0,e:'消费得越多，每多一单位愿意支付的价格越低，把“愿意支付的价格”与“购买量”对应起来就是右下倾斜的需求曲线。'},
+{id:'c8',t:'c',lv:2,q:'无差异曲线凸向原点，其原因在于（　　）',o:['边际效用递增','边际报酬递减','边际替代率递减','消费者收入递减'],a:2,e:'凸向原点等价于斜率绝对值递减，而斜率绝对值就是边际替代率。'},
+{id:'c9',t:'c',lv:2,q:'预算约束线的斜率取决于（　　）',o:['消费者的收入水平','两种商品的价格之比','消费者的偏好','消费者获得的效用水平'],a:1,e:'预算线 PxX＋PyY＝I 整理后斜率为－Px/Py；收入只决定截距 I/Py。'},
+{id:'c10',t:'c',lv:2,q:'消费者实现效用最大化（消费者均衡）时，下列关系成立的是（　　）',o:['MUx＝MUy','Px＝Py','MUx／MUy＝Px／Py','MUx·Px＝MUy·Py'],a:2,e:'均衡条件是 MUx/Px＝MUy/Py，交叉相乘变形即 MUx/MUy＝Px/Py。D 项是把它写反了。'},
+{id:'j7',t:'f',lv:2,q:'消费者剩余是消费者购买商品实际支付的货币总额。',a:0,e:'错误。消费者剩余是“愿意支付的最高总价”减去“实际支付总价”的差额，是需求曲线下方、价格线上方的面积。'},
+{id:'j8',t:'f',lv:2,q:'无差异曲线上某一点的边际替代率等于两种商品边际效用之比。',a:1,e:'正确。MRSxy＝MUx/MUy，这是无差异曲线斜率绝对值的经济含义。'},
+{id:'j9',t:'f',lv:2,q:'在同一坐标平面上，任意两条无差异曲线可以相交于两点。',a:0,e:'错误。两条无差异曲线相交意味着同一点代表两个不同效用水平，与偏好的一致性矛盾。'},
+{id:'j10',t:'f',lv:2,q:'消费者收入增加而商品价格不变时，预算线向右上方平行移动。',a:1,e:'正确。价格比没变，斜率不变，截距同时变大，所以是平行右移。'},
+{id:'j11',t:'f',lv:2,q:'预算线的斜率由消费者的收入水平决定。',a:0,e:'错误。斜率由两种商品的价格比决定，收入决定的是预算线的位置（截距）。'},
+{id:'j21',t:'f',lv:2,q:'吉芬商品的价格下降时，其需求量反而减少。',a:1,e:'正确。吉芬商品是收入效应大于替代效应的低档品，总效应与价格同向，需求曲线向右上方倾斜。'},
+{id:'j22',t:'f',lv:2,q:'无差异曲线离原点越远，代表的效用水平越低。',a:0,e:'错误。离原点越远，商品组合越多，效用水平越高。'},
+
+/* ---- 第3关：生产与成本 ---- */
+{id:'c11',t:'c',lv:3,q:'区分短期生产函数与长期生产函数的标准是（　　）',o:['时间是否超过一年','是否所有生产要素的投入量都可以调整','产量规模的大小','是否能够获得经济利润'],a:1,e:'短期是至少有一种要素（通常是资本）无法调整；长期是所有要素都能调整。标准是能否调整全部要素，不是时间长短。'},
+{id:'c12',t:'c',lv:3,q:'当边际产量大于平均产量时，平均产量（　　）',o:['上升','下降','保持不变','已达到最大值'],a:0,e:'边际高于平均，会把平均“拉上去”；边际等于平均时，平均达到最大值。'},
+{id:'c13',t:'c',lv:3,q:'等产量线的斜率为负且其绝对值不断减小，这说明（　　）',o:['两种要素完全可以替代','规模报酬不变','边际效用递减','边际技术替代率递减'],a:3,e:'等产量线斜率绝对值就是边际技术替代率 MRTS＝MPL/MPK，其递减正是等产量线凸向原点的原因。'},
+{id:'c14',t:'c',lv:3,q:'当边际成本低于平均成本时，平均成本（　　）',o:['上升','下降','达到最低点','保持不变'],a:1,e:'边际低于平均则平均下降，边际高于平均则平均上升，两者相等时平均最低。'},
+{id:'c15',t:'c',lv:3,q:'长期平均成本曲线呈 U 形，其主要原因是（　　）',o:['边际报酬递减','边际效用递减','规模经济与规模不经济','固定成本的存在'],a:2,e:'长期没有固定成本，U 形来自规模经济（下降段）与规模不经济（上升段）。'},
+{id:'j12',t:'f',lv:3,q:'边际报酬递减规律成立的前提是技术水平不变且其他要素投入量固定。',a:1,e:'正确。此外还要求可变要素各单位同质、连续投入。'},
+{id:'j13',t:'f',lv:3,q:'只要边际产量大于零，总产量就处于增加状态。',a:1,e:'正确。MP＞0 时 TP 上升，MP＝0 时 TP 最大，MP＜0 时 TP 才开始下降。'},
+{id:'j14',t:'f',lv:3,q:'平均产量达到最大值时，边际产量与平均产量相等。',a:1,e:'正确。MP 曲线穿过 AP 曲线的最高点，这是“边际穿过平均最低（高）点”的通用结论。'},
+{id:'j15',t:'f',lv:3,q:'短期平均成本等于平均固定成本与边际成本之和。',a:0,e:'错误。AC＝AFC＋AVC，是平均可变成本，不是边际成本。'},
+{id:'j16',t:'f',lv:3,q:'边际成本曲线一定通过平均成本曲线的最低点。',a:1,e:'正确。MC 同时穿过 AVC 和 AC 的最低点，这是七条成本曲线关系的核心。'},
+{id:'j23',t:'f',lv:3,q:'等产量线与等成本线的切点是生产要素的最优组合。',a:1,e:'正确。切点条件 MRTS＝w/r，也写作 MPL/w＝MPK/r。'},
+{id:'j24',t:'f',lv:3,q:'长期平均成本曲线呈 U 形是因为存在固定成本。',a:0,e:'错误。长期没有固定要素，也就没有固定成本，U 形来自规模经济与规模不经济。'},
+
+/* ---- 第4关：竞争与垄断 ---- */
+{id:'c16',t:'c',lv:4,q:'完全竞争厂商在短期内决定继续生产的最低价格条件是（　　）',o:['P≥AVC','P≥AC','P≥AFC','P≥MC'],a:0,e:'AC 管“赚不赚钱”，AVC 管“干不干活”。P≥AVC 就继续生产，P＜AVC 必须停产。'},
+{id:'c17',t:'c',lv:4,q:'完全竞争行业实现长期均衡时，厂商的经济利润（　　）',o:['大于零','小于零','不能确定','等于零'],a:3,e:'长期均衡 P＝MR＝MC＝AC 最低点，超额利润被新厂商进入抹平，只剩正常利润。'},
+{id:'c18',t:'c',lv:4,q:'垄断厂商的边际收益小于平均收益，其原因在于（　　）',o:['边际成本递增','增加销量必须降低全部产品的价格','存在固定成本','存在规模经济'],a:1,e:'垄断厂商面对右下倾斜的需求曲线，多卖一单位必须对全部产量降价，所以 MR＜AR＝P。'},
+{id:'c19',t:'c',lv:4,q:'某垄断厂商在两个可以分割的市场上实行三级价格歧视，则应（　　）',o:['在需求弹性大的市场定较高价格','两个市场定相同价格','在需求弹性小的市场定较高价格','定价与需求弹性无关'],a:2,e:'由 MR＝P(1－1/Ed)，要让两个市场 MR 相等，弹性小的市场价格必须更高，弹性大的市场低价走量。'},
+{id:'j17',t:'f',lv:4,q:'完全竞争厂商面临的需求曲线是一条向右下方倾斜的曲线。',a:0,e:'错误。单个厂商是价格接受者，面对的需求曲线是水平线，弹性无穷大。右下倾斜的是行业需求曲线。'},
+{id:'j18',t:'f',lv:4,q:'完全竞争厂商的边际收益等于市场价格。',a:1,e:'正确。价格固定，每多卖一单位增加的收入就是价格，所以 MR＝AR＝P，收益曲线斜率为零。'},
+{id:'j19',t:'f',lv:4,q:'垄断厂商可以根据其边际成本曲线得出相应的供给曲线。',a:0,e:'错误。垄断厂商没有供给曲线，价格与产量之间不存在一一对应关系。'},
+{id:'j25',t:'f',lv:4,q:'垄断厂商在均衡时一定有 P＝MC。',a:0,e:'错误。垄断均衡是 MR＝MC，而 MR＜P，所以 P＞MC，这正是垄断低效率的来源。'},
+{id:'j26',t:'f',lv:4,q:'三级价格歧视中，需求弹性小的市场定价更高。',a:1,e:'正确。弹性小意味着消费者对价格不敏感，能承受更高价格；弹性大的市场要靠低价扩大销量。'},
+{id:'j30',t:'f',lv:4,q:'完全竞争厂商长期均衡时的经济利润为零。',a:1,e:'正确。行业自由进出使超额利润消失，P 落在 AC 最低点，厂商只获得包含在成本中的正常利润。'},
+
+/* ---- 第5关：市场失灵 ---- */
+{id:'c20',t:'c',lv:5,q:'下列各项中，属于市场失灵表现的是（　　）',o:['垄断、外部性与公共物品','价格随供求关系上下波动','企业出现经营亏损','消费者偏好发生变化'],a:0,e:'市场失灵有五种表现：垄断、外部性、公共物品和公共资源、信息不完全和不对称、收入分配中的不平等。'},
+{id:'j20',t:'f',lv:5,q:'存在外部性时，市场机制不能实现资源的最优配置。',a:1,e:'正确。私人成本（收益）与社会成本（收益）偏离，产量偏离社会最优，市场自发调节失效。'},
+{id:'j27',t:'f',lv:5,q:'公共物品同时具有非竞争性和非排他性，因此会出现搭便车问题。',a:1,e:'正确。既然无法排除不付费者，人们就隐瞒真实偏好，市场供给必然不足，只能由政府提供。'},
+{id:'j28',t:'f',lv:5,q:'逆向选择发生在交易之后，道德风险发生在交易之前。',a:0,e:'错误，正好说反了。逆向选择在交易之前（隐藏信息），道德风险在交易之后（隐藏行动）。'},
+{id:'j29',t:'f',lv:5,q:'洛伦兹曲线越弯曲，说明收入分配越不平等。',a:1,e:'正确。曲线离绝对平等线越远，不平等面积越大，基尼系数越高。'},
+{id:'j31',t:'f',lv:5,q:'公共物品的最优供给条件是各消费者边际收益之和等于边际成本。',a:1,e:'正确。公共物品需求曲线纵向加总（价格相加），最优供给要求所有人边际收益之和等于边际成本。'},
+{id:'j32',t:'f',lv:5,q:'存在负外部性时，私人成本大于社会成本。',a:0,e:'错误。负外部性下私人成本小于社会成本（社会成本＝私人成本＋外部成本），所以厂商会生产过多。'},
+{id:'j33',t:'f',lv:5,q:'科斯定理认为，只要产权清晰且交易成本为零，市场交易就能实现帕累托最优。',a:1,e:'正确。此时无论产权初始如何界定，当事人自行谈判都能达到有效结果，但现实中受交易成本和人数限制。'},
+{id:'j34',t:'f',lv:5,q:'公共资源具有非排他性，但具有竞争性。',a:1,e:'正确。谁都能用（非排他），但一个人用了别人就少用（竞争），于是出现过度使用的公地悲剧。'},
+{id:'j35',t:'f',lv:5,q:'垄断造成的社会成本包括无谓损失和寻租成本。',a:1,e:'正确。无谓损失来自产量低于最优，寻租成本来自厂商为维持垄断地位消耗的资源。'}
+];
+
+/* ================= 名词解释（闪卡） ================= */
+const TERMS = [
+{id:'t1',t:'term',lv:6,q:'需求',a:'一种商品的需求，是指消费者在一定时期内、在各种可能的价格水平下愿意而且能够购买的该商品的数量。',keys:['一定时期','各种价格水平','愿意且能够（购买欲望＋支付能力）'],e:'两个条件缺一不可：只想买没钱不构成需求。答题时先写“愿意而且能够”，再写“一定时期、各种价格”。'},
+{id:'t2',t:'term',lv:6,q:'供给',a:'一种商品的供给，是指生产者在一定时期内、在各种可能的价格水平下愿意而且能够提供出售的该商品的数量。',keys:['一定时期','各种价格水平','愿意且能够出售'],e:'供给的对称说法：既有出售意愿，又有出售能力；与需求量一样，注意“供给”与“供给量”的区别。'},
+{id:'t3',t:'term',lv:6,q:'均衡价格',a:'一种商品的市场需求量与市场供给量相等时的价格，此时市场出清。',keys:['需求量＝供给量','市场出清','既无短缺也无过剩'],e:'均衡数量是均衡价格对应的成交量；价格高于或低于它，市场都会自动回到均衡。'},
+{id:'t4',t:'term',lv:6,q:'需求价格弹性',a:'需求量变动的百分比与价格变动的百分比之比，即 Ed＝－(ΔQ／Q)÷(ΔP／P)，表示需求量对价格变动的反应程度。',keys:['需求量变动率÷价格变动率','取绝对值','Ed＞1 富有弹性、Ed＜1 缺乏弹性、Ed＝1 单位弹性'],e:'公式里必须出现“百分比之比”，只写“变化量之比”不得分；比较大小一律取绝对值。'},
+{id:'t5',t:'term',lv:6,q:'消费者剩余',a:'消费者为购买一定数量的商品愿意支付的最高总价格与实际支付的总价格之间的差额。',keys:['愿意支付－实际支付','需求曲线下方、价格线上方的面积','衡量消费者福利'],e:'不是“实际花掉的钱”，这是最常见的错误答法。'},
+{id:'t6',t:'term',lv:6,q:'边际效用递减规律',a:'在一定时期内，在其他商品消费量保持不变的条件下，随着消费者对某种商品消费量的增加，其所得到的边际效用是递减的。',keys:['其他条件不变','消费量连续增加','每增加一单位带来的满足程度递减'],e:'写全两个前提：同一时期内、其他商品消费量不变；否则规律不成立。'},
+{id:'t7',t:'term',lv:6,q:'无差异曲线',a:'表示能够给消费者带来相同效用水平的两种商品各种数量组合的轨迹。',keys:['效用水平相同','两种商品的数量组合','向右下方倾斜、凸向原点、互不相交'],e:'三个特征要能一口气写出；凸向原点等价于边际替代率递减。'},
+{id:'t8',t:'term',lv:6,q:'边际替代率',a:'在维持效用水平不变的前提下，消费者增加一单位某种商品的消费数量时所必须放弃的另一种商品的消费数量，即 MRSxy＝MUx／MUy。',keys:['效用水平不变','放弃另一种商品的数量','等于两种商品边际效用之比','递减'],e:'“效用水平不变”是前提，漏了就变成普通替代关系；它同时是无差异曲线斜率的绝对值。'},
+{id:'t9',t:'term',lv:6,q:'预算约束线',a:'在消费者收入和商品价格既定的条件下，消费者用全部收入所能购买到的两种商品各种数量组合的轨迹。',keys:['收入与价格既定','全部收入','斜率＝－Px／Py'],e:'斜率由价格比决定，位置由收入决定，这两句是简答题的得分点。'},
+{id:'t10',t:'term',lv:6,q:'消费者均衡',a:'在消费者收入和商品价格既定的条件下，消费者实现效用最大化的状态，其条件为 MUx／Px＝MUy／Py。',keys:['效用最大化','MUx／Px＝MUy／Py','无差异曲线与预算线相切'],e:'两种表述都要会：一种是比值相等，一种是无差异曲线与预算线相切。'},
+{id:'t11',t:'term',lv:6,q:'机会成本',a:'把一定资源用于某种用途时，所放弃的用于其他用途中可能获得的最高收益。',keys:['放弃的最高收益','不是账面上的支出','资源稀缺性的体现'],e:'关键词是“最高”和“放弃”；写“放弃的所有收益之和”是错的。'},
+{id:'t12',t:'term',lv:6,q:'边际报酬递减规律',a:'在技术水平不变的条件下，当其他生产要素的投入量固定时，连续增加某一种可变要素的投入量，当其超过一定数量后，所增加的边际产量是递减的。',keys:['技术不变','其他要素投入量固定','连续投入同一种可变要素','超过一定数量后递减'],e:'三个前提一个都不能少；它是短期生产规律，也是短期成本曲线呈 U 形的原因。'},
+{id:'t13',t:'term',lv:6,q:'边际技术替代率',a:'在保持产量不变的前提下，增加一单位某种生产要素的投入量所能减少的另一种生产要素的投入量，即 MRTS＝MPL／MPK。',keys:['产量不变','一种要素替代另一种要素','等于边际产量之比','递减'],e:'与边际替代率是一组对称概念：一个是效用不变，一个是产量不变。'},
+{id:'t14',t:'term',lv:6,q:'规模经济',a:'在技术水平不变的条件下，企业生产规模扩大而使长期平均成本下降的现象。',keys:['长期','产量（规模）扩大','长期平均成本下降'],e:'规模经济对应长期平均成本曲线的下降段，规模不经济对应上升段。'},
+{id:'t15',t:'term',lv:6,q:'停止营业点',a:'短期中厂商的收益恰好弥补平均可变成本的点，即 P＝AVC 的最低点；此时生产与不生产的亏损相同，都等于全部固定成本。',keys:['P＝min AVC','亏损＝全部固定成本','低于此点必须停产'],e:'AC 判断是否盈利，AVC 判断是否生产，两句话别混。'},
+{id:'t16',t:'term',lv:6,q:'完全竞争市场',a:'买卖者人数众多、产品同质、生产要素可以自由流动、信息完全的市场，其中的厂商是价格接受者。',keys:['四个条件','价格接受者','厂商需求曲线水平','MR＝AR＝P'],e:'四个条件缺一不可；答题时把“价格接受者”写出来，往往就是采分点。'},
+{id:'t17',t:'term',lv:6,q:'垄断市场',a:'整个行业只有一家厂商、其产品没有相近的替代品、且存在进入壁垒的市场组织。',keys:['唯一的厂商','无相近替代品','存在进入壁垒','厂商即行业'],e:'三个条件要写全；垄断厂商面临的需求曲线就是市场需求曲线，向右下方倾斜。'},
+{id:'t18',t:'term',lv:6,q:'价格歧视',a:'垄断厂商以不同价格销售同一种产品的定价方式，分为一级、二级和三级价格歧视。',keys:['同一产品','不同价格','一级/二级/三级','三级中弹性小的市场定价高'],e:'“同一产品、不同价格”是定义核心；如果产品不同而价格不同，不算价格歧视。'},
+{id:'t19',t:'term',lv:6,q:'外部性',a:'一个经济单位的经济活动对其他经济单位产生的、未通过市场价格反映出来的影响。',keys:['未通过市场价格反映','正外部性与负外部性','私人成本≠社会成本','导致市场失灵'],e:'“未通过价格反映”是关键限定；负外部性时私人成本小于社会成本。'},
+{id:'t20',t:'term',lv:6,q:'公共物品',a:'同时具有非竞争性和非排他性的物品。',keys:['非竞争性','非排他性','搭便车问题','通常由政府提供'],e:'两个性质缺一不可；只写“大家都能用”不得分。'}
+];
+
+/* ================= 简答与论述（关键词多选） ================= */
+const SHORTS = [
+{id:'s1',t:'multi',lv:7,q:'简答：简述需求量的变动与需求的变动的区别。',chips:[
+['由商品自身价格变动引起',1],
+['表现为同一条需求曲线上点的移动',1],
+['由价格以外的因素（收入、偏好、相关商品价格等）引起',1],
+['表现为整条需求曲线的平移',1],
+['两者都表现为需求曲线本身的平移',0],
+['两者都由消费者收入变化引起',0],
+['价格变动引起的是需求变动，其他因素引起的是需求量变动',0]
+],e:'四个要点：原因（自身价格／其他因素）＋表现（沿曲线移动／曲线平移）。最后那条把两个名称说反了，是简答题最常见的失分点。'},
+{id:'s2',t:'multi',lv:7,q:'简答：用边际效用递减规律解释需求曲线为什么向右下方倾斜。',chips:[
+['边际效用随消费量增加而递减',1],
+['消费者愿意支付的价格由边际效用决定',1],
+['消费量越多，消费者愿意支付的价格越低',1],
+['因此价格与需求量反向变动，需求曲线向右下方倾斜',1],
+['原因是规模报酬递减',0],
+['原因是替代效应为零',0],
+['原因是收入效应为零',0]
+],e:'逻辑链四步：边际效用递减 → 愿付价格下降 → 愿付价格与数量反向 → 需求曲线右下倾斜。这是基数效用论的解释，序数效用论则用边际替代率递减解释。'},
+{id:'s3',t:'multi',lv:7,q:'简答：完全竞争厂商短期亏损时，为什么还可能继续生产？',chips:[
+['短期存在固定成本，停产也要照付',1],
+['只要 P≥AVC，生产就能弥补全部可变成本并收回部分固定成本',1],
+['继续生产的亏损小于停产的亏损（停产的亏损等于全部固定成本）',1],
+['P＜AVC 时必须停产，此时的点即停止营业点',1],
+['因为长期可以得到超额利润',0],
+['因为厂商可以自由进出行业',0],
+['因为只要 MR＝MC 就一定盈利',0]
+],e:'关键是分开说：AC 判断赚不赚钱，AVC 判断干不干活。答题必须写出 P＝AVC 是停止营业点。'},
+{id:'s4',t:'multi',lv:7,q:'简答：垄断为什么会导致资源配置低效率？',chips:[
+['均衡条件是 MR＝MC，而 MR＜P，所以 P＞MC',1],
+['产量低于社会最优产量',1],
+['价格高于边际成本，产生无谓损失',1],
+['存在进入壁垒，缺乏竞争压力',1],
+['因为垄断厂商没有成本曲线',0],
+['因为垄断厂商的边际收益等于价格',0],
+['因为垄断厂商一定亏损',0]
+],e:'两句话必须写：P＞MC（多生产一单位对社会的价值大于成本，却没有被生产）；无谓损失。P＝MC 是完全竞争的效率标准。'},
+{id:'s5',t:'multi',lv:7,q:'简答：外部性如何导致市场失灵？治理手段有哪些？',chips:[
+['私人成本（收益）与社会成本（收益）不一致',1],
+['负外部性时，私人成本小于社会成本，产量大于社会最优',1],
+['正外部性时，私人收益小于社会收益，产量小于社会最优',1],
+['治理手段：征税或补贴、明确产权（科斯定理）、政府管制、企业合并',1],
+['外部性只会造成垄断',0],
+['科斯定理不要求产权清晰',0],
+['对负外部性征税会使产量进一步增加',0]
+],e:'先讲“两个成本不相等 → 产量偏离社会最优”，再列四种手段。方向别写反：负外部性征税压产量，正外部性补贴提产量。'},
+{id:'s6',t:'multi',lv:7,q:'简答：简述总产量、平均产量、边际产量的关系与生产三阶段划分。',chips:[
+['边际产量曲线穿过平均产量曲线的最高点',1],
+['边际产量等于零时，总产量达到最大',1],
+['边际产量大于平均产量时平均产量上升，小于时平均产量下降',1],
+['第一阶段平均产量上升；第二阶段平均产量下降而边际产量仍大于零；第三阶段边际产量为负',1],
+['理性厂商选择第三阶段进行生产',0],
+['边际产量曲线穿过平均成本曲线的最低点',0],
+['平均产量最大时边际产量等于零',0]
+],e:'画图三句话：MP 从上方穿过 AP 最高点；MP 与横轴相交处 TP 最大；理性生产区间是第二阶段。这是老师标“重点的重点、能画图”的那条。'},
+{id:'s7',t:'multi',lv:7,q:'论述：结合我国实际，论述市场失灵的表现与政府的作用。',chips:[
+['市场失灵的五种表现：垄断、外部性、公共物品与公共资源、信息不完全和不对称、收入分配不平等',1],
+['垄断使 P＞MC 并造成无谓损失，需要反垄断执法与价格监管',1],
+['负外部性（如污染）需要环保税、排污权交易、排放标准',1],
+['公共物品需要由政府提供或政府购买',1],
+['信息不对称需要信息披露、质量标准与消费者保护',1],
+['收入分配不平等需要税收和社会保障进行再调节',1],
+['市场是万能的，政府不应干预',0],
+['政府干预在任何情况下都比市场更有效率',0],
+['外部性只要企业自觉就能自行解决',0]
+],e:'9 分题的四段结构：点题（市场不是万能的）→ 五种表现逐条配我国实例（反垄断、环保督察、医保社保、疫苗与食品药品监管）→ 政府作用的边界（弥补而不是替代市场）→ 收尾落到“有效市场＋有为政府”。'}
+];
+
+/* ================= 计算题（填数判分） ================= */
+const CALCS = [
+{id:'n1',t:'num',lv:8,q:'已知某消费者效用函数 U＝xy，Px＝2，Py＝5，收入 I＝100。求消费者均衡时 x 的购买量。',unit:'',ans:25,tol:0.01,
+steps:['MUx＝∂U/∂x＝y，MUy＝∂U/∂y＝x','均衡条件 MUx/MUy＝Px/Py ⇒ y/x＝2/5 ⇒ y＝0.4x','代入预算约束 2x＋5y＝100 得 2x＋2x＝100','解得 x＝25，y＝10，此时 U＝250'],e:'四步固定套路：求边际效用 → 写均衡条件 → 代入预算约束 → 解出并回代。'},
+{id:'n2',t:'num',lv:8,q:'某垄断厂商面临的需求函数 P＝20－Q，总成本 TC＝Q²＋4。求利润最大化时的产量 Q。',unit:'',ans:5,tol:0.01,
+steps:['TR＝P·Q＝(20－Q)Q＝20Q－Q²','MR＝20－2Q，MC＝2Q','令 MR＝MC：20－2Q＝2Q','解得 Q＝5'],e:'记住线性需求 P＝a－bQ 对应 MR＝a－2bQ，斜率是两倍，横截距是一半——老师第 36 条要你会画。'},
+{id:'n3',t:'num',lv:8,q:'承上题（P＝20－Q，TC＝Q²＋4，Q＝5）。求该垄断厂商的最大利润 π。',unit:'',ans:46,tol:0.01,
+steps:['P＝20－5＝15','TR＝15×5＝75','TC＝5²＋4＝29','π＝TR－TC＝75－29＝46'],e:'先代回需求函数求价格，再算总收益，最后减总成本；三步都要写出来才拿满分。'},
+{id:'n4',t:'num',lv:8,q:'某完全竞争厂商的短期总成本 STC＝Q³－6Q²＋15Q＋10，产品价格 P＝15。求利润最大化时的产量 Q。',unit:'',ans:4,tol:0.01,
+steps:['SMC＝dSTC/dQ＝3Q²－12Q＋15','完全竞争下 P＝MR＝15，令 SMC＝P：3Q²－12Q＋15＝15','整理得 3Q²－12Q＝0，即 3Q(Q－4)＝0','Q＝0 时亏损等于固定成本 10，故取 Q＝4'],e:'注意 P 同时也是 MR 和 AR；解出两个根时要说明舍去 Q＝0 的理由。'},
+{id:'n5',t:'num',lv:8,q:'已知需求函数 Q＝100－2P，求 P＝20 时的需求价格弹性（取绝对值，保留两位小数）。',unit:'',ans:0.67,tol:0.02,
+steps:['dQ/dP＝－2','P＝20 时 Q＝100－40＝60','Ed＝|dQ/dP|·(P/Q)＝2×20/60≈0.667'],e:'点弹性公式 Ed＝|dQ/dP|·(P/Q)，与弧弹性公式不同；结果小于 1，说明此时缺乏弹性。'}
+];
+
+/* ================= 计算题变式（第 8 关追加，同一模板换数字） ================= */
+CALCS.push(
+{id:'n6',t:'num',lv:8,q:'已知 U＝xy，Px＝3，Py＝4，收入 I＝120。求消费者均衡时 x 的购买量。',unit:'',ans:20,tol:0.01,
+steps:['MUx＝y，MUy＝x','MUx／MUy＝Px／Py ⇒ y／x＝3／4 ⇒ y＝0.75x','代入预算约束 3x＋4y＝120 得 3x＋3x＝120','解得 x＝20，y＝15，此时 U＝300'],e:'和第 8 关第一题是同一条模板，只换了数字。只要会求 MUx／MUy＝Px／Py 再代入预算约束，数字怎么变都不怕。'},
+{id:'n7',t:'num',lv:8,q:'某垄断厂商面临的需求函数 P＝30－2Q，总成本 TC＝Q²＋6。求利润最大化时的产量 Q。',unit:'',ans:5,tol:0.01,
+steps:['TR＝P·Q＝(30－2Q)Q＝30Q－2Q²','MR＝30－4Q（线性需求 P＝a－bQ 对应 MR＝a－2bQ）','MC＝2Q，令 MR＝MC：30－4Q＝2Q','解得 Q＝5（此时 P＝20，π＝100－31＝69）'],e:'斜率翻倍这一步最容易被算错：b＝2 时 MR 的系数是 4，不是 2。'},
+{id:'n8',t:'num',lv:8,q:'某完全竞争厂商的短期总成本 STC＝Q³－3Q²＋8Q＋20，产品价格 P＝8。求利润最大化时的产量 Q。',unit:'',ans:2,tol:0.01,
+steps:['SMC＝dSTC／dQ＝3Q²－6Q＋8','完全竞争下 P＝MR＝8，令 SMC＝P：3Q²－6Q＋8＝8','整理得 3Q²－6Q＝0，即 3Q(Q－2)＝0','Q＝0 时亏损等于固定成本 20；Q＝2 时 TC＝32、TR＝16，亏损 16＜20，故取 Q＝2'],e:'解出两个根后必须比较亏损：Q＝0 相当于停产，条件是 P≥AVC 才继续生产。'},
+{id:'n9',t:'num',lv:8,q:'已知需求函数 Q＝120－3P，求 P＝20 时的需求价格弹性（取绝对值）。',unit:'',ans:1,tol:0.02,
+steps:['dQ／dP＝－3','P＝20 时 Q＝120－60＝60','Ed＝|dQ／dP|·(P／Q)＝3×20／60＝1'],e:'Ed＝1 是单位弹性：此时降价不增加也不减少总收益，总收益在这一价格上达到最大。'},
+{id:'n10',t:'num',lv:8,q:'某商品的需求价格弹性为 2，若价格上升 5%，需求量将下降百分之多少（只填数字，如 10）？',unit:'%',ans:10,tol:0.5,
+steps:['Ed＝需求量变动百分比 ÷ 价格变动百分比','2＝需求量变动百分比 ÷ 5%','需求量变动百分比＝2×5%＝10%，方向与价格相反，即下降 10%'],e:'弹性题的固定写法：先写公式，再代数；方向靠“需求定律”补一句，不要写负号混进绝对值。'}
+);
+
+/* ================= 第 9 关　看图推结论 ================= */
+const FQ = [
+{id:'g1',t:'figq',lv:9,fig:['cost','','MC 依次穿过 AVC 与 AC 的最低点：左边 MC＜AC 使 AC 下降，右边 MC＞AC 使 AC 上升'],
+q:'看图作答：图中 MC 与 AC 的关系说明（　　）',
+o:['AC 最低点处 MC＝AC，且 MC 的最低点在 AC 最低点的左边','AC 上升时 MC 一定低于 AC','MC 与 AC 在任何产量水平上都相等','MC 的最低点就是 AC 的最低点'],a:0,
+e:'边际与平均的通用关系：边际在平均下方，平均被拉低；边际在平均上方，平均被抬高；相交处平均取极值。MC 先到最低点，随后才把 AC 拉到最低。'},
+{id:'g2',t:'figq',lv:9,fig:['mono','','垄断：MR＝MC 决定 Q*，此时价格为 P*，高于 MC，阴影三角为无谓损失'],
+q:'看图作答：图中由 MR＝MC 定出的产量，与社会最优产量相比（　　）',
+o:['偏低，因为 P* 高于 MC，本可多生产的部分没有生产','偏高，因为垄断厂商愿意多卖','两者相等，垄断同样实现资源最优配置','无法比较，要看成本曲线的形状'],a:0,
+e:'社会最优要求 P＝MC（多生产一单位对买者的价值等于成本）。垄断按 MR＝MC 生产，产量被压低、价格被抬高，缺口部分就是无谓损失。'},
+{id:'g3',t:'figq',lv:9,fig:['tpmp','','生产三阶段：Ⅰ AP 上升；Ⅱ AP 下降而 MP＞0；Ⅲ MP＜0'],
+q:'看图作答：第Ⅱ阶段被称为理性生产区间，理由是（　　）',
+o:['AP 已达最大并开始下降，但 MP 仍大于零，TP 继续增加','MP 已经为负，TP 开始下降','AP 与 MP 都还在上升','MP 恰好等于零，TP 达到最大'],a:0,
+e:'第Ⅰ阶段继续投入可变要素还能提高平均产量，没必要停；第Ⅲ阶段 MP＜0，多投入反而减产；只有第Ⅱ阶段 AP 下降而 TP 仍增加，厂商在此选择。'},
+{id:'g4',t:'figq',lv:9,fig:['pub','','公共物品需求纵向加总：把各人愿付价格相加，与 MC 相交定出最优供给量'],
+q:'看图作答：公共物品的需求曲线要纵向相加，根本原因是（　　）',
+o:['同一单位公共物品可同时被所有人消费，应把各人的边际收益（愿付价格）相加','公共物品可以分割后分别卖给不同消费者','公共物品的边际成本恒等于零','消费者人数越多，市场需求曲线越平坦'],a:0,
+e:'私人产品一人一份，同一价格下把数量横向相加；公共物品一份多人共享，同一数量下把价格纵向相加。最优条件是各人边际收益之和等于边际成本。'},
+{id:'g5',t:'figq',lv:9,fig:['ext','','负外部性：MSC 位于 MPC 上方，市场产量大于社会最优产量'],
+q:'看图作答：图中 MSC 位于 MPC 上方，由此可以判断（　　）',
+o:['存在负外部性，市场产量大于社会最优产量','存在正外部性，市场产量小于社会最优产量','市场已自发实现帕累托最优','厂商的私人成本高于社会成本'],a:0,
+e:'MSC＝MPC＋MEC。外部成本为正时 MSC 在上方，厂商只按私人成本决策，于是产量偏多；治理方向是让私人成本向上靠拢（征税、标准、产权界定）。'},
+{id:'g6',t:'figq',lv:9,fig:['ds','ceiling','最高限价低于均衡价格：需求量大于供给量，出现短缺'],
+q:'看图作答：政府把价格压在图中水平，市场将出现（　　）',
+o:['短缺，并伴随排队、配给与黑市交易','过剩，卖者竞相降价','仍是均衡，只是价格标签换了数字','供给量增加、需求量减少'],a:0,
+e:'限价低于均衡价时需求量大于供给量，缺口就是短缺。价格不能上涨，只能靠排队、票证、配给分配，黑市与变相涨价随之出现。'}
+];
+
+/* ================= 第 10 关　反向猜概念 ================= */
+const DEF = [
+{id:'d1',t:'def',lv:10,q:'“在效用水平不变的条件下，消费者增加一单位 X 所必须放弃的 Y 的数量”指的是（　　）',
+o:['边际技术替代率','边际效用','边际替代率','机会成本'],a:2,
+e:'效用不变→边际替代率 MRSxy＝MUx／MUy；产量不变→边际技术替代率。两个概念只差一个前提，最容易被写混。'},
+{id:'d2',t:'def',lv:10,q:'“厂商每多生产一单位产品所增加的总成本”指的是（　　）',
+o:['平均成本','边际成本','平均可变成本','固定成本'],a:1,
+e:'MC＝ΔTC／ΔQ＝dTC／dQ。它只由可变成本的变化决定，与固定成本无关，所以固定成本不影响最优产量。'},
+{id:'d3',t:'def',lv:10,q:'“把一定资源用于某种用途时所放弃的其他用途中可能获得的最高收益”指的是（　　）',
+o:['会计成本','机会成本','沉没成本','边际成本'],a:1,
+e:'两个关键词：放弃、最高。会计成本是账面上实际支出的钱；沉没成本是已经付出且收不回的支出，决策时不应再考虑。'},
+{id:'d4',t:'def',lv:10,q:'“交易之前一方掌握对方不知道的信息，结果劣质品把优质品挤出市场”指的是（　　）',
+o:['道德风险','逆向选择','搭便车','外部性'],a:1,
+e:'逆向选择在交易之前，隐藏信息（次品市场、投保前隐瞒病史）；道德风险在交易之后，隐藏行动（投保后不再小心）。'},
+{id:'d5',t:'def',lv:10,q:'“在产量不变的条件下，增加一单位劳动所能减少的资本投入量”指的是（　　）',
+o:['边际替代率','边际报酬','边际技术替代率','规模报酬'],a:2,
+e:'MRTS＝MPL／MPK，前提是产量不变。它递减，所以等产量线凸向原点，这与无差异曲线凸向原点是同一个道理。'},
+{id:'d6',t:'def',lv:10,q:'“价格下降 1%，需求量上升 2%”，这种情况属于（　　）',
+o:['需求缺乏弹性','需求单位弹性','需求富有弹性','供给富有弹性'],a:2,
+e:'Ed＝2＞1 为富有弹性，降价后总收益增加，这正是“薄利多销”的依据；缺乏弹性时降价反而使收益减少。'},
+{id:'d7',t:'def',lv:10,q:'“谁都可以使用，但一个人用了别人就少用，因此容易被过度使用”指的是（　　）',
+o:['公共物品','公共资源','自然垄断','准公共物品'],a:1,
+e:'公共物品是非竞争＋非排他，供给不足（搭便车）；公共资源是竞争＋非排他，过度使用（公地悲剧）。两个都叫“公共”，性质正好错开一格。'},
+{id:'d8',t:'def',lv:10,q:'“短期内不论是否生产都必须支付、且不随产量变化的那部分成本”指的是（　　）',
+o:['可变成本','固定成本','边际成本','隐性成本'],a:1,
+e:'固定成本对应不变要素，短期内无法调整。正因为停产也照付，所以只要 P≥AVC 就应继续生产，此时亏损小于停产的亏损。'}
+];
+
+/* ================= 第 11 关　找错句 ================= */
+const SPOT = [
+{id:'p1',t:'spot',lv:11,q:'下面三句话中，错误的一句是（　　）',
+o:['消费者收入增加会使正常品的需求曲线向右移动','该商品自身价格下降会使需求曲线向左移动','消费者偏好增强会使需求曲线向右移动'],a:1,
+e:'自身价格变化只引起“需求量的变动”，表现为沿同一条需求曲线移动，不会让整条曲线移动。这是全卷最高频的陷阱。'},
+{id:'p2',t:'spot',lv:11,q:'下面三句话中，错误的一句是（　　）',
+o:['MC 曲线穿过 AC 曲线的最低点','AC＝AFC＋AVC','MC 低于 AC 时，AC 处于上升状态'],a:2,
+e:'边际低于平均，平均被拉低：MC＜AC 时 AC 下降，MC＞AC 时 AC 上升，两者相等时 AC 最低。反过来说的一定错。'},
+{id:'p3',t:'spot',lv:11,q:'下面三句话中，错误的一句是（　　）',
+o:['垄断厂商的 MR 曲线在需求曲线下方，斜率是需求曲线的两倍','垄断厂商均衡时 P＞MC','垄断厂商可以像完全竞争厂商那样，由 MC 曲线导出供给曲线'],a:2,
+e:'垄断没有供给曲线。同一 MC 水平下，价格随需求曲线位置而变，价格与产量不存在一一对应关系。'},
+{id:'p4',t:'spot',lv:11,q:'下面三句话中，错误的一句是（　　）',
+o:['需求富有弹性时，降价使总收益增加','需求缺乏弹性时，提价使总收益增加','需求为单位弹性时，降价使总收益达到最大'],a:2,
+e:'Ed＝1 时价格变动不影响总收益，收益保持不变。说“降价使收益最大”是把“不变”错当成“最大”，方向与大小都错。'},
+{id:'p5',t:'spot',lv:11,q:'下面三句话中，错误的一句是（　　）',
+o:['第一阶段平均产量上升，边际产量大于平均产量','第三阶段边际产量为负，总产量下降','第二阶段边际产量为零，总产量达到最大'],a:2,
+e:'MP＝0、TP 最大是第二阶段与第三阶段的分界点，本身属于第二阶段的末端；第三阶段是 MP＜0 之后。'},
+{id:'p6',t:'spot',lv:11,q:'下面三句话中，错误的一句是（　　）',
+o:['负外部性时私人成本小于社会成本，产量大于社会最优','正外部性时市场产量大于社会最优','公共物品的最优供给条件是各消费者边际收益之和等于边际成本'],a:1,
+e:'方向相反：正外部性时私人收益小于社会收益，行为主体按私人收益决策，产量小于社会最优（疫苗接种、基础研究、教育都是这类）。'}
+];
+
+/* ================= 第 12 关　配对连线 ================= */
+const MATCH = [
+{id:'m1',t:'match',lv:12,q:'把四条曲线与它描述的对象配对（先点左列，再点右列）',
+pairs:[['无差异曲线','效用水平相同的两种商品组合'],['预算约束线','收入与价格既定下能买到的组合'],['等产量线','产量相同的两种生产要素组合'],['洛伦兹曲线','收入分配的不平等程度']],
+e:'前三条都在描述“等值组合”：等效用、等支出、等产量；洛伦兹曲线是人口累计比例对收入累计比例，弯曲程度即不平等程度。'},
+{id:'m2',t:'match',lv:12,q:'把曲线的形状与它背后的规律配对',
+pairs:[['需求曲线向右下方倾斜','边际效用递减'],['无差异曲线凸向原点','边际替代率递减'],['等产量线凸向原点','边际技术替代率递减'],['长期平均成本曲线呈 U 形','规模经济与规模不经济']],
+e:'三条倾斜或凸向的曲线，动力都来自“边际量递减”；只有 LAC 的 U 形来自规模经济，与固定成本无关（长期没有固定成本）。'},
+{id:'m3',t:'match',lv:12,q:'把术语与它的均衡条件配对',
+pairs:[['消费者均衡','MUx／Px＝MUy／Py'],['厂商利润最大化','MR＝MC'],['停止营业点','P＝min AVC'],['完全竞争长期均衡','P＝AC 的最低点']],
+e:'这四个条件是计算题与简答题的骨架。注意垄断的 MR＝MC 与完全竞争的 P＝MC 不是一回事，后者才是效率标准。'},
+{id:'m4',t:'match',lv:12,q:'把四种“变动”与它的含义配对',
+pairs:[['需求量的变动','自身价格引起，沿需求曲线移动'],['需求的变动','价格以外因素引起，整条曲线平移'],['供给量的变动','自身价格引起，沿供给曲线移动'],['供给的变动','价格以外因素引起，供给曲线平移']],
+e:'两两对称，考的就是“点移动 vs 曲线平移”。答题先写原因（自身价格／其他因素），再写表现（点移动／曲线平移）。'},
+{id:'m5',t:'match',lv:12,q:'把市场失灵的表现与实例配对',
+pairs:[['负外部性','工厂排污，下游渔民受损'],['正外部性','接种疫苗，他人感染风险下降'],['公共物品','路灯、国防、防洪堤'],['公共资源','公海渔业、牧场过度放牧']],
+e:'配套手段：负外部性征税，正外部性补贴，公共物品政府提供，公共资源界定产权或配额管制。'},
+{id:'m6',t:'match',lv:12,q:'把弹性数值与它的结论配对',
+pairs:[['Ed＞1','降价使总收益增加'],['Ed＜1','提价使总收益增加'],['Ed＝1','价格变动而总收益不变'],['Em＜0','该商品属于低档品']],
+e:'弹性的用处就是判断“价格动、收益怎么动”；Em 看正负分正常品与低档品，看是否大于 1 分必需品与奢侈品。'}
+];
+
+/* ================= 第 13 关　顺序与因果链 ================= */
+const ORDER = [
+{id:'o1',t:'order',lv:13,q:'消费者收入上升（正常品）：按顺序点出整个传导过程',
+items:['消费者收入上升','需求增加，需求曲线向右平移','均衡价格上升','均衡数量增加'],
+e:'链条固定：非价格因素 → 需求曲线平移 → 沿供给曲线移动 → 新的均衡价格与数量。价格与数量同向变动，是同一过程的两面。'},
+{id:'o2',t:'order',lv:13,q:'解一道垄断计算题：按顺序点出五个步骤',
+items:['由需求函数写出 TR＝P·Q','求 MR（线性需求时斜率是需求曲线的两倍）','令 MR＝MC 解出 Q*','把 Q* 代回需求函数求 P*','计算利润 π＝TR－TC'],
+e:'这是第 8 关两道 8 分计算题的固定五步。最常见的丢分点是漏掉“代回需求函数求价格”，直接拿 Q* 当价格算收益。'},
+{id:'o3',t:'order',lv:13,q:'消费者均衡计算：按顺序点出四个步骤',
+items:['分别求出 MUx 与 MUy','写出均衡条件 MUx／MUy＝Px／Py','把比例关系代入预算约束 PxX＋PyY＝I','解出 X、Y 并回代求效用 U'],
+e:'四步固定套路，参数换成任何数字都照此执行。最后回代求 U 是拿满分的关键一步，也是评分表上的独立得分点。'},
+{id:'o4',t:'order',lv:13,q:'同一条 TP 曲线：按可变要素投入从少到多，把关键点排好',
+items:['MP 上升到最大值','AP 达到最大值（此时 MP＝AP）','MP 下降但仍大于零，AP 继续下降','MP＝0，TP 达到最大值','MP＜0，TP 开始下降'],
+e:'三阶段的两个分界点：Ⅰ→Ⅱ 的界是 AP 最高点，Ⅱ→Ⅲ 的界是 MP＝0。老师标“重点的重点、能画图”的就是这条。'}
+];
+
+const ALL = QS.concat(TERMS, SHORTS, CALCS, FQ, DEF, SPOT, MATCH, ORDER);
+
+
+/* ================= 解析配图（内联 SVG，不依赖外部资源） ================= */
+const FC={d:'#5EA0FF',s:'#34D399',mc:'#FBBF24',ac:'#A78BFA',avc:'#F472B6',mr:'#FB7185',dim:'#7d8cb0',txt:'#9fb0d0',gold:'#FBBF24'};
+let FID=0;
+function mkS(x0,y0,x1,y1,xm,ym){return {x0,y0,x1,y1,xm,ym,X:q=>x0+(q/xm)*(x1-x0),Y:p=>y0-(p/ym)*(y0-y1)};}
+function cv(S,f,a,b,c,dash,sw){let d='';for(let i=0;i<=64;i++){const q=a+(b-a)*i/64,p=f(q);if(!isFinite(p)||p<-0.25||p>S.ym*1.6)continue;d+=(d?'L':'M')+S.X(q).toFixed(1)+' '+S.Y(p).toFixed(1)+' ';}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw||2}" stroke-linecap="round"${dash?' stroke-dasharray="5 4"':''}/>`;}
+function pt(S,q,p,c,r){return `<circle cx="${S.X(q).toFixed(1)}" cy="${S.Y(p).toFixed(1)}" r="${r||3}" fill="${c||'#fff'}"/>`;}
+function lb(S,q,p,t,c,an,fs){return `<text x="${S.X(q).toFixed(1)}" y="${S.Y(p).toFixed(1)}" fill="${c||FC.txt}" font-size="${fs||9.5}" text-anchor="${an||'start'}">${t}</text>`;}
+function vl(S,q,p0,p1,c){return `<line x1="${S.X(q).toFixed(1)}" y1="${S.Y(p0).toFixed(1)}" x2="${S.X(q).toFixed(1)}" y2="${S.Y(p1).toFixed(1)}" stroke="${c||FC.dim}" stroke-width="1" stroke-dasharray="3 3"/>`;}
+function hl(S,q0,q1,p,c){return `<line x1="${S.X(q0).toFixed(1)}" y1="${S.Y(p).toFixed(1)}" x2="${S.X(q1).toFixed(1)}" y2="${S.Y(p).toFixed(1)}" stroke="${c||FC.dim}" stroke-width="1" stroke-dasharray="3 3"/>`;}
+function arr(S,q0,p0,q1,p1,m,c){return `<line x1="${S.X(q0).toFixed(1)}" y1="${S.Y(p0).toFixed(1)}" x2="${S.X(q1).toFixed(1)}" y2="${S.Y(p1).toFixed(1)}" stroke="${c||FC.txt}" stroke-width="1.2" marker-end="url(#${m})"/>`;}
+function axs(S,m,ql,yl){
+  return `<line x1="${S.x0}" y1="${S.y0+7}" x2="${S.x0}" y2="${S.y1-4}" stroke="${FC.dim}" stroke-width="1.2" marker-end="url(#${m})"/>`
+    +`<line x1="${S.x0-7}" y1="${S.y0}" x2="${S.x1+5}" y2="${S.y0}" stroke="${FC.dim}" stroke-width="1.2" marker-end="url(#${m})"/>`
+    +`<text x="${S.x0-7}" y="${S.y1-6}" fill="${FC.txt}" font-size="10" font-style="italic" text-anchor="end">${yl||'P'}</text>`
+    +`<text x="${S.x1+4}" y="${S.y0+15}" fill="${FC.txt}" font-size="10" text-anchor="end">${ql||'Q'}</text>`
+    +`<text x="${S.x0-9}" y="${S.y0+11}" fill="#8ea0c4" font-size="9" text-anchor="end">O</text>`;
+}
+
+const FIGS = {
+  ds:{h:212, draw:(mode)=>{
+    const S=mkS(48,176,306,26,10,10), D=q=>9-0.8*q, Su=q=>1+0.9*q;
+    let g=axs(S,'M','Q','P');
+    if(mode==='shiftL'){
+      const D2=q=>7.4-0.8*q, q1=4.71,p1=5.24,q2=3.76,p2=4.39;
+      g+=cv(S,D,0,10,FC.d)+cv(S,Su,0,10,FC.s)+cv(S,D2,0,10,FC.d,true);
+      g+=pt(S,q1,p1,'#fff')+pt(S,q2,p2,'#fff');
+      g+=lb(S,q1+0.25,p1+0.55,'E₁')+lb(S,q2-0.35,p2-0.75,'E₂','#fff','end');
+      g+=arr(S,8.4,7.9,6.7,7.9,'M',FC.d)+lb(S,6.5,8.25,'D 左移',FC.d,'end',8.5);
+      g+=lb(S,9.5,2.5,'D',FC.d,'end')+lb(S,8.6,1.35,"D′",FC.d,'middle')+lb(S,9.4,9.2,'S',FC.s,'end');
+    }else if(mode==='shiftR'){
+      const S2=q=>2.8+0.9*q, q1=4.71,p1=5.24,q2=3.65,p2=6.08;
+      g+=cv(S,D,0,10,FC.d)+cv(S,Su,0,10,FC.s)+cv(S,S2,0,10,FC.s,true);
+      g+=pt(S,q1,p1,'#fff')+pt(S,q2,p2,'#fff');
+      g+=lb(S,q1+0.25,p1-0.65,'E₁','#fff')+lb(S,q2-0.3,p2+0.55,'E₂','#fff','end');
+      g+=arr(S,1.7,7.0,3.7,7.0,'M',FC.s)+lb(S,3.9,7.35,'S 右移',FC.s,'start',8.5);
+      g+=lb(S,9.5,2.2,'D',FC.d,'end')+lb(S,8.2,8.6,'S',FC.s,'end')+lb(S,7.1,9.4,"S′",FC.s,'end');
+    }else if(mode==='ceiling'){
+      const pc=3.2, qd=(9-pc)/0.8, qs=(pc-1)/0.9;
+      g+=cv(S,D,0,10,FC.d)+cv(S,Su,0,10,FC.s)+hl(S,0,9.6,pc,FC.gold);
+      g+=lb(S,9.4,pc-0.55,'限价',FC.gold,'end',8.5);
+      g+=`<line x1="${S.X(qs)}" y1="${S.Y(pc)}" x2="${S.X(qs)}" y2="${S.Y(pc-1.6)}" stroke="${FC.mr}" stroke-width="1.4"/>`;
+      g+=`<line x1="${S.X(qd)}" y1="${S.Y(pc)}" x2="${S.X(qd)}" y2="${S.Y(pc-1.6)}" stroke="${FC.mr}" stroke-width="1.4"/>`;
+      g+=`<line x1="${S.X(qs)}" y1="${S.Y(pc-1.2)}" x2="${S.X(qd)}" y2="${S.Y(pc-1.2)}" stroke="${FC.mr}" stroke-width="1.4" marker-start="url(#M)" marker-end="url(#M)"/>`;
+      g+=lb(S,(qs+qd)/2,pc-1.45,'短缺','#FB7185','middle',9);
+      g+=lb(S,9.4,9.2,'D',FC.d,'end')+lb(S,8.4,6.3,'S',FC.s,'end');
+    }else if(mode==='surplus'){
+      const ph=7.2, qd=(9-ph)/0.8, qs=(ph-1)/0.9;
+      g+=cv(S,D,0,10,FC.d)+cv(S,Su,0,10,FC.s)+hl(S,0,9.6,ph,FC.gold);
+      g+=lb(S,9.4,ph+0.5,'市价',FC.gold,'end',8.5);
+      g+=`<line x1="${S.X(qd)}" y1="${S.Y(ph)}" x2="${S.X(qd)}" y2="${S.Y(ph+1.4)}" stroke="${FC.mr}" stroke-width="1.4"/>`;
+      g+=`<line x1="${S.X(qs)}" y1="${S.Y(ph)}" x2="${S.X(qs)}" y2="${S.Y(ph+1.4)}" stroke="${FC.mr}" stroke-width="1.4"/>`;
+      g+=`<line x1="${S.X(qd)}" y1="${S.Y(ph+1.0)}" x2="${S.X(qs)}" y2="${S.Y(ph+1.0)}" stroke="${FC.mr}" stroke-width="1.4" marker-start="url(#M)" marker-end="url(#M)"/>`;
+      g+=lb(S,(qd+qs)/2,ph+1.45,'过剩','#FB7185','middle',9);
+      g+=lb(S,9.4,9.0,'D',FC.d,'end')+lb(S,8.2,5.2,'S',FC.s,'end');
+    }else if(mode==='movement'){
+      g+=cv(S,D,0,10,FC.d);
+      g+=pt(S,2,7.4,'#fff')+pt(S,7,3.4,'#fff');
+      g+=arr(S,2.5,7.05,3.6,6.45,'M',FC.gold);
+      g+=hl(S,0,2,7.4)+vl(S,2,0,7.4)+hl(S,0,7,3.4)+vl(S,7,0,3.4);
+      g+=lb(S,1.85,7.85,'P₁',FC.gold,'end')+lb(S,1.85,3.75,'P₂',FC.gold,'end');
+      g+=lb(S,2,0.45,'Q₁',FC.gold,'middle',8.5)+lb(S,7,0.45,'Q₂',FC.gold,'middle',8.5);
+      g+=lb(S,9.4,9.2,'D',FC.d,'end');
+      g+=lb(S,4.2,7.4,'沿曲线移动','#FBBF24','middle',8.5);
+    }else if(mode==='harvest'){
+      const S2=q=>2.8+0.9*q, q1=4.71,p1=5.24,q2=5.76,p2=4.39;
+      g+=cv(S,D,0,10,FC.d)+cv(S,Su,0,10,FC.s)+cv(S,S2,0,10,FC.s,true);
+      g+=pt(S,q1,p1,'#fff')+pt(S,q2,p2,'#fff');
+      g+=hl(S,0,q1,p1)+hl(S,0,q2,p2);
+      g+=lb(S,0.35,p1+0.45,'P₁',FC.gold)+lb(S,0.35,p2-0.95,'P₂ 大跌',FC.gold);
+      g+=lb(S,9.3,2.3,'D（缺乏弹性）',FC.d,'end',8.5);
+      g+=lb(S,8.9,8.3,'S',FC.s,'end')+lb(S,7.2,9.4,"S′",FC.s,'end');
+    }
+    return g;
+  }},
+
+  ind:{h:212, draw:(mode)=>{
+    const S=mkS(48,178,306,26,10,10);
+    let g=axs(S,'M','x','y');
+    if(mode==='budgetShift'){
+      g+=cv(S,x=>8-0.8*x,0,9.8,FC.s)+cv(S,x=>10-0.8*x,0,9.8,FC.s,true);
+      g+=cv(S,x=>20/x,2.2,10,FC.d);
+      g+=arr(S,2.2,5.1,2.2,7.1,'M',FC.s)+lb(S,2.5,6.2,'收入增加 → 平行右移',FC.s,'start',8.5);
+    }else{
+      g+=cv(S,x=>8-0.8*x,0,9.2,FC.s)+cv(S,x=>20/x,2.2,10,FC.d)+cv(S,x=>14/x,1.6,10,FC.d,true);
+      g+=pt(S,5,4,'#fff',3.4);
+      g+=hl(S,0,5,4)+vl(S,5,0,4);
+      g+=lb(S,5.2,4.55,'E',FC.gold,'start',10);
+      g+=lb(S,0.4,4.45,'y*',FC.gold,'end',8.5)+lb(S,4.85,0.45,'x*',FC.gold,'end',8.5);
+      g+=lb(S,8.2,2.95,'U₁',FC.d)+lb(S,6.9,1.35,'U₀',FC.d);
+      g+=lb(S,3.4,8.8,'预算线',FC.s,'start',8.5);
+    }
+    return g;
+  }},
+
+  indmap:{h:200, draw:()=>{
+    const S=mkS(48,168,306,24,10,10);
+    let g=axs(S,'M','x','y');
+    g+=cv(S,x=>13/x,1.4,10,FC.d,false,1.7)+cv(S,x=>20/x,2.2,10,FC.d)+cv(S,x=>30/x,3.2,10,FC.d,false,2.4);
+    g+=lb(S,9.6,1.6,'U₁',FC.d,'end')+lb(S,9.6,2.35,'U₂',FC.d,'end')+lb(S,9.5,3.3,'U₃',FC.d,'end');
+    g+=arr(S,1.5,1.8,3.6,7.4,'M',FC.gold)+lb(S,3.8,7.9,'效用增加',FC.gold,'start',9);
+    return g;
+  }},
+
+  mu:{h:200, draw:()=>{
+    const S=mkS(48,168,306,24,6.5,10);
+    let g=axs(S,'M','Q','U');
+    const m=[9,7,5,2.8,1.2,0.4];
+    m.forEach((v,i)=>{ const x=S.X(i+0.65), w=(S.X(1.3)-S.X(0.3)); g+=`<rect x="${x.toFixed(1)}" y="${S.Y(v).toFixed(1)}" width="${(w*0.72).toFixed(1)}" height="${(S.Y(0)-S.Y(v)).toFixed(1)}" fill="rgba(94,160,255,.32)" stroke="${FC.d}" stroke-width="1"/>`; });
+    g+=cv(S,q=>9.6*Math.exp(-0.42*q),0.2,6.2,FC.mc,false,1.8);
+    g+=lb(S,3.55,9.5,'MU 曲线',FC.mc,'middle',9);
+    g+=lb(S,4.3,7.4,'愿付价格 = MU',FC.txt,'start',8.5);
+    return g;
+  }},
+
+  tpmp:{h:286, draw:()=>{
+    const T=mkS(48,120,306,22,10,42), B=mkS(48,246,306,150,10,9.2);
+    const TP=L=>2.2*L*L-0.2*L*L*L, MP=L=>4.4*L-0.6*L*L, AP=L=>2.2*L-0.2*L*L;
+    let g=axs(T,'M','L','TP')+axs(B,'M','L','AP / MP');
+    [5.5,7.33].forEach(x=>{
+      g+=`<line x1="${T.X(x).toFixed(1)}" y1="${T.y1-4}" x2="${T.X(x).toFixed(1)}" y2="${B.y0}" stroke="#5b6a8f" stroke-width="1" stroke-dasharray="4 4"/>`;
+    });
+    g+=cv(T,TP,0.2,9.6,FC.d)+cv(B,AP,0.2,9.6,FC.ac)+cv(B,MP,0.2,9.6,FC.mc);
+    g+=pt(T,7.33,TP(7.33),FC.d)+lb(T,7.55,TP(7.33)+1.2,'TP 最大',FC.d,'start',8.5);
+    g+=pt(B,5.5,AP(5.5),'#fff')+lb(B,5.62,AP(5.5)+0.75,'MP 穿 AP 最高点',FC.ac,'start',8.5);
+    g+=lb(B,2.7,9.0,'Ⅰ',FC.gold,'middle',10)+lb(B,6.2,9.0,'Ⅱ',FC.gold,'middle',10)+lb(B,8.8,9.0,'Ⅲ',FC.gold,'middle',10);
+    g+=lb(T,9.5,TP(9.5)+1.4,'TP',FC.d,'end')+lb(B,9.5,AP(9.5)+0.35,'AP',FC.ac,'end')+lb(B,3.9,MP(3.9)+0.75,'MP',FC.mc,'middle');
+    g+=lb(T,0.35,38,'Ⅰ AP↑　Ⅱ MP>0,AP↓　Ⅲ MP<0',FC.gold,'start',8);
+    return g;
+  }},
+
+  cost:{h:214, draw:()=>{
+    const S=mkS(48,180,306,24,8,4.6);
+    const AVC=q=>1.2-0.28*q+0.04*q*q, MC=q=>1.2-0.56*q+0.12*q*q, AC=q=>AVC(q)+4/q;
+    let g=axs(S,'M','Q','成本');
+    g+=cv(S,MC,0.3,8,FC.mc)+cv(S,AVC,0.3,8,FC.avc)+cv(S,AC,1.4,8,FC.ac);
+    g+=pt(S,3.5,AVC(3.5),'#fff')+pt(S,5.4,AC(5.4),'#fff');
+    g+=hl(S,0,3.5,AVC(3.5),FC.mr)+vl(S,3.5,0,AVC(3.5),FC.mr);
+    g+=lb(S,0.55,0.48,'停止营业点 P=min AVC',FC.mr,'start',8.5);
+    g+=lb(S,5.28,AC(5.4)+0.45,'AC 最低点',FC.ac,'end',8.5);
+    g+=lb(S,7.9,MC(7.9),'MC',FC.mc,'end')+lb(S,7.9,AVC(7.9)+0.3,'AVC',FC.avc,'end')+lb(S,7.6,AC(7.6)+0.42,'AC',FC.ac,'end');
+    return g;
+  }},
+
+  lac:{h:200, draw:()=>{
+    const S=mkS(48,168,306,24,10,10);
+    let g=axs(S,'M','Q','LAC');
+    g+=cv(S,q=>9-1.6*q+0.11*q*q,0.4,9.6,FC.ac,false,2.2);
+    g+=vl(S,7.27,0,3.2,FC.gold)+lb(S,7.15,3.8,'LAC 最低点',FC.gold,'end',8.5);
+    g+=lb(S,1.2,7.6,'规模经济：LAC↓',FC.s,'start',8.5);
+    g+=lb(S,7.0,8.8,'规模不经济：LAC↑',FC.mr,'end',8.5);
+    return g;
+  }},
+
+  comp:{h:206, draw:()=>{
+    const S=mkS(48,172,306,24,10,10);
+    const AC=q=>6+0.05*(q-5)*(q-5), MC=q=>AC(q)+q*0.1*(q-5);
+    let g=axs(S,'M','Q','P');
+    g+=cv(S,AC,1.2,8.8,FC.ac)+cv(S,MC,0.3,8.5,FC.mc);
+    g+=`<line x1="${S.X(0)}" y1="${S.Y(6)}" x2="${S.X(9.4)}" y2="${S.Y(6)}" stroke="${FC.d}" stroke-width="2"/>`;
+    g+=pt(S,5,6,'#fff')+vl(S,5,0,6,FC.gold);
+    g+=lb(S,0.6,7.15,'P = MR = AR',FC.d,'start',9);
+    g+=lb(S,5.45,5.1,'E：P=MC=AC 最低点',FC.gold,'start',8.5);
+    g+=lb(S,8.7,7.25,'AC',FC.ac,'end')+lb(S,8.3,MC(8.5)-0.75,'MC',FC.mc,'end');
+    return g;
+  }},
+
+  iso:{h:206, draw:()=>{
+    const S=mkS(48,172,306,24,10,10);
+    let g=axs(S,'M','L','K');
+    g+=cv(S,k=>7-0.6*k,0,9.5,FC.s)+cv(S,k=>17/k,2.4,10,FC.d);
+    g+=pt(S,4.4,4.05,'#fff',3.4)+hl(S,0,4.4,4.05)+vl(S,4.4,0,4.05);
+    g+=lb(S,4.62,4.6,'E',FC.gold,'start',10);
+    g+=lb(S,0.4,7.35,'等成本线',FC.s,'start',8.5)+lb(S,9.4,2.8,'等产量线',FC.d,'end',8.5);
+    g+=lb(S,5.5,1.35,'MRTS = MPL/MPK',FC.txt,'start',8.5);
+    return g;
+  }},
+
+  mono:{h:214, draw:()=>{
+    const S=mkS(48,180,306,24,10,10);
+    const D=q=>10-q, MR=q=>10-2*q, MC=q=>1+0.6*q;
+    let g=axs(S,'M','Q','P');
+    g+=cv(S,D,0,9.4,FC.d)+cv(S,MR,0,4.6,FC.mr)+cv(S,MC,0,9.4,FC.mc);
+    const qm=3.46, pm=6.54, pmr=3.08, qc=5.63;
+    g+=`<polygon points="${S.X(qm)},${S.Y(pm)} ${S.X(qc)},${S.Y(D(qc))} ${S.X(qm)},${S.Y(pmr)}" fill="rgba(251,113,133,.18)" stroke="none"/>`;
+    g+=vl(S,qm,0,pm,FC.gold)+hl(S,0,qm,pm,FC.gold)+hl(S,qm,qc,D(qc),FC.dim);
+    g+=pt(S,qm,pm,'#fff')+lb(S,qm-0.2,pm+0.95,'P>MC',FC.gold,'end',9);
+    g+=lb(S,(qm+qc)/2+0.15,2.0,'无谓损失',FC.mr,'start',8.5);
+    g+=lb(S,9.5,1.2,'D',FC.d,'end')+lb(S,2.3,MR(2.3)-0.6,'MR',FC.mr,'start',8.5)+lb(S,8.6,MC(8.6)-0.7,'MC',FC.mc,'end');
+    g+=lb(S,qm-0.2,0.5,'Q*',FC.gold,'end',8.5);
+    return g;
+  }},
+
+  pd:{h:200, draw:()=>{
+    const S=mkS(48,168,306,24,10,10);
+    let g=axs(S,'M','Q','P');
+    g+=cv(S,q=>9-0.5*q,0,9.6,FC.d)+cv(S,q=>6-0.5*q,0,9.6,FC.ac);
+    g+=`<line x1="${S.X(0)}" y1="${S.Y(5.92)}" x2="${S.X(6.2)}" y2="${S.Y(5.92)}" stroke="${FC.gold}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    g+=`<line x1="${S.X(0)}" y1="${S.Y(4.08)}" x2="${S.X(3.9)}" y2="${S.Y(4.08)}" stroke="${FC.gold}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    g+=pt(S,6.15,5.92,FC.gold)+pt(S,3.85,4.08,FC.gold);
+    g+=lb(S,0.4,6.55,'P₁（弹性小，定价高）',FC.gold,'start',8.5);
+    g+=lb(S,0.4,3.35,'P₂（弹性大，定价低）',FC.gold,'start',8.5);
+    g+=lb(S,9.4,5.4,'市场 A',FC.d,'end',8.5)+lb(S,9.4,1.9,'市场 B',FC.ac,'end',8.5);
+    return g;
+  }},
+
+  pub:{h:206, draw:()=>{
+    const S=mkS(48,172,306,24,10,10);
+    const D1=q=>4-0.3*q, D2=q=>3-0.2*q, DS=q=>D1(q)+D2(q);
+    let g=axs(S,'M','Q','P');
+    g+=cv(S,D1,0,9.6,FC.ac)+cv(S,D2,0,9.6,FC.d)+cv(S,DS,0,9.6,FC.gold,false,2.4);
+    g+=`<line x1="${S.X(0)}" y1="${S.Y(3.2)}" x2="${S.X(9.6)}" y2="${S.Y(3.2)}" stroke="${FC.mc}" stroke-width="2"/>`;
+    g+=pt(S,7.6,3.2,'#fff')+vl(S,7.6,0,3.2,FC.gold);
+    g+=lb(S,7.75,2.2,'Q*',FC.gold,'start',9);
+    g+=lb(S,0.4,7.35,'ΣD（纵向加总）',FC.gold,'start',8.5);
+    g+=lb(S,9.5,0.55,'D₁',FC.ac,'end',8.5)+lb(S,9.5,1.6,'D₂',FC.d,'end',8.5)+lb(S,9.5,3.95,'MC',FC.mc,'end',8.5);
+    return g;
+  }},
+
+  lorenz:{h:206, draw:()=>{
+    const S=mkS(48,172,306,24,10,10);
+    let g=axs(S,'M','人口%','收入%');
+    g+=`<line x1="${S.X(0)}" y1="${S.Y(0)}" x2="${S.X(10)}" y2="${S.Y(10)}" stroke="#5b6a8f" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+    g+=cv(S,q=>Math.pow(q/10,1.9)*10,0,10,FC.gold,false,2.2);
+    g+=lb(S,7.4,9.0,'绝对平等线',FC.txt,'end',8.5);
+    g+=lb(S,7.0,3.2,'洛伦兹曲线',FC.gold,'start',8.5);
+    g+=`<path d="M${S.X(4).toFixed(1)},${S.Y(4).toFixed(1)} L${S.X(4).toFixed(1)},${S.Y(Math.pow(0.4,1.9)*10).toFixed(1)}" stroke="${FC.mr}" stroke-width="1" stroke-dasharray="3 3"/>`;
+    g+=lb(S,4.18,2.3,'不平等面积',FC.mr,'start',8.5);
+    return g;
+  }},
+
+  ext:{h:212, draw:()=>{
+    const S=mkS(48,178,306,24,10,10);
+    const D=q=>9-0.7*q, MPC=q=>1+0.5*q, MSC=q=>2.4+0.5*q;
+    let g=axs(S,'M','Q','成本');
+    g+=cv(S,D,0,9.6,FC.d)+cv(S,MPC,0,9.6,FC.s)+cv(S,MSC,0,9.6,FC.avc);
+    const q1=(9-1)/1.2, q2=(9-2.4)/1.2;
+    g+=pt(S,q1,D(q1),'#fff')+pt(S,q2,D(q2),'#fff');
+    g+=vl(S,q1,0,D(q1),FC.dim)+vl(S,q2,0,D(q2),FC.gold);
+    g+=lb(S,q1+0.18,3.1,'Q市场',FC.txt,'start',8.5)+lb(S,q2-0.18,4.2,'Q最优',FC.gold,'end',8.5);
+    g+=lb(S,9.5,MSC(9.5)+0.5,'MSC 社会成本',FC.avc,'end',8.5);
+    g+=lb(S,9.3,MPC(9.3)+0.85,'MPC 私人成本',FC.s,'end',8.5);
+    g+=lb(S,7.6,1.3,'D',FC.d,'end');
+    g+=lb(S,9.5,9.6,'负外部性：产量过大',FC.mr,'end',8.5);
+    return g;
+  }}
+};
+/* 题目 → 配图。格式：[图形, 模式, 图注] */
+const FIGMAP = {
+  c2:['ds','shiftL','需求曲线左移：正常品收入减少，同一价格下需求减少，均衡价格与数量同时下降'],
+  c3:['ds','surplus','价格高于均衡价：供给量大于需求量形成过剩，卖者降价，价格回落'],
+  c6:['ds','ceiling','最高限价低于均衡价：需求量大于供给量出现短缺，伴随排队、配给与黑市'],
+  j1:['ds','movement','需求量的变动＝沿同一条需求曲线移动；整条曲线平移才是“需求的变动”'],
+  j2:['ds','shiftR','供给增加是供给曲线右移；左移是供给减少'],
+  j5:['ds','harvest','农产品需求缺乏弹性：丰收使供给右移，价格大跌而销量增幅有限，总收益反而下降'],
+  c8:['ind','tangent','无差异曲线凸向原点＝切线斜率绝对值（边际替代率）递减'],
+  c9:['ind','budget','预算线斜率＝－Px／Py，由价格比决定；收入只决定截距'],
+  c10:['ind','tangent','消费者均衡：无差异曲线与预算线相切，MUx／Px＝MUy／Py'],
+  j8:['ind','tangent','切点处 MRSxy＝MUx／MUy＝Px／Py'],
+  j9:['indmap','','同一平面上任意两条无差异曲线互不相交，越远离原点效用越高'],
+  j10:['ind','budgetShift','收入增加、价格不变：预算线平行右移，斜率不变'],
+  j11:['ind','budget','斜率由两种商品的价格比决定，与收入无关'],
+  t7:['indmap','','无差异曲线三条特征：右下倾斜、凸向原点、互不相交'],
+  t9:['ind','budget','预算线：收入与价格既定，斜率－Px／Py'],
+  t10:['ind','tangent','消费者均衡：相切点即效用最大化的组合'],
+  c7:['mu','','边际效用递减 → 愿意支付的价格随数量下降 → 需求曲线右下倾斜'],
+  t6:['mu','','每多消费一单位，带来的满足越来越少，所以愿付价格越来越低'],
+  c12:['tpmp','','MP＞AP 时 AP 上升；MP＝AP 时 AP 达到最大'],
+  j12:['tpmp','','技术不变、其他要素固定，连续投入可变要素，MP 最终递减'],
+  j13:['tpmp','','MP＞0 时 TP 上升，MP＝0 时 TP 最大，MP＜0 时 TP 下降'],
+  j14:['tpmp','','MP 曲线从上方穿过 AP 曲线的最高点'],
+  s6:['tpmp','','生产三阶段：Ⅰ AP 上升；Ⅱ AP 下降而 MP＞0；Ⅲ MP＜0。理性区间是第二阶段'],
+  c14:['cost','','MC 低于 AC 时 AC 下降；MC 穿过 AC 的最低点'],
+  c16:['cost','','停止营业点：P＝AVC 最低点，低于此点必须停产'],
+  j15:['cost','','AC＝AFC＋AVC，不是 AFC＋MC'],
+  j16:['cost','','MC 依次穿过 AVC 和 AC 的最低点'],
+  t15:['cost','','P＝min AVC：此时生产与不生产的亏损相同，都等于全部固定成本'],
+  s3:['cost','','P≥AVC 就继续生产；P＝AVC 是停止营业点；P＜AVC 必须停产'],
+  c15:['lac','','长期平均成本 U 形：先规模经济后规模不经济，长期没有固定成本'],
+  j24:['lac','','长期无固定成本，U 形来自规模经济与规模不经济'],
+  c17:['comp','','长期均衡：P＝MR＝MC＝AC 最低点，经济利润为零'],
+  j17:['comp','','单个厂商是价格接受者，面对水平的需求曲线'],
+  j18:['comp','','价格固定，MR＝AR＝P，收益曲线斜率为零'],
+  j30:['comp','','长期均衡 P 落在 AC 最低点，只剩正常利润'],
+  c13:['iso','','等产量线斜率绝对值递减＝边际技术替代率递减'],
+  j23:['iso','','等产量线与等成本线相切＝要素最优组合，MPL／w＝MPK／r'],
+  c18:['mono','','垄断：需求曲线右下倾斜，MR 在 D 下方且斜率是两倍，横截距是一半'],
+  j19:['mono','','垄断没有供给曲线：价格与产量不存在一一对应关系'],
+  j25:['mono','','垄断均衡 MR＝MC，但此时 P＞MC'],
+  s4:['mono','','P＞MC 与无谓损失：垄断低效率的来源'],
+  n2:['mono','','MR＝MC 定产量 Q*，再回到需求曲线读出价格 P*'],
+  c19:['pd','','三级价格歧视：弹性小的市场定价高，弹性大的市场低价走量'],
+  j26:['pd','','需求弹性小的市场能承受更高价格'],
+  t18:['pd','','同一产品、不同价格；三级歧视按市场分割定价'],
+  j27:['pub','','公共物品需求纵向加总：社会边际收益＝各人边际收益之和'],
+  j31:['pub','','最优供给条件：ΣMB＝MC，即纵向加总的需求曲线与 MC 相交'],
+  j29:['lorenz','','洛伦兹曲线越弯曲，不平等面积越大，基尼系数越高'],
+  j20:['ext','','负外部性：私人成本低于社会成本，市场产量大于社会最优'],
+  s5:['ext','','负外部性产量过多、正外部性产量不足，都需要政府校正'],
+  n1:['ind','tangent','消费者均衡在切点：MUx／Px＝MUy／Py，同时满足预算约束']
+};
+ALL.forEach(q=>{ if(FIGMAP[q.id]) q.fig = FIGMAP[q.id]; });
+
+function figureHTML(f){
+  const M='ar'+(++FID);
+  const def=FIGS[f[0]];
+  if(!def) return '';
+  const body=def.draw(f[1],M);
+  return `<figure class="fig"><svg viewBox="0 0 330 ${def.h}" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="${M}" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="${FC.dim}"/></marker></defs>
+    ${body}</svg><figcaption>${f[2]||''}</figcaption></figure>`;
+}
+
+const LEVELS = [
+  {id:1, name:'第 1 关　需求 · 供给 · 弹性', desc:'第 1 章全部重点，12 题'},
+  {id:2, name:'第 2 关　消费者选择', desc:'效用、无差异曲线、预算线、吉芬商品，11 题'},
+  {id:3, name:'第 3 关　生产与成本', desc:'TP/AP/MP、等产量线、七条成本曲线，12 题'},
+  {id:4, name:'第 4 关　竞争与垄断', desc:'利润最大化、停止营业点、价格歧视，10 题'},
+  {id:5, name:'第 5 关　市场失灵', desc:'外部性、公共物品、信息不对称、洛伦兹曲线，10 题'},
+  {id:6, name:'第 6 关　名词解释 · 闪卡', desc:'20 条必背定义，自评对错，20 张卡'},
+  {id:7, name:'第 7 关　简答 · 论述', desc:'按要点多选，7 道大题练框架'},
+  {id:8, name:'第 8 关　计算题', desc:'消费者均衡、利润最大化、弹性，10 道（含换数字变式）'},
+  {id:9, name:'第 9 关　看图推结论', desc:'先看图再判断：6 张图对应 6 个必考结论'},
+  {id:10, name:'第 10 关　反向猜概念', desc:'只给定义和场景，倒过来选术语，8 题'},
+  {id:11, name:'第 11 关　找错句', desc:'三句话里挑出错误的那一句，6 题'},
+  {id:12, name:'第 12 关　配对连线', desc:'概念与结论左右配对，6 组 24 对'},
+  {id:13, name:'第 13 关　顺序与因果链', desc:'按顺序点出推导步骤，4 题'}
+];
+
+/* ================= 存档 ================= */
+const KEY='micro_game_v1';
+let SAVE = (function(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null') || {}; }catch(e){ return {}; } })();
+SAVE = Object.assign({unlocked:1, best:{}, wrong:[], xp:0, maxCombo:0, right:0, total:0}, SAVE);
+if(SAVE.unlocked>=8 && SAVE.unlocked<9) SAVE.unlocked=9;   // 老存档：直接放开第 9 关
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(SAVE)); }catch(e){} }
+
+/* ================= 音效 ================= */
+let AC=null, muted=false;
+function beep(freq, dur, type){
+  if(muted) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(.06,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime+dur);
+  }catch(e){}
+}
+
+/* ================= 状态 ================= */
+let G = {mode:null, lv:null, queue:[], idx:0, hp:3, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
+
+const $ = id => document.getElementById(id);
+
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('s-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='home') renderHome();
+}
+
+/* ================= 首页 ================= */
+function renderHome(){
+  const done = Object.keys(SAVE.best).length;
+  $('h-xp').textContent = SAVE.xp;
+  $('h-acc').textContent = SAVE.total ? Math.round(SAVE.right/SAVE.total*100)+'%' : '—';
+  $('h-streak').textContent = SAVE.maxCombo;
+  $('h-wrong').textContent = SAVE.wrong.length;
+  $('h-progress').textContent = Math.min(done,LEVELS.length)+' / '+LEVELS.length;
+  const bp=document.querySelector('.brand p'); if(bp) bp.textContent = ALL.length+' 道题　｜　'+LEVELS.length+' 个关卡　｜　答错掉血，连击加分';
+
+  $('levels').innerHTML = LEVELS.map(L=>{
+    const unlocked = L.id <= SAVE.unlocked;
+    const st = SAVE.best['L'+L.id] || 0;
+    const stars = st>=2.7?3:(st>=1.5?2:(st>0?1:0));
+    const starHTML = [0,1,2].map(i=>`<span class="${i<stars?'on':''}">★</span>`).join('');
+    return `<div class="level ${unlocked?'':'locked'} ${stars?'done':''}" onclick="${unlocked?`startLevel(${L.id})`:'lockedTip()'}">
+      <div class="no">${stars?'✓':L.id}</div>
+      <div class="info"><b>${L.name}</b><small>${L.desc}</small></div>
+      <div class="stars">${starHTML}</div>
+      <div class="go">${unlocked?'›':'🔒'}</div>
+    </div>`;
+  }).join('');
+}
+function lockedTip(){ beep(180,.15,'square'); }
+
+/* ================= 开始 ================= */
+function startLevel(lv){
+  const q = ALL.filter(x=>x.lv===lv);
+  const mx = lv>=12?5:3;
+  G = {mode:'level', lv:lv, maxHp:mx, queue:buildQueue(q), idx:0, hp:mx, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
+  $('p-timer').style.display='none';
+  $('p-title').textContent = LEVELS[lv-1].name;
+  go('play');
+  renderQ();
+}
+
+function startRush(){
+  G = {mode:'rush', lv:null, queue:buildQueue(QS).slice(0,60), idx:0, hp:5, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
+  $('p-timer').style.display='block';
+  $('p-title').textContent = '⚡ 极速挑战';
+  go('play');
+  tick();
+  G.timer = setInterval(()=>{
+    G.timeLeft--;
+    $('p-timer').textContent = G.timeLeft;
+    if(G.timeLeft<=0){ clearInterval(G.timer); finish(true); }
+  },1000);
+  renderQ();
+}
+
+function retryWrong(){
+  const list = QS.filter(q=>SAVE.wrong.includes(q.id));
+  if(!list.length){ return; }
+  G = {mode:'wrong', lv:null, queue:buildQueue(list), idx:0, hp:5, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
+  $('p-timer').style.display='none';
+  $('p-title').textContent = '📕 错题重练';
+  go('play');
+  renderQ();
+}
+
+function tick(){ $('p-timer').textContent = G.timeLeft; }
+
+/* ================= 渲染题目 ================= */
+const TAGS={c:'单选题',f:'判断题',term:'名词解释 · 闪卡',multi:'简答 · 关键词',num:'计算题',figq:'看图推结论',def:'反向猜概念',spot:'找错句',match:'配对连线',order:'顺序排序'};
+const CHOICE=['c','figq','def','spot'];
+function isChoice(q){ return CHOICE.indexOf(q.t)>=0; }
+
+function renderQ(){
+  const q = G.queue[G.idx];
+  if(!q){ finish(false); return; }
+  G.locked = false;
+  G.seq = (G.seq||0) + 1;
+  const card = $('p-card');
+  card.className = 'qcard';
+  card.querySelectorAll('.fig').forEach(e=>e.remove());
+  $('p-tag').textContent = TAGS[q.t] || '题目';
+  $('p-q').textContent = q.q;
+  $('p-fb').innerHTML = '';
+
+  if(G.mode==='rush'){
+    $('p-sub').textContent = '第 ' + (G.idx+1) + ' 题　得分 ' + G.score;
+    $('p-bar').style.width = (G.timeLeft/60*100) + '%';
+  }else{
+    const total = G.queue.length;
+    $('p-sub').textContent = (G.idx+1) + ' / ' + total + '　得分 ' + G.score;
+    $('p-bar').style.width = (G.idx/total*100) + '%';
+  }
+  renderHp();
+
+  const wrap = $('p-opts');
+  wrap.innerHTML = '';
+  wrap.className = 'opts';
+
+  if(q.t==='figq' && q.fig){
+    card.insertAdjacentHTML('beforeend', figureHTML(q.fig));
+  }
+  if(isChoice(q)){
+    wrap.innerHTML = q.o.map((opt,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${opt}</span></button>`).join('');
+    wrap.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(parseInt(b.dataset.i,10), b));
+  }else if(q.t==='f'){
+    wrap.className = 'opts tfwrap';
+    wrap.innerHTML = `<button class="opt" data-i="1"><span class="k">✓</span><span>正确</span></button>
+                      <button class="opt" data-i="0"><span class="k">✗</span><span>错误</span></button>`;
+    wrap.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(parseInt(b.dataset.i,10), b));
+  }else if(q.t==='term'){
+    renderTerm(q);
+  }else if(q.t==='multi'){
+    renderMulti(q);
+  }else if(q.t==='num'){
+    renderNum(q);
+  }else if(q.t==='match'){
+    renderMatch(q);
+  }else if(q.t==='order'){
+    renderOrder(q);
+  }
+}
+
+/* ---------- 名字解释闪卡 ---------- */
+function renderTerm(q){
+  const wrap = $('p-opts');
+  wrap.className = '';
+  wrap.innerHTML = `
+    <div class="flash" id="flash">
+      <div class="flash-hint" id="flash-hint"><b>先在心里默背</b>定义 + 关键词，再点开对照</div>
+      <div class="flash-body" id="flash-body" style="display:none">
+        <div class="def">${q.a}</div>
+        <div class="keys">${q.keys.map(k=>`<span>${k}</span>`).join('')}</div>
+        <div class="note">${q.e}</div>
+      </div>
+    </div>
+    <div id="term-btns" class="tfwrap" style="display:none;margin-top:12px">
+      <button class="opt" id="tb-ok"><span class="k">✓</span><span>背出来了</span></button>
+      <button class="opt" id="tb-no"><span class="k">✗</span><span>没背住</span></button>
+    </div>`;
+  $('flash').onclick = ()=>{
+    if(G.locked) return;
+    $('flash').classList.add('open');
+    $('flash-hint').style.display='none';
+    $('flash-body').style.display='block';
+    $('term-btns').style.display='flex';
+  };
+  $('tb-ok').onclick = ()=>{
+    if(G.locked) return; G.locked = true;
+    $('term-btns').style.display = 'none';
+    settle(true, q, `<div class="k">${q.a}</div><div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`);
+  };
+  $('tb-no').onclick = ()=>{
+    if(G.locked) return; G.locked = true;
+    $('term-btns').style.display = 'none';
+    settle(false, q, `<div class="k">标准答案：${q.a}</div><div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`);
+  };
+}
+
+/* ---------- 简答/论述：关键词多选 ---------- */
+function renderMulti(q){
+  const wrap = $('p-opts');
+  wrap.className = '';
+  const pairs = shuffle(q.chips.map(c=>({x:c[0], ok:!!c[1]})));
+  wrap.innerHTML = `<div class="chips" id="chips">` +
+    pairs.map((p,i)=>`<button class="chip" data-i="${i}">${p.x}</button>`).join('') +
+    `</div><div class="chips-tip">选出这道题必须写到的要点；漏选、多选都判错</div>
+     <button class="btn" id="multi-submit">提交</button>`;
+
+  const sel = new Set();
+  wrap.querySelectorAll('.chip').forEach(b=>{
+    b.onclick = ()=>{
+      if(G.locked) return;
+      const i = b.dataset.i;
+      if(sel.has(i)){ sel.delete(i); b.classList.remove('on'); }
+      else { sel.add(i); b.classList.add('on'); }
+      beep(520,.04);
+    };
+  });
+  $('multi-submit').onclick = ()=>{
+    if(G.locked) return;
+    if(!sel.size){ floatText('至少选一条','#fbbf24'); return; }
+    G.locked = true;
+    const totalOK = pairs.filter(p=>p.ok).length;
+    let hit = 0; const miss = [], extra = [];
+    pairs.forEach((p,i)=>{
+      const chosen = sel.has(String(i));
+      const b = wrap.querySelector(`.chip[data-i="${i}"]`);
+      if(p.ok){
+        if(chosen){ hit++; b.classList.add('correct'); } else { miss.push(p.x); b.classList.add('miss'); }
+      }else if(chosen){ extra.push(p.x); b.classList.add('picked-wrong'); }
+      b.onclick = null;
+    });
+    const isRight = (hit===totalOK && miss.length===0 && extra.length===0);
+    let fb = `<div class="k">应写要点 ${totalOK} 条，你写对 ${hit} 条</div>`;
+    if(miss.length) fb += `<div style="color:#fb7185;margin-top:4px">漏掉：${miss.join('、')}</div>`;
+    if(extra.length) fb += `<div style="color:#fb7185;margin-top:4px">多余：${extra.join('、')}</div>`;
+    fb += `<div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`;
+    settle(isRight, q, fb);
+    $('multi-submit').style.display = 'none';
+    wrap.style.opacity = '.35';
+    wrap.style.pointerEvents = 'none';
+  };
+}
+
+/* ---------- 计算题：填数判分 ---------- */
+function renderNum(q){
+  const wrap = $('p-opts');
+  wrap.className = '';
+  wrap.innerHTML = `<div class="numwrap">
+      <input id="num-in" type="number" inputmode="decimal" step="any" placeholder="输入你的答案" autocomplete="off">
+      <span class="unit">${q.unit||''}</span>
+    </div>
+    <button class="btn" id="num-submit">提交答案</button>
+    <button class="btn ghost small" style="margin-top:9px" id="num-hint">不会，直接看解题步骤（扣一条命）</button>`;
+  const doSubmit = ()=>{
+    if(G.locked) return;
+    const v = parseFloat($('num-in').value);
+    if(isNaN(v)){ floatText('先填个数字','#fbbf24'); return; }
+    G.locked = true;
+    const isRight = Math.abs(v - q.ans) <= (q.tol||0.005);
+    const fb = `<div class="k">正确答案：${q.ans}${q.unit||''}</div>
+      <div style="margin-top:8px;color:#cfe0ff">解题步骤</div>
+      <ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+      ${q.e?`<div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`:''}`;
+    settle(isRight, q, fb);
+    $('num-in').disabled = true;
+    $('num-submit').style.display = 'none';
+    $('num-hint').style.display = 'none';
+  };
+  $('num-submit').onclick = doSubmit;
+  $('num-in').addEventListener('keydown', e=>{ if(e.key==='Enter') doSubmit(); });
+  $('num-hint').onclick = ()=>{
+    if(G.locked) return;
+    G.locked = true;
+    G.combo = 0; G.wrong++; G.hp--;
+    SAVE.wrong = Array.from(new Set(SAVE.wrong.concat([q.id]))); SAVE.total++;
+    save();
+    const dead = G.mode==='level' && G.hp<=0;
+    const isLast = G.idx + 1 >= G.queue.length;
+    const figH = q.fig ? figureHTML(q.fig) : '';
+    const fb = `<div class="feedback bad"><b>没关系，这是这道题的完整解法</b>${figH}
+      <div style="color:#cfe0ff;margin-top:6px">解题步骤</div>
+      <ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <div style="margin-top:6px">正确答案：${q.ans}${q.unit||''}</div></div>`;
+    $('p-fb').innerHTML = '';
+    $('p-fb').insertAdjacentHTML('beforeend', fb);
+    const btn = document.createElement('button');
+    btn.className = 'btn'; btn.style.marginTop = '12px';
+    btn.textContent = dead ? '生命耗尽，看结果' : (isLast ? '完成本关' : '下一题');
+    btn.onclick = ()=>{ if(dead||isLast) finish(false); else { G.idx++; renderQ(); } };
+    $('p-fb').appendChild(btn);
+    renderHp();
+  };
+}
+
+function renderHp(){
+  const n = G.maxHp || (G.mode==='level'?3:5);
+  $('p-hp').innerHTML = [1,2,3,4,5].slice(0,n).map(i=>`<span class="${i<=G.hp?'':'dead'}">❤</span>`).join('');
+}
+
+/* ---------- 配对连线 ---------- */
+function renderMatch(q){
+  const wrap = $('p-opts');
+  wrap.className = '';
+  const L = shuffle(q.pairs.map((p,i)=>({txt:p[0], i:i})));
+  const R = shuffle(q.pairs.map((p,i)=>({txt:p[1], i:i})));
+  wrap.innerHTML = `<div class="matchwrap">
+      <div class="mcol" id="m-left">${L.map(o=>`<button class="mitem" data-i="${o.i}">${o.txt}</button>`).join('')}</div>
+      <div class="mcol" id="m-right">${R.map(o=>`<button class="mitem" data-i="${o.i}">${o.txt}</button>`).join('')}</div>
+    </div><div class="chips-tip">先点左列一条，再点右列与它对应的一条；点错扣一条命</div>`;
+
+  let sel = null, done = 0, mistakes = 0;
+  const resetSel = ()=>{ if(sel){ sel.classList.remove('on'); sel = null; } };
+
+  const finishMatch = ()=>{
+    const ok = (mistakes===0 && G.hp>0);
+    const lines = q.pairs.map(p=>`<div style="margin-top:3px">${p[0]}　—　${p[1]}</div>`).join('');
+    const fb = `<div class="k">${ok?'全部配对正确':(G.hp<=0?'生命耗尽':'配对有误，正确配对如下')}</div>${lines}
+      <div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`;
+    settle(ok, q, fb, {noHp:true});
+  };
+
+  wrap.querySelectorAll('#m-left .mitem').forEach(b=>{
+    b.onclick = ()=>{ if(G.locked) return; resetSel(); sel = b; b.classList.add('on'); beep(560,.04); };
+  });
+  wrap.querySelectorAll('#m-right .mitem').forEach(b=>{
+    b.onclick = ()=>{
+      if(G.locked) return;
+      if(!sel){ floatText('先点左列','#fbbf24'); return; }
+      if(b.classList.contains('done')) return;
+      if(b.dataset.i === sel.dataset.i){
+        b.classList.add('correct','done'); sel.classList.add('correct','done');
+        sel = null; done++; beep(780,.07);
+        if(done === q.pairs.length) finishMatch();
+      }else{
+        mistakes++; G.hp--; G.combo = 0; renderHp(); beep(200,.18,'sawtooth');
+        b.classList.add('bad'); const t = b; setTimeout(()=>t.classList.remove('bad'), 420);
+        resetSel();
+        if(G.hp <= 0) finishMatch();
+      }
+    };
+  });
+}
+
+/* ---------- 顺序排序 ---------- */
+function renderOrder(q){
+  const wrap = $('p-opts');
+  wrap.className = '';
+  const list = shuffle(q.items.map((txt,i)=>({txt:txt, i:i})));
+  wrap.innerHTML = `<div class="orderwrap">${list.map(o=>`<button class="oitem" data-t="${o.i}"><span class="n">?</span><span>${o.txt}</span></button>`).join('')}</div>
+    <div class="chips-tip">按正确顺序依次点击；点错扣一条命，点对的会标上序号</div>`;
+
+  let step = 0, mistakes = 0;
+  const finishOrder = ()=>{
+    const ok = (mistakes===0 && G.hp>0);
+    const fb = `<div class="k">${ok?'顺序完全正确':(G.hp<=0?'生命耗尽':'顺序有误')}</div>
+      <div style="margin-top:4px;color:#cfe0ff">正确顺序</div>
+      <ol class="steps">${q.items.map(x=>`<li>${x}</li>`).join('')}</ol>
+      <div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`;
+    settle(ok, q, fb, {noHp:true});
+  };
+
+  wrap.querySelectorAll('.oitem').forEach(b=>{
+    b.onclick = ()=>{
+      if(G.locked || b.classList.contains('done')) return;
+      if(parseInt(b.dataset.t,10) === step){
+        step++;
+        b.classList.add('done'); b.querySelector('.n').textContent = step;
+        beep(700+step*60,.07);
+        if(step === q.items.length) finishOrder();
+      }else{
+        mistakes++; G.hp--; G.combo = 0; renderHp(); beep(200,.18,'sawtooth');
+        b.classList.add('bad'); const t = b; setTimeout(()=>t.classList.remove('bad'), 420);
+        if(G.hp <= 0) finishOrder();
+      }
+    };
+  });
+}
+
+/* ================= 判定 ================= */
+function answer(pick, btn){
+  if(G.locked) return;
+  G.locked = true;
+  const q = G.queue[G.idx];
+  const isRight = pick === q.a;
+  const wrap = $('p-opts');
+
+  if(isRight){
+    btn.classList.add('correct');
+  }else{
+    btn.classList.add('picked-wrong');
+    if(isChoice(q)){ wrap.querySelectorAll('.opt')[q.a].classList.add('correct'); }
+    else { wrap.querySelector(`.opt[data-i="${q.a}"]`).classList.add('correct'); }
+  }
+  wrap.querySelectorAll('.opt').forEach(b=>{
+    b.onclick = null;
+    if(!b.classList.contains('correct') && !b.classList.contains('picked-wrong')) b.classList.add('dim');
+  });
+
+  const fb = isChoice(q)
+    ? `<div class="k">正确答案：${'ABCD'[q.a]}．${q.o[q.a]}</div><div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`
+    : `<div class="k">正确答案：${q.a?'正确':'错误'}</div><div style="margin-top:6px;color:#b9c8ea">${q.e}</div>`;
+  settle(isRight, q, fb);
+}
+
+/* 统一结算：加分/扣血 → 反馈 → 自动或手动进入下一题 */
+function settle(isRight, q, fbHTML, opt){
+  const card = $('p-card');
+  const seq = G.seq;
+
+  if(isRight){
+    G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.right++; G.score += points();
+    SAVE.xp += 10; SAVE.right++; SAVE.total++;
+    SAVE.maxCombo = Math.max(SAVE.maxCombo, G.maxCombo);
+    card.classList.add('right');
+    beep(760,.09); setTimeout(()=>beep(1040,.10),90);
+    floatText('+' + points(), '#34d399');
+    if(G.combo>=3) showCombo(G.combo);
+  }else{
+    G.combo = 0; G.wrong++; if(!(opt && opt.noHp)) G.hp--;
+    SAVE.wrong = Array.from(new Set(SAVE.wrong.concat([q.id])));
+    SAVE.total++;
+    card.classList.add('wrong');
+    beep(200,.2,'sawtooth');
+    if(G.mode==='rush'){ G.timeLeft = Math.max(0, G.timeLeft-3); tick(); }
+  }
+  save();
+  renderHp();
+  if(G.mode==='rush') $('p-sub').textContent = '第 ' + (G.idx+1) + ' 题　得分 ' + G.score;
+  else $('p-sub').textContent = (G.idx+1) + ' / ' + G.queue.length + '　得分 ' + G.score;
+
+  const dead = G.mode==='level' && G.hp<=0;
+  const isLast = G.idx + 1 >= G.queue.length;
+  const box = $('p-fb');
+  const figHTML = (q.fig && q.t!=='figq') ? figureHTML(q.fig) : '';
+  box.innerHTML = `<div class="feedback ${isRight?'ok':'bad'}"><b>${isRight?'答对了':'答错了'}</b>${figHTML}${fbHTML}</div>`;
+
+  const auto = isRight && !dead && !isLast && (isChoice(q) || q.t==='f');
+  if(auto){
+    setTimeout(()=>{
+      if(G.seq !== seq) return;
+      if(!$('s-play').classList.contains('active')) return;
+      if(G.hp <= 0) return;
+      G.idx++; renderQ();
+    }, 950);
+  }else{
+    const btn = document.createElement('button');
+    btn.className = 'btn'; btn.style.marginTop = '12px';
+    btn.textContent = dead ? '生命耗尽，看结果' : (isLast ? '完成本关' : '下一题');
+    btn.onclick = ()=>{ if(dead||isLast) finish(false); else { G.idx++; renderQ(); } };
+    box.appendChild(btn);
+  }
+}
+
+
+function points(){
+  const mult = Math.min(1 + 0.1*(G.combo-1), 3);
+  return Math.round(100*mult/10)*10;
+}
+
+function floatText(txt,color){
+  const d = document.createElement('div');
+  d.className='float'; d.textContent=txt; d.style.color=color;
+  d.style.left='50%'; d.style.top='24%'; d.style.transform='translateX(-50%)';
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),900);
+}
+function showCombo(n){
+  let el = document.querySelector('.combo');
+  if(!el){ el=document.createElement('div'); el.className='combo'; document.body.appendChild(el); }
+  el.textContent = '🔥 连击 ×' + n;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+}
+
+/* ================= 结算 ================= */
+let lastResult = null;
+function finish(timeUp){
+  if(G.timer) clearInterval(G.timer);
+  const answered = G.right + G.wrong;
+  const acc = answered ? G.right/answered : 0;
+  const stars = G.mode==='level' ? (acc>=0.9?3:(acc>=0.7?2:1)) : 0;
+
+  if(G.mode==='level'){
+    const s = stars;
+    if(s > (SAVE.best['L'+G.lv]||0)){
+      SAVE.best['L'+G.lv] = s;
+    }
+    if(G.hp>0 && G.lv===SAVE.unlocked && SAVE.unlocked<LEVELS.length) SAVE.unlocked++;
+    G.passed = G.hp>0;
+  }
+  save();
+
+  $('r-score').textContent = G.score;
+  $('r-desc').textContent = timeUp ? '时间到！' : (G.mode==='level' ? (G.hp>0 ? '本关通过' : '生命耗尽') : '本轮结束');
+  $('r-acc').textContent = Math.round(acc*100)+'%';
+  $('r-combo').textContent = G.maxCombo;
+  $('r-right').textContent = G.right;
+  $('r-wrong').textContent = G.wrong;
+
+  const starBox = $('r-stars');
+  starBox.innerHTML = G.mode==='level'
+    ? [0,1,2].map(i=>`<span class="${i<stars?'on':''}">★</span>`).join('')
+    : '';
+
+  const tip = $('r-tip');
+  const weak = new Set(G.wrongList.map(q=>q.lv));
+  if(G.mode==='level' && G.hp<=0){
+    tip.style.display='block';
+    tip.className='feedback bad';
+    tip.innerHTML = '<b>血量用完了</b>本关不算通过，从第 1 题重来。先回速记手册把这一章的定义看一遍，再回来打。';
+  }else if(G.mode==='level' && stars===3){
+    tip.style.display='block';
+    tip.className='feedback ok';
+    tip.innerHTML = '<b>满星通过</b>这一关你已经稳了，去下一关。';
+  }else{
+    tip.style.display='none';
+  }
+
+  const next = $('r-next');
+  if(G.mode==='level'){
+    if(G.hp>0 && G.lv<LEVELS.length){ next.textContent='进入第 ' + (G.lv+1) + ' 关'; lastResult={act:'next', lv:G.lv+1}; }
+    else if(G.hp>0){ next.textContent='全部通关，再刷一遍'; lastResult={act:'next', lv:G.lv}; }
+    else { next.textContent='重来本关'; lastResult={act:'next', lv:G.lv}; }
+  }else{
+    next.textContent='再来一局'; lastResult={act:'again'};
+  }
+  go('result');
+}
+function nextAction(){
+  if(!lastResult) return go('home');
+  if(lastResult.act==='next') startLevel(lastResult.lv);
+  else if(G.mode==='rush') startRush();
+  else retryWrong();
+}
+
+/* ================= 错题本 ================= */
+function answerText(q){
+  if(q.t==='c') return q.o[q.a];   // 选项顺序每局都随机，错题本只给内容，不给字母
+  if(q.t==='f') return q.a ? '正确' : '错误';
+  if(q.t==='term') return q.a;
+  if(q.t==='multi') return q.chips.filter(c=>c[1]).map(c=>c[0]).join('；');
+  if(q.t==='num') return q.ans + (q.unit||'');
+  if(q.t==='match') return q.pairs.map(p=>p[0]+'—'+p[1]).join('；');
+  if(q.t==='order') return q.items.join(' → ');
+  return '';
+}
+function showWrong(){
+  const list = ALL.filter(q=>SAVE.wrong.includes(q.id));
+  $('wronglist').innerHTML = list.length ? list.map(q=>{
+    const extra = q.t==='num'
+      ? `<div class="e">步骤：${q.steps.join('　→　')}</div>`
+      : `<div class="e">${q.e||''}</div>`;
+    return `<div class="wrongitem">
+      <div class="q">${q.q}</div>
+      <div class="a">答案：${answerText(q)}</div>
+      ${q.fig ? figureHTML(q.fig) : ''}
+      ${extra}
+    </div>`;
+  }).join('') : '<div class="empty">还没有错题，先去闯关吧。</div>';
+  go('wrong');
+}
+function clearWrong(){
+  SAVE.wrong = []; save(); showWrong();
+}
+function resetAll(){
+  if(confirm('确定要清空所有进度吗？')){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+}
+
+function quit(){
+  if(G.timer) clearInterval(G.timer);
+  go('home');
+}
+function shuffle(a){
+  a = a.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+/* 每道选择题的选项位置随机重排，答案下标同步跟着走；判断题固定“正确/错误”不动 */
+function prep(q){
+  if(!isChoice(q)) return q;
+  const n = q.o.length;
+  let order = shuffle(Array.from({length:n},(_,i)=>i));
+  if(order.every((v,i)=>v===i)) order = order.map((_,i)=>order[(i+1)%n]);
+  return {
+    id:q.id, t:q.t, lv:q.lv, q:q.q, e:q.e, fig:q.fig,
+    o:order.map(i=>q.o[i]),
+    a:order.indexOf(q.a)
+  };
+}
+function buildQueue(list){ return shuffle(list).map(prep); }
+
+renderHome();
+</script>
+</body>
+</html>

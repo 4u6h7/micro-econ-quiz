@@ -52,6 +52,14 @@ body{
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);box-shadow:none;color:#eef3ff}
 .btn.small{padding:10px;font-size:13px;border-radius:12px}
+.btn.sticky{position:sticky;bottom:8px;z-index:9;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.drill{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:2px 0 12px}
+.drill button{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.21);border-radius:12px;padding:10px 4px;color:#f4f7ff;font-size:12.5px;font-family:inherit}
+.drill button:active{transform:scale(.98)}
+.modal{position:fixed;inset:0;background:rgba(6,10,20,.84);display:none;z-index:99;padding:22px;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.modal .card{width:100%;max-width:420px;background:#141d33;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px}
+.modal textarea{width:100%;height:110px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#eef3ff;font-size:12px;padding:8px;font-family:inherit;word-break:break-all}
 
 /* ---------- 顶栏 ---------- */
 .hud{display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -184,12 +192,17 @@ body{
       <div class="stat"><b id="h-streak">0</b><i>最高连击</i></div>
     </div>
 
+    <div class="sec-title"><span>冲刺入口</span><span>不扣命</span></div>
+    <button class="btn" style="margin:2px 0 10px" onclick="startMock()">🕒 限时模拟　30 题 / 40 分钟</button>
+    <div class="drill" id="drillbox"></div>
+    <button class="btn ghost" style="margin-bottom:10px" onclick="showWrong()">📕 我的错题本（<span id="h-wrong">0</span>）</button>
+    <button class="btn ghost" style="margin-bottom:14px" onclick="openBackup()">📦 导出 / 导入进度码</button>
+
     <div class="sec-title"><span>关卡地图</span><span id="h-progress">0 / 8</span></div>
     <div id="levels"></div>
 
     <div class="sec-title"><span>其他玩法</span></div>
     <button class="btn ghost" style="margin-bottom:10px" onclick="startRush()">⚡ 60 秒极速挑战</button>
-    <button class="btn ghost" style="margin-bottom:10px" onclick="showWrong()">📕 我的错题本（<span id="h-wrong">0</span>）</button>
     <button class="btn ghost small" onclick="resetAll()">重置全部进度</button>
   </section>
 
@@ -1223,6 +1236,7 @@ function renderHome(){
       <div class="go">${unlocked?'›':'🔒'}</div>
     </div>`;
   }).join('');
+  renderDrill();
 }
 function lockedTip(){ beep(180,.15,'square'); }
 
@@ -1233,6 +1247,7 @@ function startLevel(lv){
   const mx = lv>=12?6:5;
   G = {mode:'level', lv:lv, maxHp:mx, revived:false, queue:buildQueue(q), idx:0, hp:mx, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
   $('p-timer').style.display='none';
+  $('p-hp').style.display='flex';
   $('p-title').textContent = LEVELS[lv-1].name;
   go('play');
   renderQ();
@@ -1241,28 +1256,89 @@ function startLevel(lv){
 function startRush(){
   G = {mode:'rush', lv:null, queue:buildQueue(QS).slice(0,60), idx:0, hp:5, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
   $('p-timer').style.display='block';
+  $('p-hp').style.display='flex';
   $('p-title').textContent = '⚡ 极速挑战';
   go('play');
   tick();
   G.timer = setInterval(()=>{
     G.timeLeft--;
-    $('p-timer').textContent = G.timeLeft;
+    tick();
     if(G.timeLeft<=0){ clearInterval(G.timer); finish(true); }
   },1000);
   renderQ();
 }
 
+const DRILL=[['c','单选'],['f','判断'],['term','名词'],['multi','简答'],['num','计算'],['figq','看图'],['def','猜概念'],['spot','找错句'],['match','配对'],['order','排序']];
+function renderDrill(){
+  const box=$('drillbox'); if(!box) return;
+  box.innerHTML = DRILL.map(([t,n])=>`<button onclick="startDrill('${t}')">${n}<br>${ALL.filter(q=>q.t===t).length} 题</button>`).join('')
+    + `<button onclick="startDrill('all')">混合<br>${ALL.length} 题</button>`;
+}
+function startDrill(t){
+  const pool = t==='all' ? ALL.slice() : ALL.filter(q=>q.t===t);
+  if(!pool.length) return;
+  G = {mode:'drill', drillType:t, lv:null, maxHp:0, revived:true, queue:buildQueue(shuffle(pool).slice(0,12)), idx:0, hp:0, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:0, timer:null, locked:false, seq:0};
+  $('p-timer').style.display='none';
+  $('p-hp').style.display='none';
+  $('p-title').textContent = '专项练习 · ' + (DRILL.concat([['all','混合']]).find(d=>d[0]===t)||[0,'混合'])[1];
+  go('play');
+  renderQ();
+}
+function startMock(){
+  const pick=(t,n)=>shuffle(ALL.filter(q=>q.t===t)).slice(0,n);
+  const q=[].concat(pick('c',10), pick('f',10), pick('term',5), pick('multi',3), pick('num',2));
+  G = {mode:'mock', lv:null, maxHp:0, revived:true, queue:buildQueue(shuffle(q)), idx:0, hp:0, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:40*60, timer:null, locked:false, seq:0};
+  $('p-hp').style.display='none';
+  $('p-timer').style.display='block';
+  tick();
+  $('p-title').textContent = '限时模拟 · 100 分制';
+  go('play');
+  G.timer = setInterval(()=>{ G.timeLeft--; tick(); if(G.timeLeft<=0){ clearInterval(G.timer); finish(true); } }, 1000);
+  renderQ();
+}
+function openBackup(){
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(SAVE))));
+  const m=document.createElement('div'); m.className='modal on';
+  m.innerHTML = `<div class="card">
+    <div style="font-weight:800;font-size:15px;margin-bottom:6px">进度码</div>
+    <div style="font-size:12px;color:#9fb0d0;line-height:1.7;margin-bottom:8px">复制下面这段码保存；换设备时整段粘回去，点“导入”，进度、错题本、关卡解锁都会恢复。</div>
+    <textarea id="bk-code">${code}</textarea>
+    <button class="btn" style="margin-top:10px" onclick="doImport()">导入上面这段码</button>
+    <button class="btn ghost small" style="margin-top:8px" onclick="this.closest('.modal').remove()">关闭</button>
+  </div>`;
+  document.body.appendChild(m);
+}
+function doImport(){
+  const v=(document.querySelector('#bk-code')||{}).value||'';
+  try{
+    const obj = JSON.parse(decodeURIComponent(escape(atob(v.trim()))));
+    if(!obj || typeof obj!=='object') throw new Error('bad');
+    SAVE = Object.assign({xp:0,right:0,total:0,maxCombo:0,wrong:[],best:{},unlocked:1}, obj);
+    try{ localStorage.setItem(KEY, JSON.stringify(SAVE)); }catch(e){}
+    location.reload();
+  }catch(e){ floatText('这段码不对','#fb7185'); }
+}
 function retryWrong(){
   const list = QS.filter(q=>SAVE.wrong.includes(q.id));
   if(!list.length){ return; }
   G = {mode:'wrong', lv:null, queue:buildQueue(list), idx:0, hp:5, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
   $('p-timer').style.display='none';
+  $('p-hp').style.display='flex';
   $('p-title').textContent = '📕 错题重练';
   go('play');
   renderQ();
 }
 
-function tick(){ $('p-timer').textContent = G.timeLeft; }
+function tick(){
+  const el=$('p-timer');
+  if(G.mode==='mock'){
+    const m=Math.floor(Math.max(0,G.timeLeft)/60), sec=Math.max(0,G.timeLeft)%60;
+    el.textContent = m + ':' + (sec<10?'0':'') + sec;
+    el.style.color = G.timeLeft<=300 ? '#fb7185' : '';
+  }else{
+    el.textContent = G.timeLeft;
+  }
+}
 
 /* ================= 渲染题目 ================= */
 const TAGS={c:'单选题',f:'判断题',term:'名词解释 · 闪卡',multi:'简答 · 关键词',num:'计算题',figq:'看图推结论',def:'反向猜概念',spot:'找错句',match:'配对连线',order:'顺序排序',msel:'多选题'};
@@ -1424,7 +1500,7 @@ function renderNum(q){
       <input id="num-in" type="number" inputmode="decimal" step="any" placeholder="输入你的答案" autocomplete="off">
       <span class="unit">${q.unit||''}</span>
     </div>
-    <button class="btn" id="num-submit">提交答案</button>
+    <button class="btn sticky" id="num-submit">提交答案</button>
     <button class="btn ghost small" style="margin-top:9px" id="num-hint">不会，直接看解题步骤（扣一条命）</button>`;
   const doSubmit = ()=>{
     if(G.locked) return;
@@ -1460,7 +1536,7 @@ function renderNum(q){
     $('p-fb').innerHTML = '';
     $('p-fb').insertAdjacentHTML('beforeend', fb);
     const btn = document.createElement('button');
-    btn.className = 'btn'; btn.style.marginTop = '12px';
+    btn.className = 'btn sticky'; btn.style.marginTop = '12px';
     btn.textContent = dead ? '生命耗尽，看结果' : (isLast ? '完成本关' : '下一题');
     btn.onclick = ()=>{ if(dead||isLast) finish(false); else { G.idx++; renderQ(); } };
     $('p-fb').appendChild(btn);
@@ -1634,7 +1710,7 @@ function settle(isRight, q, fbHTML, opt){
     floatText('+' + points(), '#34d399');
     if(G.combo>=3) showCombo(G.combo);
   }else{
-    G.combo = 0; G.wrong++; if(!(opt && opt.noHp)) G.hp--;
+    G.combo = 0; G.wrong++; if(!(opt && opt.noHp) && G.mode!=='drill' && G.mode!=='mock') G.hp--;
     SAVE.wrong = Array.from(new Set(SAVE.wrong.concat([q.id])));
     SAVE.total++;
     card.classList.add('wrong');
@@ -1747,6 +1823,8 @@ function finish(timeUp){
 function nextAction(){
   if(!lastResult) return go('home');
   if(lastResult.act==='next') startLevel(lastResult.lv);
+  else if(G.mode==='drill') startDrill(G.drillType||'all');
+  else if(G.mode==='mock') startMock();
   else if(G.mode==='rush') startRush();
   else retryWrong();
 }

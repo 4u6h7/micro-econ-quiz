@@ -1,0 +1,25 @@
+name: sync-index
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-index.yml'
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          curl -sSL 'https://aka.doubaocdn.com/s/UrWHrAlVOw' -o index.html
+          ls -l index.html
+          md5sum index.html
+      - name: commit
+        run: |
+          git config user.name 'github-actions'
+          git config user.email 'actions@github.com'
+          git add index.html
+          git commit -m 'quiz page v4: brighter inputs and buttons' || echo nothing
+          git push

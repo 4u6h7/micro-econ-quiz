@@ -16,7 +16,6 @@ jobs:
           curl -sSL 'https://aka.doubaocdn.com/s/bpEWpAXQ67' -o index.html
           ls -l index.html
           md5sum index.html
-          head -c 200 index.html
       - name: commit
         run: |
           git config user.name 'github-actions'
@@ -24,3 +23,4 @@ jobs:
           git add index.html
           git commit -m 'update quiz page (light options + figures + formula notes)' || echo nothing
           git push
+# trigger 2

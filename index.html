@@ -1230,8 +1230,8 @@ function lockedTip(){ beep(180,.15,'square'); }
 function startLevel(lv){
   let q = ALL.filter(x=>x.lv===lv);
   if(lv<= 5) q = shuffle(q).slice(0, Math.min(12, q.length));
-  const mx = lv>=12?5:3;
-  G = {mode:'level', lv:lv, maxHp:mx, queue:buildQueue(q), idx:0, hp:mx, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
+  const mx = lv>=12?6:5;
+  G = {mode:'level', lv:lv, maxHp:mx, revived:false, queue:buildQueue(q), idx:0, hp:mx, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
   $('p-timer').style.display='none';
   $('p-title').textContent = LEVELS[lv-1].name;
   go('play');
@@ -1403,6 +1403,20 @@ function renderMulti(q){
 }
 
 /* ---------- 计算题：填数判分 ---------- */
+function parseNum(raw){
+  if(raw==null) return NaN;
+  let t = String(raw).trim();
+  if(!t) return NaN;
+  t = t.replace(/[（(][^）)]*[）)]/g, '');          // 去掉括号里的补充说明
+  t = t.replace(/[，,]/g, '').replace(/[。．]/g, '.');
+  t = t.replace(/[^0-9.\-\/]/g, '');               // 去掉单位、百分号、元、个等
+  if(!t) return NaN;
+  const m = t.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);
+  if(m){ const a = parseFloat(m[1]), b = parseFloat(m[2]); return b ? a/b : NaN; }
+  const v = parseFloat(t);
+  return isNaN(v) ? NaN : v;
+}
+
 function renderNum(q){
   const wrap = $('p-opts');
   wrap.className = ''; wrap.style.opacity = '';
@@ -1414,10 +1428,11 @@ function renderNum(q){
     <button class="btn ghost small" style="margin-top:9px" id="num-hint">不会，直接看解题步骤（扣一条命）</button>`;
   const doSubmit = ()=>{
     if(G.locked) return;
-    const v = parseFloat($('num-in').value);
+    const v = parseNum($('num-in').value);
     if(isNaN(v)){ floatText('先填个数字','#fbbf24'); return; }
     G.locked = true;
-    const isRight = Math.abs(v - q.ans) <= (q.tol||0.005);
+    const cands = [q.ans].concat(q.alt||[]);
+    const isRight = cands.some(a=>Math.abs(v - a) <= (q.tol||0.005));
     const fb = `<div class="k">正确答案：${q.ans}${q.unit||''}</div>
       <div style="margin-top:8px;color:#cfe0ff">解题步骤</div>
       <ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
@@ -1454,8 +1469,8 @@ function renderNum(q){
 }
 
 function renderHp(){
-  const n = G.maxHp || (G.mode==='level'?3:5);
-  $('p-hp').innerHTML = [1,2,3,4,5].slice(0,n).map(i=>`<span class="${i<=G.hp?'':'dead'}">❤</span>`).join('');
+  const n = G.maxHp || (G.mode==='level'?5:5);
+  $('p-hp').innerHTML = [1,2,3,4,5,6].slice(0,n).map(i=>`<span class="${i<=G.hp?'':'dead'}">❤</span>`).join('');
 }
 
 /* ---------- 多选题：选全对才得分 ---------- */
@@ -1638,21 +1653,21 @@ function settle(isRight, q, fbHTML, opt){
   const fmHTML = q.fm ? `<div class="fm"><span class="fm-t">公式 · 速记</span>${q.fm}</div>` : '';
   box.innerHTML = `<div class="feedback ${isRight?'ok':'bad'}"><b>${isRight?'答对了':'答错了'}</b>${figHTML}${fbHTML}${fmHTML}</div>`;
 
-  const auto = isRight && !dead && !isLast && (isChoice(q) || q.t==='f' || q.t==='msel');
-  if(auto){
-    setTimeout(()=>{
-      if(G.seq !== seq) return;
-      if(!$('s-play').classList.contains('active')) return;
-      if(G.hp <= 0) return;
-      G.idx++; renderQ();
-    }, 950);
-  }else{
-    const btn = document.createElement('button');
-    btn.className = 'btn'; btn.style.marginTop = '12px';
-    btn.textContent = dead ? '生命耗尽，看结果' : (isLast ? '完成本关' : '下一题');
-    btn.onclick = ()=>{ if(dead||isLast) finish(false); else { G.idx++; renderQ(); } };
-    box.appendChild(btn);
-  }
+  const reviveAvail = G.mode==='level' && G.hp<=0 && !G.revived;
+  const btn = document.createElement('button');
+  btn.className = 'btn'; btn.style.marginTop = '12px';
+  if(reviveAvail) btn.textContent = '复活继续（本关仅一次）';
+  else btn.textContent = dead ? '生命耗尽，看结果' : (isLast ? '完成本关' : '下一题');
+  btn.onclick = ()=>{
+    if(reviveAvail){ G.revived = true; G.hp = 2; renderHp(); G.idx++; renderQ(); return; }
+    if(dead||isLast) finish(false);
+    else { G.idx++; renderQ(); }
+  };
+  box.appendChild(btn);
+  const tip = document.createElement('div');
+  tip.style.cssText = 'margin-top:8px;text-align:center;font-size:12px;color:#93a6c8';
+  tip.textContent = isRight && !isLast && !dead ? '看完解析点“下一题”（键盘回车也行）' : '';
+  if(tip.textContent) box.appendChild(tip);
 }
 
 
@@ -1735,6 +1750,15 @@ function nextAction(){
   else if(G.mode==='rush') startRush();
   else retryWrong();
 }
+
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Enter') return;
+  if(!$('s-play').classList.contains('active')) return;
+  if(!G.locked) return;
+  const box = $('p-fb');
+  const btns = box.querySelectorAll('button');
+  if(btns.length) { e.preventDefault(); btns[btns.length-1].click(); }
+});
 
 /* ================= 错题本 ================= */
 function answerText(q){

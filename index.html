@@ -48,9 +48,9 @@ body{
 .level .stars .on{color:var(--gold);text-shadow:0 0 10px rgba(251,191,36,.5)}
 .level .go{color:var(--dim);font-size:18px}
 
-.btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#4f8dfd,#7c5cf5);box-shadow:0 10px 24px rgba(79,141,253,.28);transition:.16s;font-family:inherit}
+.btn{display:block;width:100%;border:none;-webkit-appearance:none;appearance:none;opacity:1;filter:none;border-radius:14px;padding:15px;font-size:15.5px;font-weight:800;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#5b95ff,#8a6bff);box-shadow:0 10px 24px rgba(79,141,253,.28);transition:.16s;font-family:inherit}
 .btn:active{transform:scale(.98)}
-.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.btn.ghost{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);box-shadow:none;color:#eef3ff}
 .btn.small{padding:10px;font-size:13px;border-radius:12px}
 
 /* ---------- 顶栏 ---------- */
@@ -75,9 +75,9 @@ body{
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 
 .opts{display:flex;flex-direction:column;gap:9px}
-.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.17);border-radius:14px;padding:13px 14px;color:#f4f7ff;font-size:14.5px;line-height:1.55;font-family:inherit;transition:.15s;width:100%}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.21);border-radius:14px;padding:13px 14px;color:#f4f7ff;font-size:14.5px;line-height:1.55;font-family:inherit;transition:.15s;width:100%}
 .opt:active{transform:scale(.99);background:rgba(255,255,255,.1)}
-.opt .k{width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#e3ebff}
+.opt .k{width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#e3ebff}
 .opt.correct{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.6)}
 .opt.correct .k{background:var(--ok);color:#062b1e}
 .opt.picked-wrong{background:rgba(251,113,133,.15);border-color:rgba(251,113,133,.6)}
@@ -113,16 +113,16 @@ body{
 .flash-body .keys span{font-size:12px;color:#bfe3ff;background:rgba(79,141,253,.18);border:1px solid rgba(79,141,253,.35);border-radius:8px;padding:4px 8px}
 .flash-body .note{font-size:12.5px;color:var(--dim);line-height:1.7}
 .chips{display:grid;grid-template-columns:1fr;gap:8px}
-.chip{text-align:left;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.17);border-radius:12px;padding:12px 13px;color:#f4f7ff;font-size:14px;line-height:1.55;font-family:inherit;transition:.15s}
+.chip{text-align:left;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.21);border-radius:12px;padding:12px 13px;color:#f4f7ff;font-size:14px;line-height:1.55;font-family:inherit;transition:.15s}
 .chip:active{transform:scale(.99)}
 .chip.on{border-color:rgba(140,170,255,.9);background:rgba(79,141,253,.20);box-shadow:0 0 0 1px rgba(79,141,253,.35)}
 .chip.correct{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.6)}
 .chip.miss{border-color:rgba(251,191,36,.75);background:rgba(251,191,36,.12)}
 .chip.picked-wrong{background:rgba(251,113,133,.15);border-color:rgba(251,113,133,.6)}
 .chips-tip{font-size:11.5px;color:var(--dim);margin:10px 2px 12px;letter-spacing:.3px}
-.numwrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:12px}
-.numwrap input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:22px;font-weight:800;font-family:inherit;padding:10px 0;letter-spacing:1px}
-.numwrap input::placeholder{font-size:14px;font-weight:400;color:#5a678a;letter-spacing:0}
+.numwrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:6px 14px;margin-bottom:12px;box-shadow:0 0 0 1px rgba(91,149,255,.10) inset}
+.numwrap input{flex:1;background:transparent;border:none;outline:none;-webkit-appearance:none;appearance:none;color:#fff;font-size:22px;font-weight:800;font-family:inherit;padding:11px 0;letter-spacing:1px;caret-color:#8fb6ff}
+.numwrap input::placeholder{font-size:14px;font-weight:400;color:#93a6c8;letter-spacing:0}
 .numwrap .unit{color:var(--dim);font-size:14px}
 .steps{margin:6px 0 0;padding-left:18px;color:#cfe0ff;font-size:12.8px;line-height:1.85}
 .steps li{margin-bottom:3px}
@@ -1405,7 +1405,7 @@ function renderMulti(q){
 /* ---------- 计算题：填数判分 ---------- */
 function renderNum(q){
   const wrap = $('p-opts');
-  wrap.className = '';
+  wrap.className = ''; wrap.style.opacity = '';
   wrap.innerHTML = `<div class="numwrap">
       <input id="num-in" type="number" inputmode="decimal" step="any" placeholder="输入你的答案" autocomplete="off">
       <span class="unit">${q.unit||''}</span>

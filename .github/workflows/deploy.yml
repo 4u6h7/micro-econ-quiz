@@ -1,0 +1,21 @@
+name: deploy-index
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch index.html
+        run: curl -fsSL "https://aka.doubaocdn.com/s/PvrUpg4K8G" -o index.html
+      - name: commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add index.html
+          git commit -m "update index.html"
+          git push || echo "no change to commit"

@@ -178,6 +178,34 @@ body{
 .wrongitem .a{color:var(--ok);margin-bottom:4px}
 .wrongitem .e{color:var(--dim);font-size:12.5px}
 .empty{text-align:center;color:var(--dim);font-size:13px;padding:40px 0}
+/* ---------- 重点清单 ---------- */
+.kp-head{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 12px}
+.kp-head b{font-size:16.5px}
+.kp-head .cnt{color:var(--gold);font-weight:800;font-size:13.5px}
+.kp-tpl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:12px}
+.kp-tpl summary{cursor:pointer;font-weight:800;font-size:13.5px;color:#dbe7ff;list-style:none}
+.kp-tpl summary::before{content:'▸ ';color:var(--accent)}
+.kp-tpl[open] summary::before{content:'▾ '}
+.kp-tpl .body{margin-top:10px;font-size:12.8px;line-height:1.8;color:#cfe0ff}
+.kp-tpl .body b{color:#ffd166}
+.kp-list{display:flex;flex-direction:column;gap:8px}
+.kp-item{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:13px;padding:12px 13px;color:#f4f7ff;font-size:13.5px;line-height:1.55;font-family:inherit;transition:.15s;width:100%;text-align:left}
+.kp-item:active{transform:scale(.99)}
+.kp-item .box{width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;margin-top:1px}
+.kp-item.on{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.5)}
+.kp-item.on .box{background:var(--ok);border-color:var(--ok);color:#062b1e}
+.kp-item.on .kp-text{opacity:.62}
+.kp-item .no{width:22px;flex:0 0 22px;text-align:center;font-weight:800;color:#8fa3cf;font-size:12.5px}
+.kp-item .main{flex:1;min-width:0}
+.kp-tag{display:inline-block;font-size:10px;letter-spacing:.4px;padding:2px 7px;border-radius:99px;margin-right:7px;vertical-align:1px}
+.t-must{color:#bcd4ff;background:rgba(79,141,253,.18);border:1px solid rgba(79,141,253,.35)}
+.t-anal{color:#d6c6ff;background:rgba(167,139,250,.18);border:1px solid rgba(167,139,250,.35)}
+.t-calc{color:#ffe7ab;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.38)}
+.t-draw{color:#9fe8e0;background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.38)}
+.t-pass{color:#9fb0d0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.kp-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 2px 12px;font-size:11px;color:var(--dim)}
+.kp-legend span{display:flex;align-items:center;gap:5px}
+
 </style>
 </head>
 <body>
@@ -206,6 +234,7 @@ body{
     <div id="levels"></div>
 
     <div class="sec-title"><span>其他玩法</span></div>
+    <button class="btn ghost" style="margin-bottom:10px" onclick="openChecklist()">📌 老师重点 43 条（背诵打卡）</button>
     <button class="btn ghost" style="margin-bottom:10px" onclick="startRush()">⚡ 60 秒极速挑战</button>
     <button class="btn ghost small" onclick="resetAll()">重置全部进度</button>
   </section>
@@ -263,6 +292,219 @@ body{
     <button class="btn" style="margin-top:12px" onclick="retryWrong()">重新挑战错题</button>
     <button class="btn ghost small" style="margin-top:9px" onclick="clearWrong()">清空错题本</button>
   </section>
+  <!-- ================= 重点清单 ================= -->
+  <section id="s-checklist" class="screen">
+    <div class="hud">
+      <div class="back" onclick="go('home')">←</div>
+      <div class="meta"><b>老师重点 43 条</b><small>点开条目打卡，进度自动保存到本机</small></div>
+    </div>
+
+    <div class="kp-head"><b>两个计算模板</b><span class="cnt" id="kp-cnt"></span></div>
+
+    <details class="kp-tpl">
+      <summary>模板一 · 消费者均衡（效用最大化，四步）</summary>
+      <div class="body">
+        ① 由效用函数求两个边际效用：<b>MUx＝∂U／∂x</b>，MUy＝∂U／∂y；<br>
+        ② 均衡条件 <b>MUx／Px＝MUy／Py</b>，整理出 x 与 y 的比例关系；<br>
+        ③ 代入预算约束 Px·x＋Py·y＝I，解出最优购买量；<br>
+        ④ 代回效用函数求最大效用 U；若给了具体组合，比较 MUx／Px 与 MUy／Py，哪边大就往哪边加买。<br>
+        通式：若 U＝x^a·y^b，则 x*＝a／(a＋b)·I／Px，y*＝b／(a＋b)·I／Py，选择题可直接套。
+      </div>
+    </details>
+
+    <details class="kp-tpl">
+      <summary>模板二 · 厂商利润最大化</summary>
+      <div class="body">
+        <b>完全竞争：</b>由 P＝MC 解出 Q，代回算 TR、TC 和利润，最后用 P 与 AVC 比较判断是否继续生产。<br>
+        <b>垄断：</b>先由需求函数写出 TR＝P(Q)·Q，再求 MR＝dTR／dQ，令 <b>MR＝MC</b> 解出 Q，代回需求函数求价格，最后算利润。<br>
+        共同点：先写条件式，再解方程，最后回头验证并回答题目问的那一问（是否停产、是否最大、效率如何）；步骤写全，算错也有分。
+      </div>
+    </details>
+
+    <div class="kp-head" style="margin-top:14px"><b>逐条打卡</b><span class="cnt">★必背 30 · ◆必练 10 · ○过一遍 3</span></div>
+    <div class="kp-legend">
+      <span><i class="kp-tag t-must">★必背</i>名词／简答命题池</span>
+      <span><i class="kp-tag t-anal">◆会分析</i>非均衡如何调整</span>
+      <span><i class="kp-tag t-calc">◆会计算</i>两道计算题范围</span>
+      <span><i class="kp-tag t-draw">◆会画图</i>必须能手绘</span>
+      <span><i class="kp-tag t-pass">○过一遍</i>混个眼熟</span>
+    </div>
+    <div class="kp-list" id="kp-list">
+    <button class="kp-item" id="kp-1" onclick="toggleKept(1)">
+      <span class="box">✓</span><span class="no">1</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">吉芬商品的内涵及需求曲线方向</span></span>
+    </button>
+    <button class="kp-item" id="kp-2" onclick="toggleKept(2)">
+      <span class="box">✓</span><span class="no">2</span>
+      <span class="main"><span class="kp-tag t-pass">○过一遍</span><span class="kp-text">需求的影响因素</span></span>
+    </button>
+    <button class="kp-item" id="kp-3" onclick="toggleKept(3)">
+      <span class="box">✓</span><span class="no">3</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">需求变动 vs 需求量变动（概念、区别、表现）</span></span>
+    </button>
+    <button class="kp-item" id="kp-4" onclick="toggleKept(4)">
+      <span class="box">✓</span><span class="no">4</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">供给的影响因素</span></span>
+    </button>
+    <button class="kp-item" id="kp-5" onclick="toggleKept(5)">
+      <span class="box">✓</span><span class="no">5</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">均衡价格的定义</span></span>
+    </button>
+    <button class="kp-item" id="kp-6" onclick="toggleKept(6)">
+      <span class="box">✓</span><span class="no">6</span>
+      <span class="main"><span class="kp-tag t-anal">◆会分析</span><span class="kp-text">供求规律（会自己分析表格）</span></span>
+    </button>
+    <button class="kp-item" id="kp-7" onclick="toggleKept(7)">
+      <span class="box">✓</span><span class="no">7</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">收入弹性、交叉弹性（按数值判别商品类型）</span></span>
+    </button>
+    <button class="kp-item" id="kp-8" onclick="toggleKept(8)">
+      <span class="box">✓</span><span class="no">8</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">消费者剩余的定义与内涵</span></span>
+    </button>
+    <button class="kp-item" id="kp-9" onclick="toggleKept(9)">
+      <span class="box">✓</span><span class="no">9</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">需求价格弹性：定义、类型、影响因素</span></span>
+    </button>
+    <button class="kp-item" id="kp-10" onclick="toggleKept(10)">
+      <span class="box">✓</span><span class="no">10</span>
+      <span class="main"><span class="kp-tag t-anal">◆会分析</span><span class="kp-text">弹性与收入：谷贱伤农（缺乏、富有都能分析）</span></span>
+    </button>
+    <button class="kp-item" id="kp-11" onclick="toggleKept(11)">
+      <span class="box">✓</span><span class="no">11</span>
+      <span class="main"><span class="kp-tag t-pass">○过一遍</span><span class="kp-text">基数效用论 vs 序数效用论</span></span>
+    </button>
+    <button class="kp-item" id="kp-12" onclick="toggleKept(12)">
+      <span class="box">✓</span><span class="no">12</span>
+      <span class="main"><span class="kp-tag t-calc">◆会计算</span><span class="kp-text">效用最大化（消费者均衡，会计算）</span></span>
+    </button>
+    <button class="kp-item" id="kp-13" onclick="toggleKept(13)">
+      <span class="box">✓</span><span class="no">13</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">边际效用递减与需求曲线形状的关系</span></span>
+    </button>
+    <button class="kp-item" id="kp-14" onclick="toggleKept(14)">
+      <span class="box">✓</span><span class="no">14</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">无差异曲线的内涵与特点</span></span>
+    </button>
+    <button class="kp-item" id="kp-15" onclick="toggleKept(15)">
+      <span class="box">✓</span><span class="no">15</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">边际替代率的定义与公式</span></span>
+    </button>
+    <button class="kp-item" id="kp-16" onclick="toggleKept(16)">
+      <span class="box">✓</span><span class="no">16</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">边际替代率递减规律及其原因</span></span>
+    </button>
+    <button class="kp-item" id="kp-17" onclick="toggleKept(17)">
+      <span class="box">✓</span><span class="no">17</span>
+      <span class="main"><span class="kp-tag t-pass">○过一遍</span><span class="kp-text">无差异曲线的两种特例（识别）</span></span>
+    </button>
+    <button class="kp-item" id="kp-18" onclick="toggleKept(18)">
+      <span class="box">✓</span><span class="no">18</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">预算线公式与移动（斜率、截距、平移与旋转）</span></span>
+    </button>
+    <button class="kp-item" id="kp-19" onclick="toggleKept(19)">
+      <span class="box">✓</span><span class="no">19</span>
+      <span class="main"><span class="kp-tag t-anal">◆会分析</span><span class="kp-text">消费者均衡条件；非均衡如何调整</span></span>
+    </button>
+    <button class="kp-item" id="kp-20" onclick="toggleKept(20)">
+      <span class="box">✓</span><span class="no">20</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">边际报酬递减规律</span></span>
+    </button>
+    <button class="kp-item" id="kp-21" onclick="toggleKept(21)">
+      <span class="box">✓</span><span class="no">21</span>
+      <span class="main"><span class="kp-tag t-draw">◆◆会画图</span><span class="kp-text">TP、AP、MP 图形关系与短期生产三阶段（重点的重点）</span></span>
+    </button>
+    <button class="kp-item" id="kp-22" onclick="toggleKept(22)">
+      <span class="box">✓</span><span class="no">22</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">等产量曲线的图形、斜率、性质</span></span>
+    </button>
+    <button class="kp-item" id="kp-23" onclick="toggleKept(23)">
+      <span class="box">✓</span><span class="no">23</span>
+      <span class="main"><span class="kp-tag t-anal">◆会分析</span><span class="kp-text">长期最优组合在切点；不在切点说明什么、如何调整</span></span>
+    </button>
+    <button class="kp-item" id="kp-24" onclick="toggleKept(24)">
+      <span class="box">✓</span><span class="no">24</span>
+      <span class="main"><span class="kp-tag t-anal">◆会分析</span><span class="kp-text">最优组合条件公式；非均衡如何调整</span></span>
+    </button>
+    <button class="kp-item" id="kp-25" onclick="toggleKept(25)">
+      <span class="box">✓</span><span class="no">25</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">机会成本的定义</span></span>
+    </button>
+    <button class="kp-item" id="kp-26" onclick="toggleKept(26)">
+      <span class="box">✓</span><span class="no">26</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">正常利润的内涵</span></span>
+    </button>
+    <button class="kp-item" id="kp-27" onclick="toggleKept(27)">
+      <span class="box">✓</span><span class="no">27</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">七个短期成本的公式</span></span>
+    </button>
+    <button class="kp-item" id="kp-28" onclick="toggleKept(28)">
+      <span class="box">✓</span><span class="no">28</span>
+      <span class="main"><span class="kp-tag t-anal">◆会画图</span><span class="kp-text">七条短期成本曲线的图形关系与原因</span></span>
+    </button>
+    <button class="kp-item" id="kp-29" onclick="toggleKept(29)">
+      <span class="box">✓</span><span class="no">29</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">四种市场类型；不完全竞争市场的含义与类型</span></span>
+    </button>
+    <button class="kp-item" id="kp-30" onclick="toggleKept(30)">
+      <span class="box">✓</span><span class="no">30</span>
+      <span class="main"><span class="kp-tag t-calc">◆会计算</span><span class="kp-text">利润最大化条件；完全竞争下由 MR＝MC 改写为 P＝MC（会计算）</span></span>
+    </button>
+    <button class="kp-item" id="kp-31" onclick="toggleKept(31)">
+      <span class="box">✓</span><span class="no">31</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">完全竞争企业收益曲线的斜率（斜率为零，P＝MR＝AR）</span></span>
+    </button>
+    <button class="kp-item" id="kp-32" onclick="toggleKept(32)">
+      <span class="box">✓</span><span class="no">32</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">停止营业点的定义</span></span>
+    </button>
+    <button class="kp-item" id="kp-33" onclick="toggleKept(33)">
+      <span class="box">✓</span><span class="no">33</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">完全竞争厂商短期均衡的 5 种情况</span></span>
+    </button>
+    <button class="kp-item" id="kp-34" onclick="toggleKept(34)">
+      <span class="box">✓</span><span class="no">34</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">完全竞争企业长期均衡的经济效率</span></span>
+    </button>
+    <button class="kp-item" id="kp-35" onclick="toggleKept(35)">
+      <span class="box">✓</span><span class="no">35</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">垄断的定义与原因（能展开介绍）</span></span>
+    </button>
+    <button class="kp-item" id="kp-36" onclick="toggleKept(36)">
+      <span class="box">✓</span><span class="no">36</span>
+      <span class="main"><span class="kp-tag t-anal">◆会画图</span><span class="kp-text">垄断的需求曲线与收益曲线（结合线性需求点弹性）</span></span>
+    </button>
+    <button class="kp-item" id="kp-37" onclick="toggleKept(37)">
+      <span class="box">✓</span><span class="no">37</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">垄断企业均衡时的经济效率</span></span>
+    </button>
+    <button class="kp-item" id="kp-38" onclick="toggleKept(38)">
+      <span class="box">✓</span><span class="no">38</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">三级价格歧视的定义</span></span>
+    </button>
+    <button class="kp-item" id="kp-39" onclick="toggleKept(39)">
+      <span class="box">✓</span><span class="no">39</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">市场失灵的定义、类型及每种情况的原因</span></span>
+    </button>
+    <button class="kp-item" id="kp-40" onclick="toggleKept(40)">
+      <span class="box">✓</span><span class="no">40</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">外部性对私人成本与社会成本关系的影响</span></span>
+    </button>
+    <button class="kp-item" id="kp-41" onclick="toggleKept(41)">
+      <span class="box">✓</span><span class="no">41</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">科斯定理的定义</span></span>
+    </button>
+    <button class="kp-item" id="kp-42" onclick="toggleKept(42)">
+      <span class="box">✓</span><span class="no">42</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">搭便车发生在哪种情况下</span></span>
+    </button>
+    <button class="kp-item" id="kp-43" onclick="toggleKept(43)">
+      <span class="box">✓</span><span class="no">43</span>
+      <span class="main"><span class="kp-tag t-must">★必背</span><span class="kp-text">洛伦兹曲线的定义</span></span>
+    </button>
+    </div>
+  </section>
+
 
 </div>
 
@@ -1496,7 +1738,7 @@ const LEVELS = [
 /* ================= 存档 ================= */
 const KEY='micro_game_v1';
 let SAVE = (function(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null') || {}; }catch(e){ return {}; } })();
-SAVE = Object.assign({unlocked:1, best:{}, wrong:[], xp:0, maxCombo:0, right:0, total:0}, SAVE);
+SAVE = Object.assign({unlocked:1, best:{}, wrong:[], xp:0, maxCombo:0, right:0, total:0, checklist:{}}, SAVE);
 if(SAVE.unlocked>=8 && SAVE.unlocked<9) SAVE.unlocked=9;   // 老存档：直接放开第 9 关
 if(SAVE.unlocked>LEVELS.length) SAVE.unlocked=LEVELS.length;  // 关卡表收敛后收口
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(SAVE)); }catch(e){} }
@@ -1553,6 +1795,27 @@ function renderHome(){
   renderDrill();
 }
 function lockedTip(){ beep(180,.15,'square'); }
+
+/* ================= 重点清单 ================= */
+const KEYPOINTS = [{'n': 1, 'tag': '★必背', 'text': '吉芬商品的内涵及需求曲线方向'}, {'n': 2, 'tag': '○过一遍', 'text': '需求的影响因素'}, {'n': 3, 'tag': '★必背', 'text': '需求变动 vs 需求量变动（概念、区别、表现）'}, {'n': 4, 'tag': '★必背', 'text': '供给的影响因素'}, {'n': 5, 'tag': '★必背', 'text': '均衡价格的定义'}, {'n': 6, 'tag': '◆会分析', 'text': '供求规律（会自己分析表格）'}, {'n': 7, 'tag': '★必背', 'text': '收入弹性、交叉弹性（按数值判别商品类型）'}, {'n': 8, 'tag': '★必背', 'text': '消费者剩余的定义与内涵'}, {'n': 9, 'tag': '★必背', 'text': '需求价格弹性：定义、类型、影响因素'}, {'n': 10, 'tag': '◆会分析', 'text': '弹性与收入：谷贱伤农（缺乏、富有都能分析）'}, {'n': 11, 'tag': '○过一遍', 'text': '基数效用论 vs 序数效用论'}, {'n': 12, 'tag': '◆会计算', 'text': '效用最大化（消费者均衡，会计算）'}, {'n': 13, 'tag': '★必背', 'text': '边际效用递减与需求曲线形状的关系'}, {'n': 14, 'tag': '★必背', 'text': '无差异曲线的内涵与特点'}, {'n': 15, 'tag': '★必背', 'text': '边际替代率的定义与公式'}, {'n': 16, 'tag': '★必背', 'text': '边际替代率递减规律及其原因'}, {'n': 17, 'tag': '○过一遍', 'text': '无差异曲线的两种特例（识别）'}, {'n': 18, 'tag': '★必背', 'text': '预算线公式与移动（斜率、截距、平移与旋转）'}, {'n': 19, 'tag': '◆会分析', 'text': '消费者均衡条件；非均衡如何调整'}, {'n': 20, 'tag': '★必背', 'text': '边际报酬递减规律'}, {'n': 21, 'tag': '◆◆会画图', 'text': 'TP、AP、MP 图形关系与短期生产三阶段（重点的重点）'}, {'n': 22, 'tag': '★必背', 'text': '等产量曲线的图形、斜率、性质'}, {'n': 23, 'tag': '◆会分析', 'text': '长期最优组合在切点；不在切点说明什么、如何调整'}, {'n': 24, 'tag': '◆会分析', 'text': '最优组合条件公式；非均衡如何调整'}, {'n': 25, 'tag': '★必背', 'text': '机会成本的定义'}, {'n': 26, 'tag': '★必背', 'text': '正常利润的内涵'}, {'n': 27, 'tag': '★必背', 'text': '七个短期成本的公式'}, {'n': 28, 'tag': '◆会画图', 'text': '七条短期成本曲线的图形关系与原因'}, {'n': 29, 'tag': '★必背', 'text': '四种市场类型；不完全竞争市场的含义与类型'}, {'n': 30, 'tag': '◆会计算', 'text': '利润最大化条件；完全竞争下由 MR＝MC 改写为 P＝MC（会计算）'}, {'n': 31, 'tag': '★必背', 'text': '完全竞争企业收益曲线的斜率（斜率为零，P＝MR＝AR）'}, {'n': 32, 'tag': '★必背', 'text': '停止营业点的定义'}, {'n': 33, 'tag': '★必背', 'text': '完全竞争厂商短期均衡的 5 种情况'}, {'n': 34, 'tag': '★必背', 'text': '完全竞争企业长期均衡的经济效率'}, {'n': 35, 'tag': '★必背', 'text': '垄断的定义与原因（能展开介绍）'}, {'n': 36, 'tag': '◆会画图', 'text': '垄断的需求曲线与收益曲线（结合线性需求点弹性）'}, {'n': 37, 'tag': '★必背', 'text': '垄断企业均衡时的经济效率'}, {'n': 38, 'tag': '★必背', 'text': '三级价格歧视的定义'}, {'n': 39, 'tag': '★必背', 'text': '市场失灵的定义、类型及每种情况的原因'}, {'n': 40, 'tag': '★必背', 'text': '外部性对私人成本与社会成本关系的影响'}, {'n': 41, 'tag': '★必背', 'text': '科斯定理的定义'}, {'n': 42, 'tag': '★必背', 'text': '搭便车发生在哪种情况下'}, {'n': 43, 'tag': '★必背', 'text': '洛伦兹曲线的定义'}];
+function openChecklist(){ renderChecklist(); go('checklist'); }
+function renderChecklist(){
+  const done = KEYPOINTS.filter(k => (SAVE.checklist && SAVE.checklist[k.n])).length;
+  const cnt = $('kp-cnt'); if(cnt) cnt.textContent = '已背 ' + done + ' / ' + KEYPOINTS.length;
+  KEYPOINTS.forEach(k=>{
+    const el = $('kp-'+k.n); if(!el) return;
+    el.classList.toggle('on', !!(SAVE.checklist && SAVE.checklist[k.n]));
+  });
+}
+function toggleKept(n){
+  if(!SAVE.checklist) SAVE.checklist = {};
+  SAVE.checklist[n] = !SAVE.checklist[n];
+  if(!SAVE.checklist[n]) delete SAVE.checklist[n];
+  save();
+  renderChecklist();
+  beep(SAVE.checklist[n] ? 660 : 300, .1, 'sine');
+}
+
 
 /* ================= 开始 ================= */
 function startLevel(lv){

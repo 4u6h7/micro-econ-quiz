@@ -205,6 +205,9 @@ body{
 .t-pass{color:#9fb0d0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .kp-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 2px 12px;font-size:11px;color:var(--dim)}
 .kp-legend span{display:flex;align-items:center;gap:5px}
+.drill-n{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+.drill-n button{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;color:#c8d6f5;font-size:11.5px;padding:6px 10px;font-family:inherit}
+.drill-n button.on{background:rgba(79,141,253,.22);border-color:rgba(79,141,253,.6);color:#fff}
 
 </style>
 </head>
@@ -226,6 +229,7 @@ body{
 
     <div class="sec-title"><span>冲刺入口</span><span>不扣命</span></div>
     <button class="btn" style="margin:2px 0 10px" onclick="startMock()">🕒 限时模拟　30 题 / 40 分钟</button>
+    <div class="drill-n" id="drill-n"></div>
     <div class="drill" id="drillbox"></div>
     <button class="btn ghost" style="margin-bottom:10px" onclick="showWrong()">📕 我的错题本（<span id="h-wrong">0</span>）</button>
     <button class="btn ghost" style="margin-bottom:14px" onclick="openBackup()">📦 导出 / 导入进度码</button>
@@ -1738,7 +1742,7 @@ const LEVELS = [
 /* ================= 存档 ================= */
 const KEY='micro_game_v1';
 let SAVE = (function(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null') || {}; }catch(e){ return {}; } })();
-SAVE = Object.assign({unlocked:1, best:{}, wrong:[], xp:0, maxCombo:0, right:0, total:0, checklist:{}}, SAVE);
+SAVE = Object.assign({unlocked:1, best:{}, wrong:[], xp:0, maxCombo:0, right:0, total:0, checklist:{}, drillN:12}, SAVE);
 if(SAVE.unlocked>=8 && SAVE.unlocked<9) SAVE.unlocked=9;   // 老存档：直接放开第 9 关
 if(SAVE.unlocked>LEVELS.length) SAVE.unlocked=LEVELS.length;  // 关卡表收敛后收口
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(SAVE)); }catch(e){} }
@@ -1846,15 +1850,24 @@ function startRush(){
 }
 
 const DRILL=[['c','单选'],['f','判断'],['term','名词'],['multi','简答'],['msel','多选'],['num','计算'],['figq','看图'],['def','猜概念'],['spot','找错句'],['match','配对'],['order','排序']];
+const DRILL_N=[8,12,15,20,0];
+function curDrillN(){ return (SAVE.drillN==null?12:SAVE.drillN); }
+function drillLabel(v){ return v===0?'全部':v+' 题'; }
 function renderDrill(){
+  const n=curDrillN();
+  const nb=$('drill-n');
+  if(nb) nb.innerHTML=DRILL_N.map(v=>`<button class="${v===n?'on':''}" onclick="setDrillN(${v})">${drillLabel(v)}</button>`).join('');
   const box=$('drillbox'); if(!box) return;
   box.innerHTML = DRILL.map(([t,n])=>`<button onclick="startDrill('${t}')">${n}<br>${ALL.filter(q=>q.t===t).length} 题</button>`).join('')
     + `<button onclick="startDrill('all')">混合<br>${ALL.length} 题</button>`;
 }
+function setDrillN(v){ SAVE.drillN=v; save(); renderDrill(); beep(520,.08,'sine'); }
 function startDrill(t){
   const pool = t==='all' ? ALL.slice() : ALL.filter(q=>q.t===t);
   if(!pool.length) return;
-  G = {mode:'drill', drillType:t, lv:null, maxHp:0, revived:true, queue:buildQueue(shuffle(pool).slice(0,12)), idx:0, hp:0, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:0, timer:null, locked:false, seq:0};
+  const n=curDrillN();
+  const pick=shuffle(pool).slice(0, n===0?pool.length:n);
+  G = {mode:'drill', drillType:t, lv:null, maxHp:0, revived:true, queue:buildQueue(pick), idx:0, hp:0, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:0, timer:null, locked:false, seq:0};
   $('p-timer').style.display='none';
   $('p-hp').style.display='none';
   $('p-title').textContent = '专项练习 · ' + (DRILL.concat([['all','混合']]).find(d=>d[0]===t)||[0,'混合'])[1];

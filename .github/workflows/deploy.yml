@@ -1,0 +1,19 @@
+name: deploy-html
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/**']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch latest html
+        run: curl -fsSL "https://aka.doubaocdn.com/s/dUQEAQdooD" -o index.html
+      - name: commit if changed
+        run: |
+          git config user.name "4u6h7"
+          git config user.email "4u6h7@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: refresh quiz html" || exit 0
+          git push

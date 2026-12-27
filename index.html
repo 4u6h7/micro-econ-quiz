@@ -226,6 +226,7 @@ body{
 
     <div id="p-opts" class="opts"></div>
     <div id="p-fb"></div>
+    <button class="btn ghost small" id="p-skip" style="display:none;margin-top:10px" onclick="skipQuestion()">跳过本题 →</button>
   </section>
 
   <!-- ================= 结算 ================= -->
@@ -242,6 +243,7 @@ body{
       <div class="kv"><b id="r-wrong">0</b><i>答错</i></div>
     </div>
     <div id="r-tip" class="feedback" style="display:none"></div>
+    <div id="r-mock" class="feedback" style="display:none;margin-top:10px"></div>
     <button class="btn" id="r-next" onclick="nextAction()">继续</button>
     <button class="btn ghost" style="margin-top:9px" onclick="go('home')">返回首页</button>
     <button class="btn ghost" style="margin-top:9px" onclick="showWrong()">看错题解析</button>
@@ -1268,7 +1270,7 @@ function startRush(){
   renderQ();
 }
 
-const DRILL=[['c','单选'],['f','判断'],['term','名词'],['multi','简答'],['num','计算'],['figq','看图'],['def','猜概念'],['spot','找错句'],['match','配对'],['order','排序']];
+const DRILL=[['c','单选'],['f','判断'],['term','名词'],['multi','简答'],['msel','多选'],['num','计算'],['figq','看图'],['def','猜概念'],['spot','找错句'],['match','配对'],['order','排序']];
 function renderDrill(){
   const box=$('drillbox'); if(!box) return;
   box.innerHTML = DRILL.map(([t,n])=>`<button onclick="startDrill('${t}')">${n}<br>${ALL.filter(q=>q.t===t).length} 题</button>`).join('')
@@ -1319,7 +1321,7 @@ function doImport(){
   }catch(e){ floatText('这段码不对','#fb7185'); }
 }
 function retryWrong(){
-  const list = QS.filter(q=>SAVE.wrong.includes(q.id));
+  const list = ALL.filter(q=>SAVE.wrong.includes(q.id));
   if(!list.length){ return; }
   G = {mode:'wrong', lv:null, queue:buildQueue(list), idx:0, hp:5, score:0, combo:0, maxCombo:0, right:0, wrong:0, wrongList:[], timeLeft:60, timer:null, locked:false};
   $('p-timer').style.display='none';
@@ -1366,6 +1368,7 @@ function renderQ(){
     $('p-bar').style.width = (G.idx/total*100) + '%';
   }
   renderHp();
+  $('p-skip').style.display = 'flex';
 
   const wrap = $('p-opts');
   wrap.innerHTML = '';
@@ -1424,11 +1427,13 @@ function renderTerm(q){
   $('tb-ok').onclick = ()=>{
     if(G.locked) return; G.locked = true;
     $('term-btns').style.display = 'none';
+    $('flash').style.display = 'none';
     settle(true, q, `<div class="k">${q.a}</div><div style="margin-top:6px;color:#cdd9f5">${q.e}</div>`);
   };
   $('tb-no').onclick = ()=>{
     if(G.locked) return; G.locked = true;
     $('term-btns').style.display = 'none';
+    $('flash').style.display = 'none';
     settle(false, q, `<div class="k">标准答案：${q.a}</div><div style="margin-top:6px;color:#cdd9f5">${q.e}</div>`);
   };
 }
@@ -1518,6 +1523,7 @@ function renderNum(q){
     $('num-submit').style.display = 'none';
     $('num-hint').style.display = 'none';
   };
+  $('num-hint').textContent = (G.mode==='level') ? '不会，直接看解题步骤（扣一条命）' : '不会，直接看解题步骤';
   $('num-submit').onclick = doSubmit;
   $('num-in').addEventListener('keydown', e=>{ if(e.key==='Enter') doSubmit(); });
   $('num-hint').onclick = ()=>{
@@ -1606,9 +1612,10 @@ function renderMatch(q){
   const resetSel = ()=>{ if(sel){ sel.classList.remove('on'); sel = null; } };
 
   const finishMatch = ()=>{
-    const ok = (mistakes===0 && G.hp>0);
+    const ok = mistakes===0;
+    const lifeOut = G.mode==='level' && G.hp<=0;
     const lines = q.pairs.map(p=>`<div style="margin-top:3px">${p[0]}　—　${p[1]}</div>`).join('');
-    const fb = `<div class="k">${ok?'全部配对正确':(G.hp<=0?'生命耗尽':'配对有误，正确配对如下')}</div>${lines}
+    const fb = `<div class="k">${ok?'全部配对正确':(lifeOut?'生命耗尽':'配对有误，正确配对如下')}</div>${lines}
       <div style="margin-top:6px;color:#cdd9f5">${q.e}</div>`;
     settle(ok, q, fb, {noHp:true});
   };
@@ -1645,8 +1652,9 @@ function renderOrder(q){
 
   let step = 0, mistakes = 0;
   const finishOrder = ()=>{
-    const ok = (mistakes===0 && G.hp>0);
-    const fb = `<div class="k">${ok?'顺序完全正确':(G.hp<=0?'生命耗尽':'顺序有误')}</div>
+    const ok = mistakes===0;
+    const lifeOut = G.mode==='level' && G.hp<=0;
+    const fb = `<div class="k">${ok?'顺序完全正确':(lifeOut?'生命耗尽':'顺序有误')}</div>
       <div style="margin-top:4px;color:#cfe0ff">正确顺序</div>
       <ol class="steps">${q.items.map(x=>`<li>${x}</li>`).join('')}</ol>
       <div style="margin-top:6px;color:#cdd9f5">${q.e}</div>`;
@@ -1713,6 +1721,7 @@ function settle(isRight, q, fbHTML, opt){
     G.combo = 0; G.wrong++; if(!(opt && opt.noHp) && G.mode!=='drill' && G.mode!=='mock') G.hp--;
     SAVE.wrong = Array.from(new Set(SAVE.wrong.concat([q.id])));
     SAVE.total++;
+    G.wrongList.push(q);
     card.classList.add('wrong');
     beep(200,.2,'sawtooth');
     if(G.mode==='rush'){ G.timeLeft = Math.max(0, G.timeLeft-3); tick(); }
@@ -1724,6 +1733,7 @@ function settle(isRight, q, fbHTML, opt){
 
   const dead = G.mode==='level' && G.hp<=0;
   const isLast = G.idx + 1 >= G.queue.length;
+  $('p-skip').style.display = 'none';
   const box = $('p-fb');
   const figHTML = (q.fig && q.t!=='figq') ? figureHTML(q.fig) : '';
   const fmHTML = q.fm ? `<div class="fm"><span class="fm-t">公式 · 速记</span>${q.fm}</div>` : '';
@@ -1810,6 +1820,17 @@ function finish(timeUp){
     tip.style.display='none';
   }
 
+  const mockBox=$('r-mock');
+  if(G.wrongList && G.wrongList.length && (G.mode==='mock'||G.mode==='drill'||G.mode==='rush')){
+    const TL={c:'单选',f:'判断',term:'名词',multi:'简答',msel:'多选',num:'计算',figq:'看图',def:'猜概念',spot:'找错句',match:'配对',order:'排序'};
+    const by={}; G.wrongList.forEach(x=>by[x.t]=(by[x.t]||0)+1);
+    const summ=Object.entries(by).map(([t,n])=>`${TL[t]||t} ${n}`).join('、');
+    const stems=G.wrongList.map(x=>`<li>${(x.q||'').replace(/</g,'‹')}</li>`).join('');
+    mockBox.style.display='block';
+    mockBox.className='feedback bad';
+    mockBox.innerHTML=`<b>本次答错 ${G.wrongList.length} 题</b><div style="margin-top:4px;color:#cdd9f5">题型分布：${summ}</div><ol class="steps" style="margin-top:6px">${stems}</ol>`;
+  }else{ mockBox.style.display='none'; }
+
   const next = $('r-next');
   if(G.mode==='level'){
     if(G.hp>0 && G.lv<LEVELS.length){ next.textContent='进入第 ' + (G.lv+1) + ' 关'; lastResult={act:'next', lv:G.lv+1}; }
@@ -1819,6 +1840,11 @@ function finish(timeUp){
     next.textContent='再来一局'; lastResult={act:'again'};
   }
   go('result');
+}
+function skipQuestion(){
+  if(G.locked) return;
+  if(G.idx+1 >= G.queue.length) finish(false);
+  else { G.idx++; renderQ(); }
 }
 function nextAction(){
   if(!lastResult) return go('home');

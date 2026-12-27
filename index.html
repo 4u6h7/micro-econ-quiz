@@ -134,6 +134,10 @@ body{
 .numwrap .unit{color:var(--dim);font-size:14px}
 .steps{margin:6px 0 0;padding-left:18px;color:#cfe0ff;font-size:12.8px;line-height:1.85}
 .steps li{margin-bottom:3px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .16em;line-height:1.12}
+.frac .fr-num{padding:0 .34em .08em;border-bottom:1px solid currentColor}
+.frac .fr-den{padding:.08em .34em 0}
+.frac sup{font-size:.72em}
 
 /* ---------- 解析配图 ---------- */
 .fig{margin:10px 0 12px;padding:8px 6px 4px;background:rgba(8,14,28,.55);border:1px solid rgba(120,150,220,.22);border-radius:14px}
@@ -1395,6 +1399,29 @@ function retryWrong(){
   renderQ();
 }
 
+function textFormula(t){
+  let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const TOK='[A-Za-z0-9μ∂Δx_y\.\-^|()（）－]+';
+  const RE=new RegExp('('+TOK+')\\s*[／/]\\s*('+TOK+')','g');
+  h=h.replace(RE,'<span class="frac"><span class="fr-num">$1</span><span class="fr-den">$2</span></span>');
+  h=h.replace(/\^(-?\d+(?:\.\d+)?)/g,'<sup>$1</sup>');
+  return h;
+}
+function enhanceFormulas(root){
+  if(!root) return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[]; let n;
+  while(n=walker.nextNode()) nodes.push(n);
+  nodes.forEach(node=>{
+    const v=node.nodeValue;
+    if(!v || !/[／/^]/.test(v)) return;
+    const html=textFormula(v);
+    if(html===v) return;
+    const wrap=document.createElement('span');
+    wrap.innerHTML=html;
+    node.replaceWith(wrap);
+  });
+}
 function tick(){
   const el=$('p-timer');
   if(G.mode==='mock'){
@@ -1417,8 +1444,9 @@ function renderQ(){
   G.locked = false;
   G.seq = (G.seq||0) + 1;
   const card = $('p-card');
+  card.innerHTML = '';
   card.className = 'qcard';
-  card.querySelectorAll('.fig').forEach(e=>e.remove());
+  card.insertAdjacentHTML('beforeend','<span class="tag" id="p-tag"></span><div class="qtext" id="p-q"></div>');
   $('p-tag').textContent = TAGS[q.t] || '题目';
   $('p-q').textContent = q.q;
   $('p-fb').innerHTML = '';
@@ -1462,6 +1490,8 @@ function renderQ(){
   }else if(q.t==='order'){
     renderOrder(q);
   }
+  enhanceFormulas(card);
+  enhanceFormulas(wrap);
 }
 
 /* ---------- 名字解释闪卡 ---------- */
@@ -1802,6 +1832,7 @@ function settle(isRight, q, fbHTML, opt){
   const figHTML = (q.fig && q.t!=='figq') ? figureHTML(q.fig) : '';
   const fmHTML = q.fm ? `<div class="fm"><span class="fm-t">公式 · 速记</span>${q.fm}</div>` : '';
   box.innerHTML = `<div class="feedback ${isRight?'ok':'bad'}"><b>${isRight?'答对了':'答错了'}</b>${figHTML}${fbHTML}${fmHTML}</div>`;
+  enhanceFormulas(box);
 
   const reviveAvail = G.mode==='level' && G.hp<=0 && !G.revived;
   const btn = document.createElement('button');

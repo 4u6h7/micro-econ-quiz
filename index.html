@@ -1401,7 +1401,7 @@ function retryWrong(){
 
 function textFormula(t){
   let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const TOK='[A-Za-z0-9μ∂Δx_y\.\-^|()（）－]+';
+  const TOK='[A-Za-z0-9μ∂Δ×x_y\.\-^|()（）－]+';
   const RE=new RegExp('('+TOK+')\\s*[／/]\\s*('+TOK+')','g');
   h=h.replace(RE,'<span class="frac"><span class="fr-num">$1</span><span class="fr-den">$2</span></span>');
   h=h.replace(/\^(-?\d+(?:\.\d+)?)/g,'<sup>$1</sup>');
@@ -1635,6 +1635,7 @@ function renderNum(q){
       <div style="margin-top:6px">正确答案：${q.ans}${q.unit||''}</div></div>`;
     $('p-fb').innerHTML = '';
     $('p-fb').insertAdjacentHTML('beforeend', fb);
+    enhanceFormulas($('p-fb'));
     const btn = document.createElement('button');
     btn.className = 'btn sticky'; btn.style.marginTop = '12px';
     btn.textContent = dead ? '生命耗尽，看结果' : (isLast ? '完成本关' : '下一题');

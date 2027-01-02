@@ -17,9 +17,9 @@ body{
   background:var(--bg); color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
   font-size:15px; line-height:1.6;
-  padding-bottom:64px;
+  padding-bottom:80px;
 }
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
 header{position:sticky;top:0;z-index:20;background:rgba(244,246,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .htop{display:flex;align-items:center;justify-content:space-between;padding:10px 0 6px}
 .title{font-size:16px;font-weight:700;letter-spacing:.3px}
@@ -80,6 +80,10 @@ input.fill{width:100%;font-size:16px;padding:11px 12px;border:1px solid #c9d2df;
 .stat>div{flex:1;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:19px;color:var(--accent)}
 .stat span{font-size:12px;color:var(--ink3)}
+#targetCard{cursor:pointer;transition:background .15s}
+#targetCard:active{background:#eef3f9}
+.codebox{width:100%;font-size:12px;font-family:monospace;padding:9px 10px;border:1px solid #c9d2df;border-radius:10px;background:#f7f9fc;resize:vertical;margin:8px 0;line-height:1.6;box-sizing:border-box}
+@media(min-width:1024px){.stat>div{padding:14px 10px}.stat b{font-size:21px}}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid #f0f2f6;cursor:pointer}
 .ck:last-child{border-bottom:0}
 .ck .box{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #c2ccda;margin-top:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
@@ -92,7 +96,7 @@ input.fill{width:100%;font-size:16px;padding:11px 12px;border:1px solid #c9d2df;
 .ans{background:var(--ok-soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
 .hintbar{font-size:12.5px;color:var(--ink3);margin:2px 0 10px}
 footer{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
-.nav{display:flex;max-width:760px;margin:0 auto}
+.nav{display:flex;max-width:880px;margin:0 auto}
 .nav button{flex:1;border:0;background:none;font-family:inherit;font-size:11.5px;color:var(--ink3);padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav button .ic{font-size:17px;line-height:1}
 .nav button.on{color:var(--accent);font-weight:600}
@@ -158,7 +162,7 @@ footer{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);b
     <div class="stat" style="margin:10px 0 12px">
       <div><b>40</b><span>客观题满分</span></div>
       <div><b>42</b><span>计算题满分</span></div>
-      <div><b>70</b><span>目标分数</span></div>
+      <div id="targetCard" onclick="editTarget()" title="点这里改目标分数"><b id="targetVal">70</b><span>目标分数</span></div>
     </div>
     <button class="btn primary wide" onclick="go('quiz')">开始刷客观题</button>
     <div class="row" style="margin-top:10px">
@@ -252,7 +256,12 @@ footer{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);b
   <div id="checkList"></div>
   <div class="card">
     <h2>进度管理</h2>
-    <p class="muted" style="margin-top:0">所有记录只存在你这台设备的浏览器里，换设备不同步。</p>
+    <p class="muted" style="margin-top:0">记录只保存在这台设备的浏览器里；换机、换浏览器前，先导出进度码带走，到新设备再导入。</p>
+    <div class="row">
+      <button class="btn" style="flex:1" onclick="exportBtn()">导出进度码</button>
+      <button class="btn" style="flex:1" onclick="importBtn()">导入进度码</button>
+    </div>
+    <textarea id="codeBox" class="codebox" readonly rows="3" placeholder="导出的进度码显示在这里；导入时把码粘贴到这个框内再点“导入进度码”。"></textarea>
     <button class="btn wide" onclick="resetAll()">清空全部记录（重来）</button>
   </div>
 </section>
@@ -755,7 +764,7 @@ const CHECKS = [
    状态与存储
    ========================================================= */
 const KEY = 'calculus-cram-v1';
-const defState = () => ({wrong:{}, done:{}, stats:{right:0,total:0}, checks:{}});
+const defState = () => ({wrong:{}, done:{}, stats:{right:0,total:0}, checks:{}, target:70});
 function readState(){ try{ return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ return {}; } }
 let S = Object.assign(defState(), readState());
 S = Object.assign(defState(), S);
@@ -1348,12 +1357,63 @@ function toggleCk(id){
 }
 function resetAll(){
   if(!confirm('清空所有刷题记录、错题本和打卡进度？')) return;
-  S = defState(); save(); refreshHeader(); renderCheck(); renderQuizSetup();
+  S = defState(); save(); refreshHeader(); renderCheck(); renderQuizSetup(); renderHome();
+}
+
+/* ---------- 目标分数 / 进度码 ---------- */
+function renderHome(){
+  const el=document.getElementById('targetVal');
+  if(el) el.textContent = (typeof S.target==='number'?S.target:70);
+}
+function editTarget(){
+  const v=prompt('设定目标分数（0-100 的整数）', S.target||70);
+  if(v===null) return;
+  const n=parseInt(v,10);
+  if(isNaN(n)||n<0||n>100){ alert('请输入 0-100 的整数'); return; }
+  S.target=n; save(); renderHome();
+}
+function toCode(){
+  const data={w:S.wrong, d:S.done, s:S.stats, c:S.checks, t:S.target};
+  const json=JSON.stringify(data);
+  let b64=btoa(unescape(encodeURIComponent(json)));
+  return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function fromCode(code){
+  let b64=String(code).trim().replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4) b64+='=';
+  const json=decodeURIComponent(escape(atob(b64)));
+  const d=JSON.parse(json);
+  S.wrong=d.w||{}; S.done=d.d||{};
+  S.stats=d.s&&typeof d.s==='object'?d.s:{right:0,total:0};
+  S.checks=d.c||{};
+  if(typeof d.t==='number'&&d.t>=0&&d.t<=100) S.target=d.t;
+  save();
+}
+function exportBtn(){
+  const box=document.getElementById('codeBox');
+  box.value=toCode();
+  const done=()=>alert('进度码已复制；换机或换浏览器时，在新设备点“导入进度码”粘贴即可。');
+  const fail=()=>alert('进度码已显示在框内，长按手动复制。');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(done).catch(fail);
+  } else fail();
+}
+function importBtn(){
+  const box=document.getElementById('codeBox');
+  let code=box.value.trim();
+  if(!code){ code=prompt('把进度码粘贴到这里：')||''; }
+  if(!code.trim()) return;
+  try{
+    fromCode(code);
+    refreshHeader(); renderCheck(); renderQuizSetup(); renderHome();
+    alert('进度已导入。');
+  }catch(e){ alert('进度码无效或已损坏，请核对后重试。'); }
 }
 
 /* ---------- 启动 ---------- */
 renderTabs();
 refreshHeader();
+renderHome();
 document.getElementById('v-home').classList.add('on');
 </script>
 </body>

@@ -1,0 +1,30 @@
+name: sync-calculus
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - calculus/index.html
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull calculus page (direct CDN)
+        run: |
+          mkdir -p calculus
+          curl -fL --retry 3 -o calculus/index.html "https://aka.doubaocdn.com/s/PyILA8VjS3"
+          test -s calculus/index.html
+          wc -c calculus/index.html
+      - name: Commit
+        run: |
+          git config user.name "calculus-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add calculus/index.html
+          git diff --cached --quiet || git commit -m "feat: 微积分 A（I）考前特训刷题页（分享版：去日期语境、兼容静默存储）"
+          git push

@@ -12,3 +12,7 @@
 在线游玩：https://4u6h7.github.io/micro-econ-quiz/
 
 直接下载 `index.html` 双击也能玩。
+
+## 其他刷题页
+
+- 微积分 A（I）考前特训：https://4u6h7.github.io/micro-econ-quiz/calculus/ （源码 `calculus/index.html`，单文件纯前端，进度存在浏览器本地）

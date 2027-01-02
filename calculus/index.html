@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>微积分A（I）考前特训</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1b1b1e; --ink2:#4a4f57; --ink3:#7b8089;
+  --line:#e3e7ee; --accent:#2c5c8f; --accent-soft:#eaf1f9;
+  --ok:#1f7a4d; --ok-soft:#e8f5ee; --no:#b03a2e; --no-soft:#fbeceb;
+  --warn:#8a5a00; --warn-soft:#fdf3e2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:15px; line-height:1.6;
+  padding-bottom:64px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:20;background:rgba(244,246,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.htop{display:flex;align-items:center;justify-content:space-between;padding:10px 0 6px}
+.title{font-size:16px;font-weight:700;letter-spacing:.3px}
+.sub{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.tabs{display:flex;gap:4px;padding:2px 0 8px;width:100%;max-width:560px}
+.tab{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;font-size:12.5px;padding:6px 2px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.view{display:none;padding-top:12px}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px;padding-left:9px;border-left:3px solid var(--accent);line-height:1.3}
+h3{font-size:14px;margin:16px 0 8px;color:var(--ink)}
+p{margin:8px 0}
+.muted{color:var(--ink3);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.wide{width:100%}
+.btn.ghost{background:var(--accent-soft);border-color:#cfe0f1;color:var(--accent)}
+table.f{width:100%;border-collapse:collapse;font-size:13.5px}
+table.f td{padding:5px 4px;border-bottom:1px solid #f0f2f6;vertical-align:middle}
+table.f tr:last-child td{border-bottom:0}
+table.f td.k{color:var(--ink2);width:38%}
+table.f td.v{color:var(--ink)}
+table.f.two td:first-child{border-right:1px solid #f0f2f6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.94em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.mono{font-family:"Cambria Math","Times New Roman",Georgia,serif}
+.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.acc>.hd{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;font-weight:600;font-size:14px;background:#fbfcfe}
+.acc>.hd .n{color:var(--accent);margin-right:6px}
+.acc>.bd{padding:4px 14px 12px;display:none}
+.acc.open>.bd{display:block}
+.acc>.hd .arw{color:var(--ink3);font-size:12px;transition:transform .2s}
+.acc.open>.hd .arw{transform:rotate(90deg)}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.qnum{font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;margin-bottom:8px}
+.blk{display:inline-block;min-width:74px;height:1.05em;border-bottom:1px solid #9aa6b6;vertical-align:-0.18em}
+.qtext{font-size:15.5px;line-height:1.7;margin-bottom:12px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:15px;cursor:pointer;font-family:inherit;line-height:1.55}
+.opt .tag{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1px solid #c9d2df;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2);margin-top:1px}
+.opt.right{border-color:#9fd0b6;background:var(--ok-soft)}
+.opt.right .tag{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:#e5b3ad;background:var(--no-soft)}
+.opt.wrong .tag{background:var(--no);border-color:var(--no);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:6px;padding:11px 12px;border-radius:10px;font-size:14px;line-height:1.65}
+.fb.ok{background:var(--ok-soft);color:#14532d}
+.fb.no{background:var(--no-soft);color:#6b1f18}
+input.fill{width:100%;font-size:16px;padding:11px 12px;border:1px solid #c9d2df;border-radius:10px;font-family:inherit;background:#fff}
+.bar{height:6px;background:#e6ebf2;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.stat{display:flex;gap:10px}
+.stat>div{flex:1;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--accent)}
+.stat span{font-size:12px;color:var(--ink3)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid #f0f2f6;cursor:pointer}
+.ck:last-child{border-bottom:0}
+.ck .box{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #c2ccda;margin-top:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.ck.done .box{background:var(--ok);border-color:var(--ok)}
+.ck.done .txt{color:var(--ink3);text-decoration:line-through}
+.ck .txt{font-size:14px;line-height:1.6}
+.steps{counter-reset:s;font-size:14px;line-height:1.75}
+.steps>div{display:flex;gap:8px;margin:5px 0}
+.steps>div:before{counter-increment:s;content:counter(s);flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.ans{background:var(--ok-soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.hintbar{font-size:12.5px;color:var(--ink3);margin:2px 0 10px}
+footer{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.nav{display:flex;max-width:760px;margin:0 auto}
+.nav button{flex:1;border:0;background:none;font-family:inherit;font-size:11.5px;color:var(--ink3);padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button .ic{font-size:17px;line-height:1}
+.nav button.on{color:var(--accent);font-weight:600}
+.fbhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fbhead .mark{font-weight:700;font-size:14px}
+.fbhead .anslab{font-size:12px;color:#7c8698}
+.fbhead .ansval{font-size:15px}
+.fb .ex{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.14)}
+.fb .ex .ext{font-size:12px;color:#7c8698;margin-bottom:2px}
+.fb .ex p{display:flex;gap:7px;margin:4px 0 0;line-height:1.75}
+.fb .ex p i{flex:0 0 auto;font-style:normal;color:#2c5c8f;font-weight:700;font-size:12px;padding-top:3px}
+.ex{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.14)}
+.ex .ext{font-size:12px;color:#7c8698;margin-bottom:2px}
+.ex p{display:flex;gap:7px;margin:4px 0 0;line-height:1.75}
+.ex p i{flex:0 0 auto;font-style:normal;color:#2c5c8f;font-weight:700;font-size:12px;padding-top:3px}
+.kp{margin-top:10px;background:#f6f9fc;border-left:3px solid #2c5c8f;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.7}
+.kp b{display:block;font-size:11.5px;color:#2c5c8f;letter-spacing:.6px;margin-bottom:2px;font-weight:700}
+.fb details{margin-top:8px;font-size:13.5px}
+.fb details summary{cursor:pointer;color:#2c5c8f;font-size:13px;padding:4px 0;list-style:none}
+.fb details summary::-webkit-details-marker{display:none}
+.btn.nextbtn{position:sticky;bottom:62px;z-index:7;box-shadow:0 8px 20px rgba(20,40,70,.16)}
+.navrow{position:sticky;bottom:62px;z-index:7;display:flex;gap:8px;margin-top:10px;padding:5px 0 2px;background:linear-gradient(180deg,rgba(244,246,249,0),#f4f6f9 34%)}
+.navrow .btn{flex:1;padding:11px 10px;font-size:14px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.endx{margin-left:auto;white-space:nowrap;flex:0 0 auto;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink3);cursor:pointer}
+.endx+.endx{margin-left:0}
+.qnum{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wbadge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:#fdf3e2;color:#8a5a00}
+.rvtop{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7b8089;margin-bottom:8px}
+.rvq{font-size:15.5px;line-height:1.7;margin-bottom:10px}
+.rvrow{display:flex;gap:8px;margin-top:10px}
+.rvrow .btn{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 .btn{flex-direction:column;align-items:flex-start;gap:1px;padding:9px 11px;font-size:13.5px;line-height:1.35}
+.grid2 .btn .muted{font-size:11.5px}
+.rAns{background:#fff;border:1px dashed #c8d4e0;border-radius:9px;padding:9px 11px;font-size:14px;line-height:1.95;margin:6px 0 2px;word-break:break-word}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <div class="title">微积分 A（I）考前特训</div>
+        <div class="sub">公式速查 · 客观题闯关 · 计算题拆解 · 背诵打卡</div>
+      </div>
+      <div style="text-align:right">
+        <div class="sub" id="hstat">正确率 —</div>
+        <div class="sub" id="hstat2">已练 0 题</div>
+      </div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ===== View: 首页 ===== -->
+<section class="view on" id="v-home">
+  <div class="card">
+    <h2>现在最该做的事</h2>
+    <p class="muted" style="margin-top:0">今天是 12 月 31 日。别追求“学会”，追求“把该拿的分拿到”。</p>
+    <div class="stat" style="margin:10px 0 12px">
+      <div><b>36</b><span>客观题满分</span></div>
+      <div><b>42</b><span>计算题满分</span></div>
+      <div><b>70</b><span>今晚目标</span></div>
+    </div>
+    <button class="btn primary wide" onclick="go('quiz')">开始刷客观题</button>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" style="flex:1" onclick="go('formula')">看公式表</button>
+      <button class="btn ghost" style="flex:1" onclick="go('calc')">看计算题步骤</button>
+    </div>
+    <button class="btn wide" style="margin-top:8px" onclick="go('fq')">公式改成题，边背边测</button>
+  </div>
+
+  <div class="card">
+    <h2>四步走（今晚 → 明早）</h2>
+    <div class="steps">
+      <div><div><b>公式过一遍</b>：去「公式题」板块默写，等价无穷小 + 导数微分表 + 三角函数公式先过这三块。</div></div>
+      <div><div><b>客观题刷 20 道</b>：错一题就点开解析，看是知识点不会还是看错题。</div></div>
+      <div><div><b>计算题看 6 道</b>：只记起手式（原式＝、令 f′＝0、设 u＝），不必全会算。</div></div>
+      <div><div><b>睡觉</b>：睡够 7 小时比多背 2 小时更能提分。</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>考场上三条铁律</h2>
+    <p><span class="chip">1</span>每题先写起手式再算，写对了就有步骤分。</p>
+    <p><span class="chip">2</span>单题超过 2 分钟没思路，立刻跳过，回头再补。</p>
+    <p><span class="chip">3</span>不定积分每题补 <span class="mono">+C</span>，漏写按错处理。</p>
+  </div>
+</section>
+
+<!-- ===== View: 公式速查 ===== -->
+<section class="view" id="v-formula">
+  <div class="hintbar">点标题展开／收起。手机上把这几张表刷两遍比刷题更划算。</div>
+  <div id="formulaList"></div>
+</section>
+
+<!-- ===== View: 公式题 ===== -->
+<section class="view" id="v-fq">
+  <div id="fqSetup">
+    <div class="card">
+      <h2>背公式 → 变成题</h2>
+      <p class="muted" style="margin-top:0">把公式表里每一条翻成填空／选择／判断，先默写再看对不对。共 <span id="fqTotal">0</span> 题。</p>
+      <h3>选一个板块</h3>
+      <div id="fqGroupList"></div>
+      <h3>这一轮做几题</h3>
+      <div class="row" id="fqCountList"></div>
+      <button class="btn primary wide" style="margin-top:14px" onclick="startFq()">开始默写</button>
+      <button class="btn wide" style="margin-top:8px" onclick="go('formula')">先看公式表</button>
+    </div>
+    <div class="card">
+      <h2>填空怎么判分</h2>
+      <p class="muted" style="margin:0">空格、全角半角、− 和 - 都不计较；分数写 <span class="mono">x^2/2</span> 或 <span class="mono">x²/2</span> 都算对。<b>+C 可写可不写</b>，但考场上必须写。</p>
+    </div>
+  </div>
+  <div id="fqRun" style="display:none"></div>
+  <div id="fqEnd" style="display:none"></div>
+</section>
+
+<!-- ===== View: 客观题 ===== -->
+<section class="view" id="v-quiz">
+  <div id="quizSetup">
+    <div class="card">
+      <h2>选一个模式</h2>
+      <p class="muted" style="margin-top:0">判分题 <span id="bankTotal">0</span> 道、老师划的重点题 <span id="teacherTotal">0</span> 道。重点题是自己动笔做、再点开参考答案自评，不会的自动进错题本。</p>
+      <div id="modeList" style="margin-top:10px"></div>
+      <h3>这一轮做几题</h3>
+      <div class="row" id="countList"></div>
+      <button class="btn primary wide" style="margin-top:14px" onclick="startQuiz()">开始</button>
+      <button class="btn wide" style="margin-top:8px" id="wrongBtn" onclick="startWrong()">重做错题（<span id="wrongN">0</span>）</button>
+      <button class="btn wide" style="margin-top:8px" onclick="startWrong('review')">只看解析（<span id="wrongN2">0</span>）</button>
+    </div>
+    <div class="card">
+      <h2>做题说明</h2>
+      <p class="muted" style="margin:0">单选／判断选完立即判分；填空输入后按回车或点“确认”。答错会自动进错题本，答对三次后自动移出。</p>
+    </div>
+  </div>
+  <div id="quizRun" style="display:none"></div>
+  <div id="quizEnd" style="display:none"></div>
+</section>
+
+<!-- ===== View: 计算题 ===== -->
+<section class="view" id="v-calc">
+  <div class="hintbar">12 道典型题。先想 30 秒“我第一步写什么”，再展开看步骤——比抄答案有用。</div>
+  <div id="calcList"></div>
+</section>
+
+<!-- ===== View: 打卡 ===== -->
+<section class="view" id="v-check">
+  <div class="card">
+    <h2>背诵进度</h2>
+    <div class="bar" style="margin:6px 0 8px"><i id="ckBar"></i></div>
+    <div class="sub" id="ckText">0 / 0</div>
+  </div>
+  <div id="checkList"></div>
+  <div class="card">
+    <h2>进度管理</h2>
+    <p class="muted" style="margin-top:0">所有记录只存在你这台设备的浏览器里，换设备不同步。</p>
+    <button class="btn wide" onclick="resetAll()">清空全部记录（重来）</button>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="nav" id="nav"></div>
+</footer>
+
+<script>
+/* =========================================================
+   微积分 A（I）考前特训 —— 单文件网页
+   数据：公式表 / 客观题 / 计算题 / 打卡清单
+   ========================================================= */
+
+const FR = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+
+/* ---------- 1. 公式表 ---------- */
+const FORMULAS = [
+  {
+    t: '等价无穷小与常用近似（x→0）',
+    rows: [
+      ['七个基本等价', 'x ~ sin x ~ tan x ~ arcsin x ~ arctan x ~ ln(1+x) ~ e<sup>x</sup>−1'],
+      ['二阶', '1−cos x ~ ' + FR('x<sup>2</sup>', '2') + '；(1+x)<sup>a</sup>−1 ~ ax；a<sup>x</sup>−1 ~ x ln a'],
+      ['三阶', 'x−sin x ~ ' + FR('x<sup>3</sup>', '6') + '；x−arctan x ~ ' + FR('x<sup>3</sup>', '3') + '；tan x−x ~ ' + FR('x<sup>3</sup>', '3') + '；tan x−sin x ~ ' + FR('x<sup>3</sup>', '2')],
+      ['近似', 'e<sup>x</sup>≈1+x，ln(1+x)≈x，sin x≈x，tan x≈x，(1+x)<sup>a</sup>≈1+ax'],
+      ['线性近似', 'f(x<sub>0</sub>+Δx) ≈ f(x<sub>0</sub>) + f′(x<sub>0</sub>)Δx']
+    ],
+    note: '只在乘除里替换，加减里替换会丢掉高阶项。'
+  },
+  {
+    t: '导数与微分公式（右列是对应的微分）',
+    rows: [
+      ['(x<sup>n</sup>)′ = nx<sup>n−1</sup>', 'd(x<sup>n</sup>) = nx<sup>n−1</sup>dx'],
+      ['(e<sup>x</sup>)′ = e<sup>x</sup>', 'd(e<sup>x</sup>) = e<sup>x</sup>dx'],
+      ['(a<sup>x</sup>)′ = a<sup>x</sup> ln a', 'd(a<sup>x</sup>) = a<sup>x</sup> ln a dx'],
+      ['(ln x)′ = ' + FR('1', 'x'), 'd(ln x) = ' + FR('dx', 'x')],
+      ['(log<sub>a</sub>x)′ = ' + FR('1', 'x ln a'), 'd(log<sub>a</sub>x) = ' + FR('dx', 'x ln a')],
+      ['(√x)′ = ' + FR('1', '2√x'), 'd(√x) = ' + FR('dx', '2√x')],
+      ['(sin x)′ = cos x', 'd(sin x) = cos x dx'],
+      ['(cos x)′ = −sin x', 'd(cos x) = −sin x dx'],
+      ['(tan x)′ = sec<sup>2</sup>x', 'd(tan x) = sec<sup>2</sup>x dx'],
+      ['(cot x)′ = −csc<sup>2</sup>x', 'd(cot x) = −csc<sup>2</sup>x dx'],
+      ['(sec x)′ = sec x tan x', 'd(sec x) = sec x tan x dx'],
+      ['(csc x)′ = −csc x cot x', 'd(csc x) = −csc x cot x dx'],
+      ['(arctan x)′ = ' + FR('1', '1+x<sup>2</sup>'), 'd(arctan x) = ' + FR('dx', '1+x<sup>2</sup>')],
+      ['(arcsin x)′ = ' + FR('1', '√(1−x<sup>2</sup>)'), 'd(arcsin x) = ' + FR('dx', '√(1−x<sup>2</sup>)')]
+    ],
+    note: '法则：(uv)′ = u′v + uv′；(u/v)′ = (u′v − uv′)/v<sup>2</sup>；复合 [f(g(x))]′ = f′(g(x))g′(x)；一阶微分形式不变性 dy = f′(u)du。'
+  },
+  {
+    t: '三角函数公式',
+    rows: [
+      ['平方关系', 'sin<sup>2</sup>x + cos<sup>2</sup>x = 1；1 + tan<sup>2</sup>x = sec<sup>2</sup>x；1 + cot<sup>2</sup>x = csc<sup>2</sup>x'],
+      ['商关系', 'tan x = ' + FR('sin x', 'cos x') + '；cot x = ' + FR('cos x', 'sin x')],
+      ['二倍角', 'sin 2x = 2 sin x cos x；cos 2x = cos<sup>2</sup>x − sin<sup>2</sup>x = 1 − 2sin<sup>2</sup>x = 2cos<sup>2</sup>x − 1'],
+      ['正切二倍角', 'tan 2x = ' + FR('2 tan x', '1 − tan<sup>2</sup>x')],
+      ['降幂（积分必用）', 'sin<sup>2</sup>x = ' + FR('1 − cos 2x', '2') + '；cos<sup>2</sup>x = ' + FR('1 + cos 2x', '2') + '；sin x cos x = ' + FR('sin 2x', '2')],
+      ['积化和差', 'sin α cos β = ½[sin(α+β) + sin(α−β)]；cos α cos β = ½[cos(α−β) + cos(α+β)]；sin α sin β = ½[cos(α−β) − cos(α+β)]'],
+      ['和差化积', 'sin α ± sin β = 2 sin' + FR('α ± β', '2') + 'cos' + FR('α ∓ β', '2') + '；cos α + cos β = 2 cos' + FR('α+β', '2') + 'cos' + FR('α−β', '2')],
+      ['万能代换', '令 t = tan' + FR('x', '2') + '，则 sin x = ' + FR('2t', '1+t<sup>2</sup>') + '，cos x = ' + FR('1−t<sup>2</sup>', '1+t<sup>2</sup>') + '，dx = ' + FR('2dt', '1+t<sup>2</sup>')],
+      ['辅助角', 'a sin x + b cos x = √(a<sup>2</sup>+b<sup>2</sup>)·sin(x+φ)，tan φ = b/a']
+    ]
+  },
+  {
+    t: '不定积分基本公式（一）',
+    rows: [
+      ['∫x<sup>n</sup>dx', FR('x<sup>n+1</sup>', 'n+1') + ' + C　(n ≠ −1)'],
+      ['∫' + FR('dx', 'x'), 'ln|x| + C'],
+      ['∫e<sup>x</sup>dx', 'e<sup>x</sup> + C'],
+      ['∫e<sup>ax</sup>dx', FR('e<sup>ax</sup>', 'a') + ' + C'],
+      ['∫a<sup>x</sup>dx', FR('a<sup>x</sup>', 'ln a') + ' + C'],
+      ['∫sin x dx', '−cos x + C'],
+      ['∫cos x dx', 'sin x + C'],
+      ['∫sin ax dx', '−' + FR('cos ax', 'a') + ' + C'],
+      ['∫cos ax dx', FR('sin ax', 'a') + ' + C'],
+      ['∫sec<sup>2</sup>x dx', 'tan x + C'],
+      ['∫csc<sup>2</sup>x dx', '−cot x + C'],
+      ['∫' + FR('dx', '1+x<sup>2</sup>'), 'arctan x + C'],
+      ['∫' + FR('dx', '√(1−x<sup>2</sup>)'), 'arcsin x + C']
+    ]
+  },
+  {
+    t: '不定积分基本公式（二）',
+    rows: [
+      ['∫tan x dx', '−ln|cos x| + C'],
+      ['∫cot x dx', 'ln|sin x| + C'],
+      ['∫sec x dx', 'ln|sec x + tan x| + C'],
+      ['∫csc x dx', 'ln|csc x − cot x| + C'],
+      ['∫sec x tan x dx', 'sec x + C'],
+      ['∫csc x cot x dx', '−csc x + C'],
+      ['∫' + FR('dx', 'a<sup>2</sup>+x<sup>2</sup>'), FR('1', 'a') + ' arctan' + FR('x', 'a') + ' + C'],
+      ['∫' + FR('dx', '√(a<sup>2</sup>−x<sup>2</sup>)'), 'arcsin' + FR('x', 'a') + ' + C'],
+      ['∫' + FR('dx', 'x<sup>2</sup>−a<sup>2</sup>'), FR('1', '2a') + ' ln|' + FR('x−a', 'x+a') + '| + C'],
+      ['∫' + FR('dx', 'a<sup>2</sup>−x<sup>2</sup>'), FR('1', '2a') + ' ln|' + FR('a+x', 'a−x') + '| + C'],
+      ['∫ln x dx', 'x ln x − x + C']
+    ]
+  },
+  {
+    t: '积分技巧与分部常用结果',
+    rows: [
+      ['凑微分', '∫f(φ(x))φ′(x)dx = ∫f(u)du，例：∫' + FR('2x', '1+x<sup>2</sup>') + 'dx = ln(1+x<sup>2</sup>) + C'],
+      ['根式换元', '见 √x 令 t=√x，x=t<sup>2</sup>，dx=2t dt；见 √(a<sup>2</sup>−x<sup>2</sup>) 令 x = a sin t'],
+      ['倒代换', '分母次数高于分子时令 x = 1/t'],
+      ['分部', '∫u dv = uv − ∫v du：多项式乘 e<sup>ax</sup>、sin ax、cos ax 时 u 取多项式；含 ln x、arctan x、arcsin x 时 u 取它们本身'],
+      ['常用结果 1', '∫xe<sup>x</sup>dx = (x−1)e<sup>x</sup> + C'],
+      ['常用结果 2', '∫x sin x dx = −x cos x + sin x + C'],
+      ['常用结果 3', '∫x cos x dx = x sin x + cos x + C'],
+      ['常用结果 4', '∫x ln x dx = ' + FR('x<sup>2</sup>', '2') + 'ln x − ' + FR('x<sup>2</sup>', '4') + ' + C'],
+      ['常用结果 5', '∫arctan x dx = x arctan x − ½ln(1+x<sup>2</sup>) + C'],
+      ['常用结果 6', '∫e<sup>x</sup> sin x dx = ' + FR('e<sup>x</sup>(sin x − cos x)', '2') + ' + C'],
+      ['常用结果 7', '∫e<sup>x</sup> cos x dx = ' + FR('e<sup>x</sup>(sin x + cos x)', '2') + ' + C']
+    ]
+  },
+  {
+    t: '六个模板（起手式）',
+    rows: [
+      ['模板 1 极限', '0/0 或 ∞/∞：等价无穷小化简 → 洛必达 → 分子分母同除最高次'],
+      ['模板 2 1<sup>∞</sup>型', '用 u<sup>v</sup> → e<sup>v(u−1)</sup>；如 (1+ax)<sup>b/x</sup> → e<sup>ab</sup>'],
+      ['模板 3 求参', '连续：算 x→0 的极限，令其等于 f(0)；可导：用定义分别算左右导数'],
+      ['模板 4 幂指/隐函数', '两边取对数 → 两边求导 → y′ = y·( )；隐函数直接把 y′ 当未知数解'],
+      ['模板 5 单调极值', 'f′ → 解 f′=0 及不存在点 → 列表判号；f″ 判凹凸（本教材 f″>0 为凹）'],
+      ['模板 6 不定积分', '先凑微分 → 再根式换元 → 再分部；三类都试过仍无头绪，写出取法也有分']
+    ]
+  },
+  {
+    t: '六个坑',
+    rows: [
+      ['坑 1', 'f′(x<sub>0</sub>)=0 只是必要条件；f′(x<sub>0</sub>)=0 且 f″(x<sub>0</sub>)>0 才是极小值的充分条件'],
+      ['坑 2', '等价无穷小只能乘除替换；tan x − sin x 要算到 x<sup>3</sup>/2'],
+      ['坑 3', '洛必达先验型，用完要约分再看是否仍是未定式'],
+      ['坑 4', 'x cos x（x→∞）无界但极限不存在，不是无穷大量'],
+      ['坑 5', '罗尔／零点定理只给存在性，要唯一必须再证 f′ 恒正或恒负'],
+      ['坑 6', '不定积分漏写 +C 按错处理']
+    ]
+  }
+];
+
+/* ---------- 2. 客观题题库 ---------- */
+const BANK = [
+  /* --- 单选 --- */
+  {t:'s', q:'lim<sub>x→0</sub> ' + FR('sin 3x', 'x') + ' = （　）', o:['1','3','1/3','0'], a:1, e:'等价无穷小 sin 3x ~ 3x，所以极限 = 3。', kp:'等价无穷小：sin 3x ~ 3x，极限只由系数决定'},
+  {t:'s', q:'lim<sub>x→0</sub> ' + FR('1 − cos x', 'x<sup>2</sup>') + ' = （　）', o:['1','1/2','2','0'], a:1, e:'1 − cos x ~ x<sup>2</sup>/2，所以原式 = 1/2。', kp:'1−cos x ~ x²/2，二阶等价，答案带 1/2'},
+  {t:'s', q:'lim<sub>x→0</sub> ' + FR('√(1+x) − 1', 'x') + ' = （　）', o:['1','1/2','0','2'], a:1, e:'(1+x)<sup>1/2</sup> − 1 ~ ½x，所以原式 = 1/2。', kp:'(1+x)^a−1 ~ ax，取 a=1/2 得 x/2'},
+  {t:'s', q:'lim<sub>x→∞</sub> (1 + ' + FR('2', 'x') + ')<sup>x</sup> = （　）', o:['e','e<sup>2</sup>','1','2'], a:1, e:'1<sup>∞</sup> 型：(1+2/x)<sup>x</sup> → e<sup>2</sup>。', kp:'1^∞ 型：化成 e^{指数×(底数−1)}，这里得 e²'},
+  {t:'s', q:'lim<sub>x→0</sub> ' + FR('tan x − sin x', 'x<sup>3</sup>') + ' = （　）', o:['1','1/2','1/6','0'], a:1, e:'tan x − sin x ~ x<sup>3</sup>/2（不能拆成两个等价替换相减），所以是 1/2。', kp:'tan x−sin x ~ x³/2，不能拆成两个等价相减'},
+  {t:'s', q:'f(x) = |x| 在 x = 0 处（　）', o:['连续且可导','连续但不可导','可导但不连续','既不连续也不可导'], a:1, e:'|x| 在 0 处连续；左右导数分别为 −1 和 1，不相等，故不可导。', kp:'|x| 在 0 处连续，左右导数分别为 −1、1，故不可导'},
+  {t:'s', q:'f(x) = ' + FR('x<sup>2</sup> − 1', 'x − 1') + ' 在 x = 1 处是（　）间断点', o:['可去','跳跃','无穷','振荡'], a:0, e:'x→1 时极限为 2 且存在，x=1 无定义，属可去间断点（补充定义即连续）。', kp:'极限存在但该点无定义 → 可去间断点'},
+  {t:'s', q:'f(x) = ' + FR('1', 'x') + ' 在 x = 0 处是（　）间断点', o:['可去','跳跃','无穷','振荡'], a:2, e:'x→0 时函数值趋于无穷，属无穷间断点（第二类）。', kp:'函数值趋于无穷 → 无穷间断点（第二类）'},
+  {t:'s', q:'若 f′(x<sub>0</sub>) = 0，则 x<sub>0</sub>（　）', o:['一定是极大值点','一定是极小值点','一定是驻点','一定不是极值点'], a:2, e:'f′(x<sub>0</sub>)=0 只说明是驻点，是否为极值还要看 f″ 或两侧 f′ 的符号。', kp:'f′ = 0 只是驻点，判极值还要看 f″ 或两侧导号'},
+  {t:'s', q:'按本教材口径，若 f″(x<sub>0</sub>) > 0，则曲线在点 (x<sub>0</sub>, f(x<sub>0</sub>)) 附近是（　）的', o:['凹','凸','直线','无法判断'], a:0, e:'本教材规定 f″>0 为凹（开口向上），f″<0 为凸。', kp:'本教材口径：f″>0 凹、f″<0 凸'},
+  {t:'s', q:'y = x<sup>3</sup> − 3x 的极大值点是（　）', o:['x = 1','x = −1','x = 0','x = 3'], a:1, e:'y′ = 3x<sup>2</sup> − 3 = 0 得 x = ±1；y″ = 6x，x=−1 时 y″<0 为极大值点。', kp:'y′=3x²−3=0 得 x=±1；f″<0 的一侧是极大值点'},
+  {t:'s', q:'曲线 y = ' + FR('x<sup>2</sup> + 1', 'x − 1') + ' 的渐近线共有（　）条', o:['1','2','3','0'], a:1, e:'分母为零处 x=1 是垂直渐近线；分子除以分母得 x+1+2/(x−1)，故 y=x+1 是斜渐近线，共 2 条。', kp:'垂直渐近线找分母零点，斜渐近线用多项式除法'},
+  {t:'s', q:'曲线 y = x<sup>3</sup> 的拐点是（　）', o:['(0, 0)','(1, 1)','(−1, −1)','没有拐点'], a:0, e:'y″ = 6x，x<0 时 y″<0（凸），x>0 时 y″>0（凹），故 (0,0) 为拐点。', kp:'y″=6x 在 0 两侧变号 → 拐点 (0,0)'},
+  {t:'s', q:'d(ln x) = （　）', o:['dx','dx / x','1 / x','x dx'], a:1, e:'d(ln x) = (ln x)′dx = dx/x。', kp:'d(ln x) = dx/x，微分必须带 dx'},
+  {t:'s', q:'∫' + FR('dx', '1 + x<sup>2</sup>') + ' = （　）', o:['arctan x + C','arcsin x + C','ln(1+x<sup>2</sup>) + C','tan x + C'], a:0, e:'基本积分表：∫dx/(1+x<sup>2</sup>) = arctan x + C。', kp:'无根号、分母 1+x² → arctan x + C'},
+  {t:'s', q:'∫x e<sup>x</sup> dx = （　）', o:['xe<sup>x</sup> + C','(x−1)e<sup>x</sup> + C','(x+1)e<sup>x</sup> + C','½x<sup>2</sup>e<sup>x</sup> + C'], a:1, e:'分部：u=x，dv=e<sup>x</sup>dx，得 xe<sup>x</sup> − e<sup>x</sup> + C = (x−1)e<sup>x</sup> + C。', kp:'分部一次：u=x、dv=eˣdx → (x−1)eˣ + C'},
+  {t:'s', q:'∫sin 2x dx = （　）', o:['cos 2x + C','−cos 2x + C','−½cos 2x + C','½sin 2x + C'], a:2, e:'∫sin ax dx = −(1/a)cos ax + C，a = 2。', kp:'∫sin ax dx = −(1/a)cos ax + C，a=2 时要除以 2'},
+  {t:'s', q:'∫' + FR('dx', 'x') + ' = （　）', o:['ln x + C','ln|x| + C','1/x<sup>2</sup> + C','x ln x + C'], a:1, e:'带绝对值，因为 x 可能为负。', kp:'∫dx/x = ln|x| + C，绝对值不能省'},
+  {t:'s', q:'罗尔定理的三个条件是（　）', o:['闭区间连续、开区间可导、两端点函数值相等','闭区间连续、开区间可导、f′≠0','开区间连续、闭区间可导、f(a)=f(b)','闭区间有界、两端点相等、f′连续'], a:0, e:'三条件：在 [a,b] 连续；在 (a,b) 可导；f(a)=f(b)。', kp:'罗尔定理：闭区间连续 + 开区间可导 + 两端点函数值相等'},
+  {t:'s', q:'需求函数 Q = 200 − 4P，则 P = 25 时的需求价格弹性（取绝对值）为（　）', o:['1','2','1/2','4'], a:0, e:'Q(25)=100，Q′=−4，E = |−4 × 25/100| = 1。', kp:'需求价格弹性 E=|Q′·P/Q|，等于 1 时为单位弹性'},
+  {t:'s', q:'y = x<sup>1/x</sup> 在 x = e 处的导数 y′ = （　）', o:['1','0','e','1/e'], a:1, e:'取对数得 y′ = x<sup>1/x</sup>(1−ln x)/x<sup>2</sup>，x=e 时 1−ln e = 0。', kp:'y′=x^{1/x}(1−ln x)/x²，在 x=e 处恰为 0'},
+  {t:'s', q:'lim<sub>x→0</sub> ' + FR('e<sup>x</sup> − 1', 'x') + ' = （　）', o:['0','1','e','不存在'], a:1, e:'e<sup>x</sup>−1 ~ x，故极限为 1。', kp:'eˣ−1 ~ x，故极限为 1'},
+  {t:'s', q:'lim<sub>x→0</sub> ' + FR('tan x', 'x') + ' = （　）', o:['0','1','∞','1/2'], a:1, e:'tan x ~ x，故极限为 1。', kp:'tan x ~ x，故极限为 1'},
+  {t:'s', q:'y = ln(x − 1) 的定义域是（　）', o:['x > 1','x ≥ 1','x ≠ 1','x > 0'], a:0, e:'真数大于零：x − 1 > 0。', kp:'对数真数大于零：x−1>0 → x>1'},
+  {t:'s', q:'f(x) = x<sup>2</sup>sin(1/x)（x≠0），f(0)=0，则 f 在 x=0 处（　）', o:['不连续','连续但不可导','可导且 f′(0)=0','可导且 f′(0)=1'], a:2, e:'f′(0) = lim x sin(1/x) = 0（有界函数乘无穷小），故可导。', kp:'无穷小 × 有界 = 无穷小，故 f′(0)=0，函数在 0 处可导'},
+  {t:'s', q:'∫sec<sup>2</sup>x dx = （　）', o:['tan x + C','sec x + C','−cot x + C','ln|sec x| + C'], a:0, e:'基本积分表。', kp:'∫sec²x dx = tan x + C'},
+  {t:'s', q:'若 f 在闭区间 [a,b] 上连续，则（　）', o:['f 必有最大值和最小值','f 必可导','f 必单调','f 必有 f′=0 的点'], a:0, e:'闭区间连续函数的最值定理：必取得最大值与最小值。', kp:'闭区间上连续的函数必取得最大值与最小值（最值定理）'},
+  {t:'s', q:'lim<sub>x→∞</sub> ' + FR('2x<sup>2</sup> + 3', 'x<sup>2</sup> + 1') + ' = （　）', o:['1','2','∞','0'], a:1, e:'同除 x<sup>2</sup>，得 2。', kp:'同除最高次幂，系数之比即极限 → 2'},
+  {t:'s', q:'曲线 y = e<sup>x</sup> 的水平渐近线是（　）', o:['y = 0（仅 x→−∞）','y = 0（两侧）','y = 1','没有水平渐近线'], a:0, e:'x→−∞ 时 e<sup>x</sup>→0，故 y=0 是 x→−∞ 方向的水平渐近线。', kp:'x→−∞ 时 eˣ→0，只有左侧一条水平渐近线 y=0'},
+  {t:'s', q:'lim<sub>x→0</sub> ' + FR('1 − cos 2x', 'x<sup>2</sup>') + ' = （　）', o:['1','2','4','1/2'], a:1, e:'1 − cos 2x ~ (2x)<sup>2</sup>/2 = 2x<sup>2</sup>，故极限为 2。', kp:'1−cos 2x ~ (2x)²/2 = 2x²，故极限为 2'},
+
+  /* --- 判断 --- */
+  {t:'j', q:'若 f 在 x<sub>0</sub> 处可导，则 f 在 x<sub>0</sub> 处连续。', a:1, e:'可导必连续，这是定理。', kp:'可导必连续，连续是可导的必要条件'},
+  {t:'j', q:'若 f 在 x<sub>0</sub> 处连续，则 f 在 x<sub>0</sub> 处一定可导。', a:0, e:'反例：|x| 在 0 处连续但不可导。', kp:'连续不一定可导，反例 |x| 在 0 处'},
+  {t:'j', q:'f′(x<sub>0</sub>) = 0 是 x<sub>0</sub> 为极值点的充分条件。', a:0, e:'只是必要条件，如 y=x<sup>3</sup> 在 0 处 f′=0 却无极值。', kp:'f′=0 只是极值的必要条件，充分还要 f″ 的符号'},
+  {t:'j', q:'若 f 在 x<sub>0</sub> 取极值且 f′(x<sub>0</sub>) 存在，则 f′(x<sub>0</sub>) = 0。', a:1, e:'费马定理。', kp:'费马定理：区间内部取极值且可导，则导数为 0'},
+  {t:'j', q:'若在 (a,b) 内 f′(x) < 0，则 f 在 (a,b) 内单调减少。', a:1, e:'导数符号与单调性的关系。', kp:'区间内处处 f′<0 → 函数单调减少'},
+  {t:'j', q:'按本教材口径，若在某区间内 f″(x) > 0，则曲线在该区间为凹。', a:1, e:'本教材 f″>0 为凹、f″<0 为凸。', kp:'本教材约定 f″>0 为凹（与部分教材说法相反）'},
+  {t:'j', q:'曲线拐点的横坐标一定满足 f″(x) = 0。', a:0, e:'拐点处 f″ 可能不存在，如 y=x<sup>1/3</sup> 在 0 处。', kp:'拐点必要条件：f″=0 或 f″ 不存在，且两侧凹凸改变'},
+  {t:'j', q:'等价无穷小替换可以用于加减法。', a:0, e:'只能用于乘除；加减里替换会丢掉高阶项。', kp:'等价无穷小只在乘除因子里替换，加减替换会丢高阶项'},
+  {t:'j', q:'无穷小量与有界函数的乘积仍为无穷小量。', a:1, e:'典型结论（如 x sin(1/x) → 0）。', kp:'无穷小量乘有界函数仍是无穷小量（如 x sin(1/x)）'},
+  {t:'j', q:'无穷大量一定是无界的。', a:1, e:'无穷大量按定义必无界。', kp:'无穷大量 ⇒ 无界，这是单向结论'},
+  {t:'j', q:'无界变量一定是无穷大量。', a:0, e:'反例：x cos x（x→∞）无界但极限不存在。', kp:'反例 x cos x（x→∞）：无界但极限不存在'},
+  {t:'j', q:'两个无穷小量之商仍是无穷小量。', a:0, e:'如 sin x / x → 1，不是无穷小。', kp:'两个无穷小之比可能是常数（sin x/x → 1），不一定还是无穷小'},
+  {t:'j', q:'若 lim f(x) = A 存在，而 lim g(x) 不存在，则 lim[f(x) + g(x)] 不存在。', a:1, e:'否则若和存在，g = (f+g) − f 也存在，矛盾。', kp:'否则 g = (f+g) − f 也会存在极限，与前提矛盾'},
+  {t:'j', q:'罗尔定理的结论是：存在唯一的 ξ 使 f′(ξ) = 0。', a:0, e:'定理只保证存在，唯一性要额外证明。', kp:'罗尔定理只保证存在 ξ，唯一性要另外证明'},
+  {t:'j', q:'若 f 在 [a,b] 连续且 f(a)f(b) < 0，则方程 f(x)=0 在 (a,b) 内有且仅有一个根。', a:0, e:'零点定理只保证至少一个根，唯一性需再证单调。', kp:'零点定理只保证"至少一根"，唯一性要证 f′ 不变号'},
+  {t:'j', q:'若 u→1 且 v→∞，则 lim u<sup>v</sup> 一定等于 1。', a:0, e:'1<sup>∞</sup> 是未定式，结果可以是 e 的幂。', kp:'1^∞ 是未定式，结果常是 e 的幂，不能直接写 1'},
+  {t:'j', q:'∫f(x)dx 表示 f(x) 的全体原函数。', a:1, e:'不定积分就是原函数族。', kp:'不定积分 = 原函数族；任意两个原函数只差一个常数'},
+  {t:'j', q:'若 F(x)、G(x) 都是 f(x) 的原函数，则 F(x) − G(x) 为常数。', a:1, e:'两者只差一个常数。', kp:'同一函数的两个原函数相差常数 C'},
+  {t:'j', q:'(uv)′ = u′v′。', a:0, e:'正确式子是 (uv)′ = u′v + uv′。', kp:'乘积法则 (uv)′ = u′v + uv′'},
+  {t:'j', q:'若 f 在 x<sub>0</sub> 处不可导，则 f 在 x<sub>0</sub> 处一定不连续。', a:0, e:'不可导但可以连续，如 |x|。', kp:'不可导仍可能连续，如 |x| 在 0 处'},
+  {t:'j', q:'若在某区间内处处 f′(x) = 0，则 f 在该区间为常数。', a:1, e:'拉格朗日中值定理的直接推论。', kp:'区间内 f′≡0 ⇔ f 为常数（拉格朗日中值定理推论）'},
+  {t:'j', q:'洛必达法则可以直接用于 0·∞ 型未定式。', a:0, e:'要先化成 0/0 或 ∞/∞ 才能用。', kp:'洛必达只适用于 0/0 与 ∞/∞，0·∞ 要先化形'},
+  {t:'j', q:'若 f 在开区间内可导且 f′(x) > 0，则 f 在该区间严格单调增加。', a:1, e:'导数正负决定单调性。', kp:'导数严格大于 0 → 函数在该区间严格单调增加'},
+  {t:'j', q:'若 lim<sub>x→x<sub>0</sub></sub> f(x) = A，则必有 f(x<sub>0</sub>) = A。', a:0, e:'极限与函数在该点的取值无关，可能有可去间断点。', kp:'极限与该点函数值无关，可能有可去间断点'},
+
+  /* --- 填空 --- */
+  {t:'f', q:'lim<sub>x→∞</sub> (1 − ' + FR('1', 'x') + ')<sup>2x</sup> = <span class="blk"></span>', a:['e^-2','e^(-2)','e^{-2}','1/e^2','1/e²'], e:'(1−1/x)<sup>2x</sup> → e<sup>−2</sup>。', kp:'1^∞ 型：指数 2x 乘 (−1/x) 得 −2，故极限 e⁻²'},
+  {t:'f', q:'设 y = x<sup>2</sup>ln x，则 y″ = <span class="blk"></span>', a:['2lnx+3','2ln x+3','2lnx + 3'], e:'y′ = 2x ln x + x，y″ = 2ln x + 2 + 1 = 2ln x + 3。', kp:'y′=2x ln x + x，再求导得 y″=2ln x+3'},
+  {t:'f', q:'设 y = e<sup>−x</sup>，则 dy = <span class="blk"></span>', a:['-e^-xdx','-e^(-x)dx','-e^{-x}dx','−e−xdx'], e:'dy = y′dx = −e<sup>−x</sup>dx。', kp:'dy = y′dx = −e^{−x}dx'},
+  {t:'f', q:'设 y = sin<sup>2</sup>x，则 y′ = <span class="blk"></span>', a:['sin2x','sin 2x','2sinxcosx'], e:'y′ = 2 sin x cos x = sin 2x。', kp:'先二倍角化简：sin²x = (1−cos2x)/2，导数为 sin 2x'},
+  {t:'f', q:'∫(2x+1)<sup>5</sup>dx = <span class="blk"></span>', a:['(2x+1)^6/12+c','(2x+1)^6/12','1/12(2x+1)^6+c'], e:'凑微分：½∫(2x+1)<sup>5</sup>d(2x+1) = (2x+1)<sup>6</sup>/12 + C。', kp:'凑微分：½∫(2x+1)^5 d(2x+1) = (2x+1)^6/12 + C'},
+  {t:'f', q:'∫cos 2x dx = <span class="blk"></span>', a:['sin2x/2+c','sin 2x/2+c','1/2sin2x+c','0.5sin2x+c'], e:'∫cos ax dx = sin ax / a + C。', kp:'∫cos ax dx = (1/a)sin ax + C，a=2 时除以 2'},
+  {t:'f', q:'∫' + FR('dx', '1 + 4x<sup>2</sup>') + ' = <span class="blk"></span>', a:['1/2arctan2x+c','(1/2)arctan2x+c','0.5arctan2x+c','1/2 arctan2x+c'], e:'½∫d(2x)/(1+(2x)<sup>2</sup>) = ½arctan 2x + C。', kp:'先化成 1+(2x)²，再乘 ½ 得 ½arctan 2x + C'},
+  {t:'f', q:'y = x<sup>3</sup> − 3x 的极小值为 <span class="blk"></span>', a:['-2','−2'], e:'x=1 处取极小值 1 − 3 = −2。', kp:'x=1 处取极小值 −2'},
+  {t:'f', q:'y = x<sup>3</sup> − 3x 的单调减少区间为 <span class="blk"></span>', a:['(-1,1)','(−1,1)','[-1,1]'], e:'y′ = 3x<sup>2</sup> − 3 < 0 得 −1 < x < 1。', kp:'y′<0 的区间 (−1,1) 上单调减少'},
+  {t:'f', q:'需求函数 Q = 100 − 2P，则 P = 20 时的需求价格弹性（取绝对值）为 <span class="blk"></span>', a:['2/3','0.667','0.67'], e:'Q=60，E = |−2 × 20/60| = 2/3。', kp:'E=|−2×20/60|=2/3，属缺乏弹性'},
+  {t:'f', q:'设 f′(x<sub>0</sub>) = 2，则 lim<sub>h→0</sub> ' + FR('f(x<sub>0</sub>+3h) − f(x<sub>0</sub>)', 'h') + ' = <span class="blk"></span>', a:['6'], e:'等于 3f′(x<sub>0</sub>) = 6。', kp:'差商放大 3 倍 → 3f′(x₀) = 6'},
+  {t:'f', q:'lim<sub>x→0</sub> ' + FR('tan x − x', 'x<sup>3</sup>') + ' = <span class="blk"></span>', a:['1/3','0.333'], e:'tan x = x + x<sup>3</sup>/3 + o(x<sup>3</sup>)，故极限为 1/3。', kp:'tan x = x + x³/3 + o(x³)，故极限为 1/3'},
+  {t:'f', q:'∫x e<sup>x<sup>2</sup></sup>dx = <span class="blk"></span>', a:['e^x^2/2+c','1/2e^x^2+c','0.5e^x2+c','e^{x^2}/2+c'], e:'凑微分：½∫e<sup>x<sup>2</sup></sup>d(x<sup>2</sup>) = ½e<sup>x<sup>2</sup></sup> + C。', kp:'凑微分：½∫e^{x²}d(x²) = ½e^{x²} + C'},
+  {t:'f', q:'f(x) = x<sup>2</sup> − 2x 在 [0,2] 上满足罗尔定理，则定理中的 ξ = <span class="blk"></span>', a:['1'], e:'f(0)=f(2)=0，f′ = 2x − 2 = 0 得 ξ = 1。', kp:'f(0)=f(2)=0，f′=2x−2=0 → ξ=1'},
+  {t:'f', q:'∫' + FR('dx', 'x<sup>2</sup>') + ' = <span class="blk"></span>', a:['-1/x+c','−1/x+c'], e:'∫x<sup>−2</sup>dx = x<sup>−1</sup>/(−1) + C = −1/x + C。', kp:'∫x^{−2}dx = −1/x + C'},
+  {t:'f', q:'lim<sub>x→0</sub> ' + FR('e<sup>2x</sup> − 1', 'x') + ' = <span class="blk"></span>', a:['2'], e:'e<sup>2x</sup>−1 ~ 2x。', kp:'e^{2x}−1 ~ 2x，故极限为 2'},
+  {t:'f', q:'设 y = ln(1 + x<sup>2</sup>)，则 y′|' + '<sub>x=1</sub> = <span class="blk"></span>', a:['1'], e:'y′ = 2x/(1+x<sup>2</sup>)，x=1 时为 1。', kp:'y′=2x/(1+x²)，x=1 时为 1'},
+  {t:'f', q:'∫sin<sup>2</sup>x dx = <span class="blk"></span>（用降幂，写到 C 为止）', a:['x/2-sin2x/4+c','x/2−sin2x/4+c','0.5x-0.25sin2x+c'], e:'sin<sup>2</sup>x=(1−cos2x)/2，积分得 x/2 − sin2x/4 + C。', kp:'降幂后逐项积分：x/2 − sin2x/4 + C'}
+];
+
+/* ---------- 3. 公式题（公式默写／辨析） ---------- */
+const FQ_GROUPS = [
+  {id:'e',  n:'等价无穷小与近似', fi:0},
+  {id:'d',  n:'导数与微分表',    fi:1},
+  {id:'t',  n:'三角函数公式',     fi:2},
+  {id:'i1', n:'不定积分（一）',   fi:3},
+  {id:'i2', n:'不定积分（二）',   fi:4},
+  {id:'p',  n:'分部与常用结果',   fi:5},
+  {id:'k',  n:'模板与坑',         fi:6}
+];
+function fiOf(g){ const x = FQ_GROUPS.filter(y => y.id===g)[0]; return x ? x.fi : -1; }
+/* t:'f' 填空（a 为可接受答案数组）；t:'s' 单选；t:'j' 判断 */
+const FQ = [
+  /* --- 等价无穷小 --- */
+  {g:'e', t:'f', q:'当 x→0 时，sin x ~ <span class="blk"></span>', a:['x'], e:'七个基本等价里最核心的一条：sin x ~ x。', kp:'等价无穷小第一梯队：sin x ~ tan x ~ arcsin x ~ arctan x ~ ln(1+x) ~ eˣ−1 ~ x', ex2:'分母是一次式时，直接用这条把分子换掉就出答案。'},
+  {g:'e', t:'f', q:'当 x→0 时，ln(1+x) ~ <span class="blk"></span>', a:['x'], e:'ln(1+x) ~ x。', kp:'ln(1+x) ~ x（x→0），七个基本等价之一', ex2:'见到 ln(1+□) 而 □→0，就把 ln(1+□) 整块换成 □。'},
+  {g:'e', t:'f', q:'当 x→0 时，e<sup>x</sup> − 1 ~ <span class="blk"></span>', a:['x'], e:'e^x − 1 ~ x，所以 lim(e^x−1)/x = 1。', kp:'eˣ−1 ~ x；一般形式 e^{ax}−1 ~ ax', ex2:'指数型极限先看能不能换成 ax；能换就直接算，别上洛必达。'},
+  {g:'e', t:'f', q:'当 x→0 时，1 − cos x ~ <span class="blk"></span>', a:['x^2/2','x²/2','(1/2)x^2','0.5x^2'], e:'1 − cos x ~ x²/2（二阶）。', kp:'1−cos x ~ x²/2（二阶等价），系数 1/2 不能丢', ex2:'分子是 1−cos 的题，答案通常带 1/2；若平方则带 1/4。'},
+  {g:'e', t:'f', q:'当 x→0 时，(1+x)<sup>a</sup> − 1 ~ <span class="blk"></span>', a:['ax','a*x'], e:'(1+x)^a − 1 ~ ax；取 a=1/2 得 √(1+x) − 1 ~ x/2。', kp:'(1+x)^a − 1 ~ ax；取 a=1/2 得 √(1+x)−1 ~ x/2', ex2:'根式减 1 的极限几乎都是这条，把 a 写成分数即可。'},
+  {g:'e', t:'f', q:'当 x→0 时，a<sup>x</sup> − 1 ~ <span class="blk"></span>', a:['xlna','x*lna','x ln a'], e:'a^x − 1 ~ x ln a。', kp:'aˣ−1 ~ x ln a；a=e 时退化成 eˣ−1 ~ x', ex2:'底数不是 e 时千万别漏 ln a；a=2 就是 x ln 2。'},
+  {g:'e', t:'f', q:'当 x→0 时，(1+x)<sup>1/2</sup> − 1 ~ <span class="blk"></span>', a:['x/2','0.5x','x/2 '], e:'a = 1/2，故 ~ ½x。', kp:'√(1+x)−1 ~ x/2，即上一条取 a=1/2', ex2:'分子出现 √(1+x)−1、分母是 x，答案必为 1/2。'},
+  {g:'e', t:'f', q:'当 x→0 时，x − sin x ~ <span class="blk"></span>', a:['x^3/6','x³/6'], e:'三阶：x − sin x ~ x³/6。', kp:'三阶：x−sin x ~ x³/6（系数最小）', ex2:'只有分母为 x³ 的三阶题才用得上，系数 1/6 是四条里最小的。'},
+  {g:'e', t:'f', q:'当 x→0 时，tan x − x ~ <span class="blk"></span>', a:['x^3/3','x³/3'], e:'三阶：tan x − x ~ x³/3。', kp:'三阶：tan x−x ~ x³/3', ex2:'注意与 x−sin x 区分：sin 那条是 1/6，tan 这条是 1/3。'},
+  {g:'e', t:'f', q:'当 x→0 时，tan x − sin x ~ <span class="blk"></span>', a:['x^3/2','x³/2'], e:'tan x − sin x ~ x³/2，所以 lim(tan x − sin x)/x³ = 1/2。', kp:'三阶：tan x−sin x ~ x³/2，等于 tan x(1−cos x)', ex2:'也可以先拆成 tan x(1−cos x)，两步替换得到 x³/2，更稳。'},
+  {g:'e', t:'s', q:'当 x→0 时，x − arctan x 与下面哪个等价？', o:['x³/6','x³/3','x³/2','x²/2'], a:1, e:'x − arctan x ~ x³/3。', kp:'三阶：x−arctan x ~ x³/3，与 tan x−x 系数相同', ex2:'arctan 与 tan 的系数相同，都是 1/3。'},
+  {g:'e', t:'j', q:'等价无穷小替换可以用于加减法里的任意一项。', a:0, e:'只能用于乘除；加减替换会丢掉高阶项，tan x − sin x 就是典型反例。', kp:'等价无穷小只在乘除因子上替换；加减要先合并或算到更高阶', ex2:'典型反例：tan x−sin x 若直接换成 x−x=0，就丢掉了 x³/2 这一项。'},
+
+  /* --- 导数与微分 --- */
+  {g:'d', t:'f', q:'(x<sup>n</sup>)′ = <span class="blk"></span>', a:['nx^(n-1)','n*x^(n-1)'], e:'幂函数求导：指数提前，指数减一。', kp:'幂函数求导：(xⁿ)′ = n xⁿ⁻¹，指数提前、指数减一', ex2:'xⁿ 求导后次数少一次；常数项求导直接为 0。'},
+  {g:'d', t:'f', q:'(a<sup>x</sup>)′ = <span class="blk"></span>', a:['a^xlna','a^x*lna'], e:'(a^x)′ = a^x ln a；a=e 时就是 e^x。', kp:'指数函数求导：(aˣ)′ = aˣ ln a；a=e 时 (eˣ)′ = eˣ', ex2:'指数函数求导要乘 ln 底数，这是它与幂函数最本质的区别。'},
+  {g:'d', t:'f', q:'(log<sub>a</sub>x)′ = <span class="blk"></span>', a:['1/(xlna)','1/(x*lna)'], e:'(log_a x)′ = 1/(x ln a)。', kp:'对数求导：(log_a x)′ = 1/(x ln a)；a=e 时退化为 1/x', ex2:'ln a 在分母里，不要写成 ln a/x。'},
+  {g:'d', t:'f', q:'(ln x)′ = <span class="blk"></span>', a:['1/x'], e:'(ln x)′ = 1/x。', kp:'(ln x)′ = 1/x，与 ∫dx/x = ln|x|+C 互为逆运算', ex2:'这条和积分表互为逆运算，两边一起背最省力。'},
+  {g:'d', t:'s', q:'(√x)′ = （　）', o:['1/(2√x)','2√x','1/√x','√x/2'], a:0, e:'(x^½)′ = ½x^(−½) = 1/(2√x)。', kp:'(√x)′ = 1/(2√x)；一般 (x^a)′ = a x^{a−1}', ex2:'a=1/2 时指数变成 −1/2，于是分母出现 2√x。'},
+  {g:'d', t:'f', q:'(tan x)′ = <span class="blk"></span>', a:['sec^2x','sec²x'], e:'(tan x)′ = sec²x；也可写 1/cos²x。', kp:'(tan x)′ = sec²x = 1/cos²x', ex2:'对应 ∫sec²x dx = tan x + C，符号为正。'},
+  {g:'d', t:'f', q:'(cot x)′ = <span class="blk"></span>', a:['-csc^2x','−csc²x'], e:'(cot x)′ = −csc²x；别漏负号。', kp:'(cot x)′ = −csc²x（带负号）', ex2:'cot 与 tan 互为余函数，导数差一个负号。'},
+  {g:'d', t:'f', q:'(sec x)′ = <span class="blk"></span>', a:['secxtanx'], e:'(sec x)′ = sec x tan x。', kp:'(sec x)′ = sec x tan x', ex2:'sec 求导后 sec 与 tan 同时出现。'},
+  {g:'d', t:'f', q:'(csc x)′ = <span class="blk"></span>', a:['-cscxcotx'], e:'(csc x)′ = −csc x cot x。', kp:'(csc x)′ = −csc x cot x（带负号）', ex2:'四个三角导数里，只有 tan、sec 不带负号。'},
+  {g:'d', t:'f', q:'(arctan x)′ = <span class="blk"></span>', a:['1/(1+x^2)'], e:'(arctan x)′ = 1/(1+x²)。', kp:'(arctan x)′ = 1/(1+x²)，对应 ∫dx/(1+x²) = arctan x + C', ex2:'分母是 1+x²（加号、无根号），这正是最容易与 arcsin 换错的地方。'},
+  {g:'d', t:'s', q:'(arcsin x)′ = （　）', o:['1/√(1−x²)','1/(1+x²)','√(1−x²)','−1/√(1−x²)'], a:0, e:'(arcsin x)′ = 1/√(1−x²)。', kp:'(arcsin x)′ = 1/√(1−x²)', ex2:'分母带根号、里面是减号；和 arctan 那条刚好反过来。'},
+  {g:'d', t:'s', q:'(cos x)′ = （　）', o:['sin x','−sin x','cos x','−cos x'], a:1, e:'(cos x)′ = −sin x，负号最容易漏。', kp:'(cos x)′ = −sin x，负号最常被漏掉', ex2:'sin、cos 求导互为循环，cos 这一支带负号。'},
+  {g:'d', t:'f', q:'d(e<sup>x</sup>) = <span class="blk"></span>', a:['e^xdx','e^x*dx'], e:'微分 = 导数 × dx，故 d(e^x) = e^x dx。', kp:'微分 = 导数 × dx：d(eˣ) = eˣ dx', ex2:'填空问 d( ) 时，答案一定带 dx，漏 dx 等于漏了一半。'},
+  {g:'d', t:'j', q:'(uv)′ = u′v′。', a:0, e:'正确式子是 (uv)′ = u′v + uv′。', kp:'乘积法则 (uv)′ = u′v + uv′；商法则再除以 v²', ex2:'写成 u′v′ 是最常见的错法，正确是 u′v + uv′。'},
+  {g:'d', t:'j', q:'一阶微分形式不变性：dy = f′(u)du 对复合函数仍成立。', a:1, e:'正因如此才能用凑微分把 d(φ(x)) 直接换元。', kp:'一阶微分形式不变性：dy = f′(u)du 对中间变量同样成立', ex2:'正因为形式不变性，凑微分 ∫f(φ)φ′dx = ∫f du 才成立。'},
+
+  /* --- 三角函数 --- */
+  {g:'t', t:'f', q:'sin<sup>2</sup>x + cos<sup>2</sup>x = <span class="blk"></span>', a:['1'], e:'平方关系，一切三角化简的起点。', kp:'平方关系 sin²x + cos²x = 1，三角化简的起点', ex2:'遇到 1−sin²x 立刻换成 cos²x，遇到 1−cos²x 换成 sin²x。'},
+  {g:'t', t:'f', q:'1 + tan<sup>2</sup>x = <span class="blk"></span>', a:['sec^2x','sec²x'], e:'两边除 cos²x 得 1 + tan²x = sec²x。', kp:'1 + tan²x = sec²x（两边除 cos²x）', ex2:'积分里出现 sec²，就想到它的原函数是 tan。'},
+  {g:'t', t:'f', q:'sin 2x = <span class="blk"></span>', a:['2sinxcosx'], e:'二倍角：sin 2x = 2 sin x cos x。', kp:'sin 2x = 2 sin x cos x', ex2:'反过来 sin x cos x = sin2x/2，这是积分里最常用的降幂路径。'},
+  {g:'t', t:'f', q:'cos 2x = <span class="blk"></span>（用 sin x 表示）', a:['1-2sin^2x','1-2sin²x'], e:'cos 2x = cos²x − sin²x = 1 − 2sin²x = 2cos²x − 1。', kp:'cos 2x = cos²x − sin²x = 1 − 2sin²x = 2cos²x − 1', ex2:'题目给的是 sin 就用 1−2sin²x，给的是 cos 就用 2cos²x−1。'},
+  {g:'t', t:'f', q:'sin<sup>2</sup>x = <span class="blk"></span>（降幂，积分必用）', a:['(1-cos2x)/2','1/2(1-cos2x)'], e:'降幂：sin²x = (1 − cos 2x)/2。', kp:'降幂：sin²x = (1 − cos 2x)/2', ex2:'sin²x 不能直接积，降幂后变成两项各自可积。'},
+  {g:'t', t:'f', q:'cos<sup>2</sup>x = <span class="blk"></span>（降幂）', a:['(1+cos2x)/2','1/2(1+cos2x)'], e:'降幂：cos²x = (1 + cos 2x)/2。', kp:'降幂：cos²x = (1 + cos 2x)/2', ex2:'与 sin² 的降幂只差中间一个符号。'},
+  {g:'t', t:'f', q:'sin x cos x = <span class="blk"></span>', a:['sin2x/2','1/2sin2x','(sin2x)/2'], e:'由 sin 2x = 2 sin x cos x 反推。', kp:'sin x cos x = sin 2x / 2', ex2:'∫sin x cos x dx 用它一步变成 ½∫sin 2x dx。'},
+  {g:'t', t:'f', q:'tan 2x = <span class="blk"></span>', a:['2tanx/(1-tan^2x)'], e:'tan 2x = 2tan x/(1 − tan²x)。', kp:'tan 2x = 2tan x/(1 − tan²x)', ex2:'分母是减号；加号对应双曲函数，别混。'},
+  {g:'t', t:'s', q:'降幂公式在积分里的主要作用是（　）', o:['把 sin²x、cos²x 化成一次式，直接可积','把 tan 化成 sin/cos','用来求函数极限','用来判断单调性'], a:0, e:'sin²x 无法直接积，降成 (1−cos2x)/2 就能逐项积。', kp:'降幂的作用：把偶次三角函数化成一次式，直接可积', ex2:'看到 ∫sin²x dx、∫cos²x dx、∫sin⁴x dx，第一步都是降幂。'},
+  {g:'t', t:'j', q:'sin α cos β = ½[sin(α+β) + sin(α−β)]。', a:1, e:'积化和差公式，被积函数是 sin ax cos bx 时用它拆开。', kp:'积化和差：sin α cos β = ½[sin(α+β) + sin(α−β)]', ex2:'被积函数是 sin ax cos bx 时，用它拆成两个 sin 分别积。'},
+
+  /* --- 不定积分（一） --- */
+  {g:'i1', t:'f', q:'∫x<sup>n</sup>dx = <span class="blk"></span>（n ≠ −1）', a:['x^(n+1)/(n+1)+c','x^(n+1)/(n+1)'], e:'幂函数积分：指数加一，再除以新指数。', kp:'∫xⁿdx = xⁿ⁺¹/(n+1) + C（n ≠ −1）；n=−1 时是 ∫dx/x = ln|x|+C', ex2:'指数加一后要除以新指数；n=−1 是唯一例外，换成 ∫dx/x。'},
+  {g:'i1', t:'f', q:'∫' + FR('dx','x') + ' = <span class="blk"></span>', a:['ln|x|+c','ln|x|'], e:'必须带绝对值：∫dx/x = ln|x| + C。', kp:'∫dx/x = ln|x| + C，必须带绝对值', ex2:'x 可能取负值，写成 ln x 会被扣分。'},
+  {g:'i1', t:'f', q:'∫e<sup>x</sup>dx = <span class="blk"></span>', a:['e^x+c','e^x'], e:'e^x 的原函数还是 e^x。', kp:'∫eˣdx = eˣ + C', ex2:'eˣ 是唯一求导、积分都不变的函数。'},
+  {g:'i1', t:'f', q:'∫a<sup>x</sup>dx = <span class="blk"></span>', a:['a^x/lna+c','a^x/lna'], e:'∫a^x dx = a^x/ln a + C。', kp:'∫aˣdx = aˣ/ln a + C，与求导互为倒数关系', ex2:'与求导相反：求导乘 ln a，积分除 ln a。'},
+  {g:'i1', t:'f', q:'∫sin x dx = <span class="blk"></span>', a:['-cosx+c','-cosx'], e:'sin 的原函数是 −cos，负号别丢。', kp:'∫sin x dx = −cos x + C，负号别丢', ex2:'负号是 sin 积分的固定坑。'},
+  {g:'i1', t:'f', q:'∫cos x dx = <span class="blk"></span>', a:['sinx+c','sinx'], e:'cos 的原函数是 sin。', kp:'∫cos x dx = sin x + C', ex2:'正号，与 sin 那条互为镜像。'},
+  {g:'i1', t:'f', q:'∫sec<sup>2</sup>x dx = <span class="blk"></span>', a:['tanx+c','tanx'], e:'sec²x 的原函数是 tan x。', kp:'∫sec²x dx = tan x + C', ex2:'看到 sec² 直接换 tan，是最快的识别方式。'},
+  {g:'i1', t:'f', q:'∫csc<sup>2</sup>x dx = <span class="blk"></span>', a:['-cotx+c','-cotx'], e:'csc²x 的原函数是 −cot x。', kp:'∫csc²x dx = −cot x + C', ex2:'负号和 cot 两个都要写对。'},
+  {g:'i1', t:'f', q:'∫' + FR('dx','1 + x<sup>2</sup>') + ' = <span class="blk"></span>', a:['arctanx+c','arctanx'], e:'这条和 (arctan x)′ 是一对，要能双向背。', kp:'∫dx/(1+x²) = arctan x + C（无根号、分母是加号）', ex2:'分母是 1+x²（无根号）→ arctan。'},
+  {g:'i1', t:'f', q:'∫' + FR('dx','√(1 − x<sup>2</sup>)') + ' = <span class="blk"></span>', a:['arcsinx+c','arcsinx'], e:'对应 (arcsin x)′ = 1/√(1−x²)。', kp:'∫dx/√(1−x²) = arcsin x + C（有根号、里面是减号）', ex2:'带根号 → arcsin；不带根号 → arctan，这是两条的分水岭。'},
+  {g:'i1', t:'f', q:'∫sin 2x dx = <span class="blk"></span>', a:['-cos2x/2+c','-1/2cos2x+c','-cos2x/2'], e:'∫sin ax dx = −(1/a)cos ax + C，a=2。', kp:'∫sin ax dx = −(1/a)cos ax + C', ex2:'a=2 时要除以 2，答案是 −cos2x/2 + C。'},
+  {g:'i1', t:'f', q:'∫cos 3x dx = <span class="blk"></span>', a:['sin3x/3+c','sin3x/3','1/3sin3x+c'], e:'∫cos ax dx = (1/a)sin ax + C，a=3。', kp:'∫cos ax dx = (1/a)sin ax + C', ex2:'a=3 时除以 3，别把 3 留在分子。'},
+
+  /* --- 不定积分（二） --- */
+  {g:'i2', t:'f', q:'∫tan x dx = <span class="blk"></span>', a:['-ln|cosx|+c','-ln|cosx|'], e:'凑微分：−∫d(cos x)/cos x = −ln|cos x| + C。', kp:'∫tan x dx = −ln|cos x| + C = ln|sec x| + C', ex2:'凑微分：−∫d(cos x)/cos x = −ln|cos x| + C。'},
+  {g:'i2', t:'f', q:'∫cot x dx = <span class="blk"></span>', a:['ln|sinx|+c','ln|sinx|'], e:'∫cot x dx = ln|sin x| + C。', kp:'∫cot x dx = ln|sin x| + C（正号，与 tan 相反）', ex2:'cot 的积分是正号，与 tan 那条刚好相反。'},
+  {g:'i2', t:'f', q:'∫sec x dx = <span class="blk"></span>', a:['ln|secx+tanx|+c','ln|secx+tanx|'], e:'套路结果，直接背：ln|sec x + tan x| + C。', kp:'∫sec x dx = ln|sec x + tan x| + C', ex2:'直接背结论，推导靠分子分母同乘 sec x + tan x。'},
+  {g:'i2', t:'f', q:'∫csc x dx = <span class="blk"></span>', a:['ln|cscx-cotx|+c','ln|cscx-cotx|'], e:'ln|csc x − cot x| + C。', kp:'∫csc x dx = ln|csc x − cot x| + C（中间是减号）', ex2:'中间是减号，与 sec 那条的加号相反。'},
+  {g:'i2', t:'f', q:'∫' + FR('dx','a<sup>2</sup>+x<sup>2</sup>') + ' = <span class="blk"></span>', a:['(1/a)arctan(x/a)+c','1/aarctan(x/a)+c'], e:'提出 1/a：令 x = a t 即得。', kp:'∫dx/(a²+x²) = (1/a)arctan(x/a) + C', ex2:'先提 1/a，再令 x = a t，两步都能背出来。'},
+  {g:'i2', t:'f', q:'∫' + FR('dx','√(a<sup>2</sup> − x<sup>2</sup>)') + ' = <span class="blk"></span>', a:['arcsin(x/a)+c','arcsin(x/a)'], e:'∫dx/√(a²−x²) = arcsin(x/a) + C。', kp:'∫dx/√(a²−x²) = arcsin(x/a) + C（没有 1/a 系数）', ex2:'不带 1/a 系数，只把 x 换成 x/a，这是与上一条的关键区别。'},
+  {g:'i2', t:'f', q:'∫ln x dx = <span class="blk"></span>', a:['xlnx-x+c','xlnx-x'], e:'分部一次：x ln x − x + C。', kp:'∫ln x dx = x ln x − x + C（分部一次）', ex2:'u = ln x，dv = dx，一次分部就结束。'},
+  {g:'i2', t:'s', q:'∫' + FR('dx','x<sup>2</sup> − a<sup>2</sup>') + ' = （　）', o:['(1/2a)ln|(x−a)/(x+a)| + C','(1/2a)ln|(x+a)/(x−a)| + C','(1/a)arctan(x/a) + C','arcsin(x/a) + C'], a:0, e:'分子分母的差顺序别搞反：(1/2a)ln|(x−a)/(x+a)| + C。', kp:'∫dx/(x²−a²) = (1/2a)ln|(x−a)/(x+a)| + C，分子 x−a 在前', ex2:'顺序反了（写成 x+a 在上）就错一半。'},
+
+  /* --- 分部与常用结果 --- */
+  {g:'p', t:'f', q:'∫x e<sup>x</sup> dx = <span class="blk"></span>', a:['(x-1)e^x+c','(x-1)e^x'], e:'分部：u=x，dv=e^x dx，得 (x−1)e^x + C。', kp:'∫x eˣdx = (x−1)eˣ + C', ex2:'分部一次：x eˣ − eˣ，合并成 (x−1)eˣ。'},
+  {g:'p', t:'f', q:'∫x sin x dx = <span class="blk"></span>', a:['-xcosx+sinx+c','-xcosx+sinx'], e:'分部两次：−x cos x + sin x + C。', kp:'∫x sin x dx = −x cos x + sin x + C', ex2:'分部两次，注意第一项带负号。'},
+  {g:'p', t:'f', q:'∫x cos x dx = <span class="blk"></span>', a:['xsinx+cosx+c','xsinx+cosx'], e:'分部两次：x sin x + cos x + C。', kp:'∫x cos x dx = x sin x + cos x + C', ex2:'与 sin 那条只差符号的分布位置。'},
+  {g:'p', t:'s', q:'∫x ln x dx = （　）', o:['(x²/2)ln x − x²/4 + C','(x²/2)ln x − x²/2 + C','x²ln x − x²/2 + C','(x²/2)ln x + x²/4 + C'], a:0, e:'u=ln x，dv=x dx，得 (x²/2)ln x − x²/4 + C。', kp:'∫x ln x dx = (x²/2)ln x − x²/4 + C；第二项系数是 1/4', ex2:'u = ln x，dv = x dx；第二项系数是 1/4，不是 1/2。'},
+  {g:'p', t:'s', q:'∫arctan x dx = （　）', o:['x arctan x − ½ln(1+x²) + C','x arctan x + ½ln(1+x²) + C','arctan x − x/(1+x²) + C','x arctan x − 1/(1+x²) + C'], a:0, e:'u=arctan x，dv=dx，得 x arctan x − ½ln(1+x²) + C。', kp:'∫arctan x dx = x arctan x − ½ln(1+x²) + C', ex2:'剩下的 ∫x/(1+x²)dx 用凑微分得到 ½ln(1+x²)。'},
+  {g:'p', t:'f', q:'∫e<sup>x</sup> sin x dx = <span class="blk"></span>', a:['e^x(sinx-cosx)/2+c','e^x(sinx-cosx)/2'], e:'循环分部两次，得 e^x(sin x − cos x)/2 + C。', kp:'∫eˣ sin x dx = eˣ(sin x − cos x)/2 + C', ex2:'循环分部两次，第二次后把原积分移到左边解出来。'},
+  {g:'p', t:'f', q:'∫e<sup>x</sup> cos x dx = <span class="blk"></span>', a:['e^x(sinx+cosx)/2+c','e^x(sinx+cosx)/2'], e:'循环分部两次，得 e^x(sin x + cos x)/2 + C。', kp:'∫eˣ cos x dx = eˣ(sin x + cos x)/2 + C', ex2:'与 sin 那条只差括号里的符号。'},
+  {g:'p', t:'j', q:'分部积分 ∫u dv = uv − ∫v du，遇到多项式乘 e<sup>ax</sup> 时 u 取多项式。', a:1, e:'多项式求几次导就变成 0，所以让它当 u。', kp:'分部选 u 的口诀：多项式、ln、反三角优先当 u；指数、三角当 dv', ex2:'多项式求几次导就归零，放 u 才能把积分做下去。'},
+  {g:'p', t:'j', q:'含 ln x 的积分做分部时，u 应取 ln x。', a:1, e:'ln x 求导变简单，所以让它当 u。', kp:'含 ln x、arctan x、arcsin x 时让它们当 u（求导会变简单）', ex2:'反过来把 ln 放进 dv 是积不出来的。'},
+
+  /* --- 模板与坑 --- */
+  {g:'k', t:'j', q:'f′(x<sub>0</sub>) = 0 且 f″(x<sub>0</sub>) > 0，则 x<sub>0</sub> 是极小值点。', a:1, e:'这是极小值的第二充分条件；只给 f′=0 则不能判定。', kp:'极小值第二充分条件：f′(x₀)=0 且 f″(x₀)>0；f″<0 则为极大', ex2:'只有 f′=0 不能判极值，如 y=x³ 在 0 处导数为 0 但不是极值。'},
+  {g:'k', t:'j', q:'拐点处一定有 f″ = 0。', a:0, e:'拐点处 f″ 可能不存在（如 y = x^(1/3) 在 0 处）。', kp:'拐点必要条件：f″=0 或 f″ 不存在，且两侧凹凸性改变', ex2:'y=x^{1/3} 在 0 处 f″ 不存在，但仍是拐点。'},
+  {g:'k', t:'j', q:'x cos x（x→∞）是无界变量，因此是无穷大量。', a:0, e:'无界不等于无穷大量，它的极限不存在。', kp:'无穷大量必无界，但无界不一定是无穷大量', ex2:'x cos x 会取到 0 又取到很大，来回振荡，没有确定的无穷趋势。'},
+  {g:'k', t:'j', q:'用零点定理只能得到“至少有一个根”，唯一性要另外证明。', a:1, e:'唯一性通常再证 f′ 恒正或恒负。', kp:'零点定理只保证"至少一个根"；唯一性要另证 f′ 的符号', ex2:'证明题标准两段：存在性用零点定理，唯一性用单调性。'},
+  {g:'k', t:'j', q:'1<sup>∞</sup> 型极限可以直接写成 1。', a:0, e:'1^∞ 是未定式，要化成 e^{v(u−1)} 再算。', kp:'1^∞ 是未定式，要化成 e^{v(u−1)} 再算，不能直接写 1', ex2:'底数 →1、指数 →∞ 时，答案通常是 e 的幂而不是 1。'},
+  {g:'k', t:'j', q:'不定积分的结果漏写 +C，考试按错处理。', a:1, e:'每题补 +C，是零成本的分。', kp:'不定积分必须写 +C，漏写按错处理', ex2:'这是零成本的分，写完立刻补。'},
+  {g:'k', t:'j', q:'用完一次洛必达后，要先整理化简，再判断是否仍是未定式。', a:1, e:'不化简会越算越乱，也可能把已定型的极限继续求导算错。', kp:'洛必达每用一次都要先化简，再判断是否仍是未定式', ex2:'不化简会越算越乱，还可能对已定型的式子继续求导出错。'},
+  {g:'k', t:'s', q:'幂指函数 y = u(x)<sup>v(x)</sup> 求导的第一步是（　）', o:['两边取对数','直接套 (u<sup>v</sup>)′ = v u<sup>v−1</sup>','先求极限','先用洛必达'], a:0, e:'取对数把指数拉下来：ln y = v ln u。', kp:'幂指函数求导三步：取对数 → 两边求导 → 乘回 y', ex2:'结果一定带 y 本身，最后要把 y 换回 u^v。'},
+  {g:'k', t:'s', q:'求单调区间与极值的标准流程是（　）', o:['求 f′，解 f′=0 及 f′ 不存在的点，列表判号','直接算 f″','先求函数极限','画图猜'], a:0, e:'先 f′ 定单调，再 f″ 定凹凸，两个表分开列。', kp:'单调极值流程：定义域 → f′ → 解 f′=0 及不存在点 → 列表判号 → 算极值', ex2:'先 f′ 定单调，再 f″ 定凹凸，两张表分开列。'},
+  {g:'k', t:'s', q:'1<sup>∞</sup> 型常用的化简式是（　）', o:['u<sup>v</sup> = e<sup>v(u−1)</sup>','u<sup>v</sup> = e<sup>uv</sup>','u<sup>v</sup> = 1 + v(u−1)','先对两边求导'], a:0, e:'u<sup>v</sup> = e<sup>v ln u</sup>，而 ln u → 0 时可用 u−1 代替，得 e<sup>v(u−1)</sup>。', kp:'1^∞ 型：u^v = e^{v ln u} ≈ e^{v(u−1)}', ex2:'因为 ln u ≈ u−1（u→1），这一步把幂变成乘法。'}
+];
+
+/* ---------- 4. 计算题（含步骤） ---------- */
+const CALCS = [
+  {q:'求 lim<sub>x→0</sub> ' + FR('1 − cos x', 'x sin 2x'), tag:'极限',
+   steps:['分母 sin 2x ~ 2x，先换成 1 − cos x ~ x<sup>2</sup>/2。',
+          '原式 = lim ' + FR('x<sup>2</sup>/2', 'x · 2x') + ' = lim ' + FR('x<sup>2</sup>', '4x<sup>2</sup>') + '。',
+          '约去 x<sup>2</sup>，得 1/4。'],
+   ans:'1/4'},
+  {q:'求 lim<sub>x→∞</sub> ( ' + FR('x + 2', 'x − 1') + ' )<sup>x</sup>', tag:'1<sup>∞</sup> 型',
+   steps:['底数 → 1，指数 → ∞，是 1<sup>∞</sup> 型。',
+          '底数写成 1 + ' + FR('3', 'x−1') + '，用 u<sup>v</sup> → e<sup>v(u−1)</sup>。',
+          'v(u−1) = x · ' + FR('3', 'x−1') + ' → 3。',
+          '所以原式 = e<sup>3</sup>。'],
+   ans:'e<sup>3</sup>'},
+  {q:'设 f(x) = (e<sup>ax</sup> − 1)/x（x≠0），f(0) = 3。问 a 为何值时 f 在 x=0 连续？此时 f 在 0 处是否可导？', tag:'连续与可导',
+   steps:['连续性：lim<sub>x→0</sub> (e<sup>ax</sup>−1)/x = a（等价无穷小 e<sup>ax</sup>−1 ~ ax）。',
+          '令 a = f(0) = 3，故 a = 3 时连续。',
+          '可导性：f′(0) = lim<sub>x→0</sub> ' + FR('f(x) − f(0)', 'x') + ' = lim ' + FR('(e<sup>3x</sup>−1)/x − 3', 'x') + '。',
+          '分子通分：' + FR('e<sup>3x</sup> − 1 − 3x', 'x') + '，再用洛必达或泰勒：e<sup>3x</sup> ≈ 1 + 3x + ' + FR('9x<sup>2</sup>', '2') + '，故极限 = 9/2。'],
+   ans:'a = 3；f′(0) = 9/2（故可导）'},
+  {q:'设 y = x<sup>1/x</sup>（x>0），求 y′。', tag:'幂指函数',
+   steps:['两边取对数：ln y = ' + FR('1', 'x') + ' ln x。',
+          '两边对 x 求导：' + FR('y′', 'y') + ' = −' + FR('ln x', 'x<sup>2</sup>') + ' + ' + FR('1', 'x<sup>2</sup>') + ' = ' + FR('1 − ln x', 'x<sup>2</sup>') + '。',
+          '所以 y′ = x<sup>1/x</sup> · ' + FR('1 − ln x', 'x<sup>2</sup>') + '。'],
+   ans:'y′ = x<sup>1/x</sup>(1 − ln x)/x<sup>2</sup>'},
+  {q:'求 y = x<sup>3</sup> − 3x 的单调区间、极值、凹凸区间与拐点。', tag:'单调与凹凸',
+   steps:['y′ = 3x<sup>2</sup> − 3 = 3(x−1)(x+1)，零点 x = ±1。',
+          '列表判号：x<−1 时 y′>0 增；−1<x<1 时 y′<0 减；x>1 时 y′>0 增。',
+          '极大值 y(−1) = 2，极小值 y(1) = −2。',
+          'y″ = 6x：x<0 时 y″<0（凸），x>0 时 y″>0（凹）。',
+          '拐点 (0, 0)。'],
+   ans:'增 (−∞,−1)∪(1,+∞)，减 (−1,1)；极大 2，极小 −2；凸 (−∞,0)，凹 (0,+∞)；拐点 (0,0)'},
+  {q:'求 ∫x e<sup>2x</sup> dx。', tag:'分部积分',
+   steps:['取 u = x，dv = e<sup>2x</sup>dx，则 du = dx，v = ½e<sup>2x</sup>。',
+          '原式 = ½x e<sup>2x</sup> − ½∫e<sup>2x</sup>dx。',
+          '= ½x e<sup>2x</sup> − ¼e<sup>2x</sup> + C。'],
+   ans:'(x/2)e<sup>2x</sup> − (1/4)e<sup>2x</sup> + C'},
+  {q:'求 ∫' + FR('dx', '1 + √x') + '。', tag:'根式换元',
+   steps:['令 t = √x，x = t<sup>2</sup>，dx = 2t dt。',
+          '原式 = ∫' + FR('2t', '1+t') + ' dt = 2∫(1 − ' + FR('1', '1+t') + ')dt。',
+          '= 2t − 2ln(1+t) + C。',
+          '回代 t = √x：2√x − 2ln(1+√x) + C。'],
+   ans:'2√x − 2ln(1+√x) + C'},
+  {q:'证明：当 x > 0 时，e<sup>x</sup> > 1 + x + ' + FR('x<sup>2</sup>', '2') + '。', tag:'用单调性证不等式',
+   steps:['构造 g(x) = e<sup>x</sup> − 1 − x − ' + FR('x<sup>2</sup>', '2') + '，则 g(0) = 0。',
+          'g′(x) = e<sup>x</sup> − 1 − x，g′(0) = 0。',
+          'g″(x) = e<sup>x</sup> − 1 > 0（x>0），故 g′ 在 (0,+∞) 严格增，g′(x) > g′(0) = 0。',
+          '于是 g 在 (0,+∞) 严格增，g(x) > g(0) = 0，即 e<sup>x</sup> > 1 + x + x<sup>2</sup>/2。'],
+   ans:'构造 g 用二阶导，两步单调性推出结论'},
+  {q:'证明：方程 x · 2<sup>x</sup> = 1 在区间 (0,1) 内有且仅有一个实根。', tag:'零点定理 + 唯一性',
+   steps:['令 f(x) = x·2<sup>x</sup> − 1，在 [0,1] 上连续。',
+          'f(0) = −1 < 0，f(1) = 1 > 0，由零点定理，存在 ξ∈(0,1) 使 f(ξ)=0。',
+          'f′(x) = 2<sup>x</sup>(1 + x ln 2) > 0（x>0），f 严格单调增。',
+          '故根唯一。'],
+   ans:'存在性用零点定理，唯一性用 f′>0'},
+  {q:'某商品需求函数 P = 90 − 0.3x，总成本 C(x) = 500 + 30x + 0.1x<sup>2</sup>。求 x = 75 时的边际成本与需求价格弹性，并求利润最大时的产量与最大利润。', tag:'经济应用',
+   steps:['C′(x) = 30 + 0.2x，C′(75) = 45，即产量 75 时每多生产一件成本增 45 元。',
+          'P = 67.5 时 x = 75，E = |P/(x·P′)| = |67.5/(75×(−0.3))| = 3，富有弹性。',
+          '收益 R = Px = 90x − 0.3x<sup>2</sup>，L = R − C = 60x − 0.4x<sup>2</sup> − 500。',
+          'L′ = 60 − 0.8x = 0 得 x = 75，此时 P = 67.5，L = 4500 − 2250 − 500 = 1750 元。'],
+   ans:'C′(75)=45；E=3；x=75，P=67.5，L=1750 元'},
+  {q:'设 y = y(x) 由 x<sup>2</sup> + y<sup>2</sup> = 1 确定，求 y′。', tag:'隐函数求导',
+   steps:['两边对 x 求导：2x + 2y·y′ = 0。',
+          '解得 y′ = −' + FR('x', 'y') + '（y ≠ 0）。'],
+   ans:'y′ = −x/y'},
+  {q:'求 ∫x ln x dx。', tag:'分部积分',
+   steps:['取 u = ln x，dv = x dx，则 du = ' + FR('dx', 'x') + '，v = ' + FR('x<sup>2</sup>', '2') + '。',
+          '原式 = ' + FR('x<sup>2</sup>', '2') + 'ln x − ∫' + FR('x', '2') + 'dx。',
+          '= ' + FR('x<sup>2</sup>', '2') + 'ln x − ' + FR('x<sup>2</sup>', '4') + ' + C。'],
+   ans:'(x<sup>2</sup>/2)ln x − x<sup>2</sup>/4 + C'}
+];
+
+/* 全库：客观题 + 公式题（错题本用统一索引，BANK 在前） */
+/* ===== 老师重点复习题 64 题（第一章 函数 / 第二章 极限与连续） ===== */
+const TEACHER = [
+/* ---------- 第一章 函数 ---------- */
+{ch:1,q:'求函数 y=√(4−x²) 的定义域。',a:'[−2, 2]',e:'由 4−x²≥0 得 −2≤x≤2；端点能取，写成闭区间。'},
+{ch:1,q:'求函数 y=1/√(1−x) 的定义域。',a:'(−∞, 1)',e:'根号在分母上，须 1−x>0，取不到等号，故 x<1。'},
+{ch:1,q:'判断 y=(x²−9)/(x−3) 与 y=x+3 是不是同一个函数。',a:'不是同一函数',e:'前者定义域是 x≠3，后者是全体实数 R；定义域不同即不是同一函数。'},
+{ch:1,q:'判断 f(x)=sin⁴x+2 的奇偶性。',a:'偶函数',e:'sin⁴x 为偶函数，偶函数加常数仍为偶：f(−x)=f(x)。'},
+{ch:1,q:'判断 f(x)=x³sin²x 的奇偶性。',a:'奇函数',e:'x³ 奇、sin²x 偶，奇×偶=奇：f(−x)=−f(x)。'},
+{ch:1,q:'求 y=ln(x−2) 的反函数。',a:'y=e^x+2',e:'由 y=ln(x−2) 得 x−2=e^y，即 x=e^y+2，交换字母得 y=e^x+2。'},
+{ch:1,q:'求 y=3x+2 的反函数。',a:'y=(x−2)/3',e:'解出 x=(y−2)/3，交换字母得 y=(x−2)/3。'},
+/* ---------- 第二章 极限与连续 ---------- */
+{ch:2,q:'判断数列 {(−1/4)^n} 的敛散性。',a:'收敛，极限为 0',e:'|(−1/4)^n|=1/4^n→0，故数列收敛于 0。'},
+{ch:2,q:'判断数列 {1/√(2n−1)} 的敛散性。',a:'收敛，极限为 0',e:'√(2n−1)→+∞，通项趋于 0，故收敛。'},
+{ch:2,q:'判断下列变量哪些是无穷大、哪些是无穷小：①x sin x (x→0)　②x sin(1/x) (x→∞)　③sin x/x (x→0)　④x cos x (x→∞)　⑤cos x/x (x→0)',a:'①无穷小　②都不是　③都不是　④都不是　⑤无穷大',e:'① 极限为 0；② 令 t=1/x 得 sin t/t→1；③ 第一个重要极限，为 1；④ 无界但极限不存在；⑤ cos x→1，1/x→∞。'},
+{ch:2,q:'计算 lim(x→0) sin2x/x。',a:'2',e:'sin2x/x = 2·sin2x/(2x) → 2×1 = 2。'},
+{ch:2,q:'计算 lim(x→0) sin7x/x。',a:'7',e:'sin7x/x = 7·sin7x/(7x) → 7。'},
+{ch:2,q:'计算 lim(x→∞)(1−2/x)^x。',a:'e^(−2)',e:'1^∞ 型：[(1+(−2/x))^(−x/2)]^(−2) → e^(−2)。'},
+{ch:2,q:'计算 lim(x→0)(1+x)^(1/(3x))。',a:'e^(1/3)',e:'[(1+x)^(1/x)]^(1/3) → e^(1/3)。'},
+{ch:2,q:'判断：当 x→0 时，√(1+x)−1 ~ x。',a:'错',e:'正确结果是 √(1+x)−1 ~ x/2，因为 lim[√(1+x)−1]/x = 1/2 ≠ 1。'},
+{ch:2,q:'判断：当 x→0 时，ln(1−3x) ~ sin3x。',a:'错',e:'lim ln(1−3x)/sin3x = (−3x)/(3x) = −1，比值不是 1，故不等价。'},
+{ch:2,q:'当 x→0 时，无穷小 α=tan²x 是比 β=x ＿＿阶的无穷小。',a:'高',e:'lim tan²x/x = 0，故 α 是比 β 高阶的无穷小。'},
+{ch:2,q:'当 x→0 时，无穷小 α=x² 与 β=arcsin x 相比是＿＿阶的无穷小。',a:'高',e:'lim x²/arcsin x = lim x²/x = 0，故 α 比 β 高阶。'},
+{ch:2,q:'设 f(x)=arctan x/x (x>0)，f(x)=x+2k (x≤0)，在 x=0 处连续，求 k。',a:'k=1/2',e:'f(0)=2k；右极限 lim arctan x/x = 1；令 2k=1 得 k=1/2。'},
+{ch:2,q:'设 f(x)=e^x (x<0)，f(x)=2x+k (x≥0)，在 x=0 处连续，求 k。',a:'k=1',e:'f(0)=k；左极限 lim e^x = 1；令 k=1。'},
+{ch:2,q:'设 f(x)=1−2x (x≠1)，f(1)=1，求 lim(x→1) f(x)。',a:'−1',e:'极限只看去心邻域，与 f(1)=1 无关：lim(1−2x) = −1。'},
+{ch:2,q:'计算 lim(x→∞)(2x³−3x²−2)/(3x³+2x+1)。',a:'2/3',e:'分子分母同次，极限等于最高项系数之比 2/3。'},
+{ch:2,q:'计算 lim(x→∞)(2x³+3x²+4)/(3x²−x+1)。',a:'∞（极限不存在）',e:'分子次数高于分母，极限为无穷大。'},
+{ch:2,q:'求 f(x)=x/|x| 的间断点，并说明类型。',a:'x=0，跳跃间断点',e:'x=0 处无定义；左极限 −1、右极限 1，都存在但不相等。'},
+{ch:2,q:'求 f(x)=1/(x²−1) 的间断点，并说明类型。',a:'x=1 与 x=−1，均为无穷间断点',e:'两点的函数值都趋于无穷大。'},
+{ch:2,q:'计算 lim(x→0)(1−cos(x/3))/(x sin x)。',a:'1/18',e:'分子 ~ (x/3)²/2 = x²/18，分母 ~ x²，故极限 1/18。'},
+{ch:2,q:'计算 lim(x→0)(1−cos x)/(x tan(x/3))。',a:'3/2',e:'分子 ~ x²/2，分母 ~ x·(x/3) = x²/3，比值为 3/2。'},
+{ch:2,q:'证明方程 x³−6x²+11x=4 在区间 (0,2) 内至少存在一个实根。',a:'零点定理：令 f(x)=x³−6x²+11x−4',e:'f 在 [0,2] 上连续；f(0)=−4<0，f(2)=2>0；由零点定理存在 ξ∈(0,2) 使 f(ξ)=0。'},
+{ch:2,q:'证明方程 x³+2x²−x=−5 在区间 (−3,0) 内至少存在一个实根。',a:'零点定理：令 f(x)=x³+2x²−x+5',e:'f 在 [−3,0] 上连续；f(−3)=−1<0，f(0)=5>0；故存在 ξ∈(−3,0) 使 f(ξ)=0。'},
+/* ---------- 第三章 导数与微分 ---------- */
+{ch:3,q:'设 f′(x₀)=2，计算 lim(Δx→0)[f(x₀)−f(x₀+Δx)]/Δx。',a:'−2',e:'原式 = −lim[f(x₀+Δx)−f(x₀)]/Δx = −f′(x₀) = −2；分子相减顺序反了要补负号。'},
+{ch:3,q:'设 f′(x₀)=1，计算 lim(Δx→0)[f(x₀−2Δx)−f(x₀)]/Δx。',a:'−2',e:'把分母凑成 −2Δx：原式 = −2·lim[f(x₀−2Δx)−f(x₀)]/(−2Δx) = −2f′(x₀) = −2。'},
+{ch:3,q:'判断 y=|x−1| 在 x=1 处的连续性与可导性。',a:'连续但不可导',e:'左极限=右极限=0=f(1)，连续；左导数 −1、右导数 1，不相等，故不可导。'},
+{ch:3,q:'判断 f(x)=2x²+1 (x>1)，f(x)=2x+1 (x≤1) 在 x=1 处的可导性。',a:'不可导',e:'左导数 2、右导数 4（用导数定义分别算），不相等，故在 x=1 处不可导。'},
+{ch:3,q:'判断：①函数在 x₀ 处不连续，则在该点一定不可导；②函数在 x₀ 处可导，则在该点一定连续；③函数在 x₀ 处连续，则在该点一定可微。',a:'①对　②对　③错',e:'可导必连续，连续不一定可导（如 y=|x| 在 0 处）。'},
+{ch:3,q:'求曲线 y=x³ 在点 (1,1) 处的切线方程和法线方程。',a:'切线 3x−y−2=0；法线 x+3y−4=0',e:'y′=3x²，斜率为 3；法线斜率 −1/3；分别用点斜式整理成一般式。'},
+{ch:3,q:'已知 y=(1+2ln x)/x，求 y′。',a:'y′=(1−2ln x)/x²',e:'商的求导法则：分子导数 2/x 乘 x 减分子乘 1，得 2−(1+2ln x)=1−2ln x，再除 x²。'},
+{ch:3,q:'已知 y=x³sin²x，求 y′。',a:'y′=3x²sin²x+2x³sin x cos x',e:'乘积求导：(x³)′sin²x + x³(sin²x)′，其中 (sin²x)′=2sin x cos x。'},
+{ch:3,q:'已知 y=sin x，求 y^(7)(0)。',a:'−1',e:'sin 的导数四阶一循环，7 阶为 −cos x，代入 0 得 −1。'},
+{ch:3,q:'已知 y=cos x，求 y^(5)(0)。',a:'0',e:'5 阶为 −sin x，sin 0 = 0，故结果为 0。'},
+{ch:3,q:'已知 y=e^(2x)+3，求 dy。',a:'2e^(2x)dx',e:'先求导得 2e^(2x)，再乘 dx。'},
+{ch:3,q:'已知 y=cos 5x，求 dy。',a:'−5sin 5x dx',e:'导数 −5sin 5x，乘 dx。'},
+{ch:3,q:'已知 y=(cos x)^x，求 y′。',a:'y′=(cos x)^x(ln cos x − x tan x)',e:'取对数：ln y = x ln cos x；两边求导得 y′/y = ln cos x − x tan x。'},
+{ch:3,q:'已知 y=x^x，求 y′。',a:'y′=x^x(ln x+1)',e:'取对数：ln y = x ln x；求导得 y′/y = ln x+1。'},
+{ch:3,q:'已知 y=x−2ln x+cos x，求 dy 与 y″。',a:'dy=(1−2/x−sin x)dx；y″=2/x²−cos x',e:'逐项求导：1−2/x−sin x；再求一次：2/x²−cos x。'},
+{ch:3,q:'已知 y=2x/(x−3)，求 dy 与 y″。',a:'dy=−6/(x−3)²·dx；y″=12/(x−3)³',e:'商的法则得 y′=−6/(x−3)²；再求导得 y″=12/(x−3)³。'},
+/* ---------- 第四章 中值定理与导数的应用 ---------- */
+{ch:4,q:'判断 f(x)=x²+3x+2 在 [−2,−1] 上是否满足罗尔定理条件；若满足，求 ξ。',a:'满足，ξ=−3/2',e:'闭区间连续、开区间可导、两端函数值都为 0；f′(x)=2x+3=0 得 ξ=−3/2。'},
+{ch:4,q:'判断 f(x)=1/(2−x²) 在 [−1,1] 上是否满足罗尔定理条件；若满足，求 ξ。',a:'满足，ξ=0',e:'f(±1)=1，f′(x)=2x/(2−x²)²=0 得 ξ=0。'},
+{ch:4,q:'判断 f(x)=e^(−x²)+1 在 [−1,1] 上是否满足罗尔定理条件；若满足，求 ξ。',a:'满足，ξ=0',e:'f(±1)=e^(−1)+1；f′(x)=−2xe^(−x²)=0 得 ξ=0。'},
+{ch:4,q:'判断：①函数在某点取得极值，则必有 f′(x₀)=0；②f′(x₀)=0 且 f″(x₀)>0 是函数取得极小值的充分条件；③若在 (a,b) 内 f″(x)>0，则曲线在该区间为凸；④若在 (a,b) 内 f′(x)>0，则函数在该区间单调递减。',a:'①错　②对　③错　④错',e:'①极值点也可能是不可导点（如 |x| 在 0）；③本教材 f″>0 为凹；④f′>0 是单调递增。'},
+{ch:4,q:'确定曲线 y=2x⁴−x³+1 的凹凸区间与拐点。',a:'凹 (−∞,0)∪(1/4,+∞)；凸 (0,1/4)；拐点 (0,1) 与 (1/4,127/128)',e:'y″=24x²−6x=6x(4x−1)，令 y″=0 得 x=0 与 1/4，按 y″ 符号分段判断。'},
+{ch:4,q:'确定曲线 y=xe^x 的凹凸区间与拐点。',a:'凸 (−∞,−2)；凹 (−2,+∞)；拐点 (−2,−2e^(−2))',e:'y′=(1+x)e^x，y″=(2+x)e^x，令 y″=0 得 x=−2。'},
+{ch:4,q:'求函数 y=x³−2x²−1 在 [−1,2] 上的最大值与最小值。',a:'最大值 −1，最小值 −4',e:'y′=3x²−4x=x(3x−4)，驻点 x=0 与 4/3；比较端点与驻点函数值：−4、−1、−59/27、−1。'},
+{ch:4,q:'计算 lim(x→0)(e^(3x)−3x−1)/x²。',a:'9/2',e:'0/0 型，两次洛必达：(3e^(3x)−3)/(2x) → 9e^(3x)/2 → 9/2。'},
+{ch:4,q:'计算 lim(x→0)(1/sin x − 1/x)。',a:'0',e:'通分得 (x−sin x)/(x sin x) ~ (x³/6)/x² = x/6 → 0；也可两次洛必达。'},
+{ch:4,q:'某产品 x 单位的成本函数 C(x)=1000+x²/160（万元），问产量多少时平均成本最低？',a:'x=400 单位',e:'平均成本 C̄=1000/x+x/160，C̄′=−1000/x²+1/160=0 得 x=400（−400 舍去），且 C̄″(400)>0 为极小值。'},
+{ch:4,q:'设成本 C(x)=5x+200，收益 R(x)=10x−0.01x²，问产销多少单位时利润最大？',a:'x=250 单位',e:'利润 L=R−C=5x−0.01x²−200，L′=5−0.02x=0 得 x=250，L″=−0.02<0 为极大值。'},
+/* ---------- 第五章 不定积分 ---------- */
+{ch:5,q:'若 ke^(3x) 是 f(x)=e^(3x) 的一个原函数，求 k。',a:'k=1/3',e:'(ke^(3x))′=3ke^(3x)=e^(3x)，故 3k=1。'},
+{ch:5,q:'求 ∫x²e^(x³)dx。',a:'(1/3)e^(x³)+C',e:'凑微分：x²dx=(1/3)d(x³)，故原式=(1/3)∫e^(x³)d(x³)。'},
+{ch:5,q:'求 ∫cos²x sin x dx。',a:'−(1/3)cos³x+C',e:'sin x dx = −d(cos x)，原式=−∫cos²x d(cos x)。'},
+{ch:5,q:'求 (∫sin 2x dx)′。',a:'sin 2x',e:'先积分再求导回到被积函数，不必真的算出原函数。'},
+{ch:5,q:'求 ∫(x⁴−1)/(1+x²)dx。',a:'x³/3−x+C',e:'分解：x⁴−1=(x²+1)(x²−1)，约去分母得 ∫(x²−1)dx。'},
+{ch:5,q:'求 ∫cos²(x/2)dx。',a:'x/2+(1/2)sin x+C',e:'降幂：cos²(x/2)=(1+cos x)/2，逐项积分。'},
+{ch:5,q:'计算 ∫3x sin x dx。',a:'−3x cos x+3sin x+C',e:'分部：u=3x，dv=sin x dx，得 −3x cos x+∫3cos x dx。'},
+{ch:5,q:'计算 ∫3x cos x dx。',a:'3x sin x+3cos x+C',e:'分部：u=3x，dv=cos x dx，得 3x sin x−∫3sin x dx。'},
+{ch:5,q:'计算 ∫1/(∛(x+1)−1)dx。',a:'(3/2)∛(x+1)²+3∛(x+1)+3ln|∛(x+1)−1|+C',e:'令 ∛(x+1)=t，则 x=t³−1，dx=3t²dt，化为 ∫3t²/(t−1)dt 后拆项积分。'},
+{ch:5,q:'计算 ∫1/(1+√(2x−1))dx。',a:'√(2x−1)−ln(1+√(2x−1))+C',e:'令 √(2x−1)=t，则 x=(t²+1)/2，dx=t dt，化为 ∫t/(1+t)dt=∫(1−1/(1+t))dt。'},
+];
+
+TEACHER.forEach(x => { x.t = 'r'; });          // 老师重点题：自评题型
+const ALL = BANK.concat(FQ, TEACHER);
+
+/* ---------- 5. 打卡清单 ---------- */
+const CHECKS = [
+  {g:'今晚必背（公式）', items:[
+    '等价无穷小七个基本 + 三阶四条',
+    '导数微分表：前 8 行能默写',
+    '积分表：幂、指数、三角、反三角共 13 条',
+    '六个模板各自的起手式',
+    '六个坑：能说出为什么错'
+  ]},
+  {g:'今晚必做（练手）', items:[
+    '极限题 2 道',
+    '连续可导求参 1 道',
+    '取对数求导 1 道',
+    '单调极值凹凸 1 道',
+    '不定积分 2 道（凑微分 + 分部）',
+    '24:00 前睡觉'
+  ]},
+  {g:'明早 30 分钟', items:[
+    '公式表第一、二、四节再过一遍',
+    '六个模板默念一遍',
+    '昨晚错题只看错因，不做新题'
+  ]}
+];
+
+/* =========================================================
+   状态与存储
+   ========================================================= */
+const KEY = 'calculus-cram-v1';
+const defState = () => ({wrong:{}, done:{}, stats:{right:0,total:0}, checks:{}});
+let S = Object.assign(defState(), JSON.parse(localStorage.getItem(KEY) || '{}'));
+S = Object.assign(defState(), S);
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- 路由 ---------- */
+const VIEWS = [
+  {id:'home',  n:'总览',  ic:'◎'},
+  {id:'formula', n:'公式', ic:'ƒ'},
+  {id:'fq',    n:'公式题', ic:'✎'},
+  {id:'quiz',  n:'刷题',  ic:'✓'},
+  {id:'calc',  n:'计算',  ic:'∫'},
+  {id:'check', n:'打卡',  ic:'☑'}
+];
+let cur = 'home';
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = VIEWS.map(v =>
+    '<button class="tab' + (v.id===cur?' on':'') + '" onclick="go(\'' + v.id + '\')">' + v.n + '</button>').join('');
+  document.getElementById('nav').innerHTML = VIEWS.map(v =>
+    '<button class="' + (v.id===cur?'on':'') + '" onclick="go(\'' + v.id + '\')"><span class="ic">' + v.ic + '</span>' + v.n + '</button>').join('');
+}
+function go(id){
+  cur = id;
+  VIEWS.forEach(v => document.getElementById('v-'+v.id).classList.toggle('on', v.id===id));
+  renderTabs();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='formula') renderFormula();
+  if(id==='fq') renderFqSetup();
+  if(id==='quiz') renderQuizSetup();
+  if(id==='calc') renderCalc();
+  if(id==='check') renderCheck();
+  refreshHeader();
+}
+function refreshHeader(){
+  const st = S.stats;
+  document.getElementById('hstat').textContent = st.total ? '正确率 ' + Math.round(st.right/st.total*100) + '%' : '正确率 —';
+  document.getElementById('hstat2').textContent = '已练 ' + st.total + ' 题';
+}
+
+/* ---------- 公式 ---------- */
+function renderFormula(){
+  const box = document.getElementById('formulaList');
+  box.innerHTML = FORMULAS.map((f, i) => {
+    const rows = f.rows.map(r => '<tr><td class="k">' + r[0] + '</td><td class="v mono">' + r[1] + '</td></tr>').join('');
+    const note = f.note ? '<p class="muted" style="margin:8px 0 0">' + f.note + '</p>' : '';
+    return '<div class="acc' + (i===0?' open':'') + '" onclick="this.classList.toggle(\'open\')">' +
+      '<div class="hd"><span><span class="n">' + (i+1) + '</span>' + f.t + '</span><span class="arw">▶</span></div>' +
+      '<div class="bd"><table class="f">' + rows + '</table>' + note + '</div></div>';
+  }).join('');
+}
+
+/* ---------- 公式题（默写） ---------- */
+const FQ_COUNTS = [10, 20, 0];
+let fqGrp = 'all', fqCount = 20;
+function renderFqSetup(){
+  document.getElementById('fqTotal').textContent = FQ.length;
+  const groups = [{id:'all', n:'全部混着来', c:FQ.length}].concat(
+    FQ_GROUPS.map(g => ({id:g.id, n:g.n, c:FQ.filter(x=>x.g===g.id).length})));
+  document.getElementById('fqGroupList').innerHTML = '<div class="grid2">' + groups.map(g =>
+    '<button class="btn' + (fqGrp===g.id?' primary':'') +
+    '" onclick="setFqGrp(\'' + g.id + '\')"><span>' + g.n + '</span><span class="muted">' + g.c + ' 题</span></button>').join('') + '</div>';
+  document.getElementById('fqCountList').innerHTML = FQ_COUNTS.map(c =>
+    '<button class="btn' + (fqCount===c?' primary':'') + '" onclick="setFqCount(' + c + ')">' + (c===0?'全部':c + ' 题') + '</button>').join('');
+}
+function setFqGrp(g){ fqGrp = g; renderFqSetup(); }
+function setFqCount(c){ fqCount = c; renderFqSetup(); }
+function startFq(){
+  zone = 'fq';
+  let pool = FQ.filter(x => fqGrp==='all' || x.g===fqGrp);
+  pool = pool.map(q => ({q, r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.q);
+  if(fqCount>0) pool = pool.slice(0, Math.min(fqCount, pool.length));
+  run = {qs:pool, i:0, right:0, answered:false, log:[]};
+  Z('Setup').style.display='none';
+  Z('End').style.display='none';
+  Z('Run').style.display='block';
+  renderQuestion();
+}
+
+/* ---------- 算式自动排版：a/b 变上下分数，^ 变上标 ---------- */
+const FDELIM = ' +−-=~,，;；:：|、　（）∫Σ≈';
+function operandLeft(t, i){
+  let depth = 0, j = i - 1;
+  while(j >= 0){
+    const c = t[j];
+    if(c===')'){ depth++; j--; continue; }
+    if(c==='('){
+      if(depth > 0){ depth--; j--; continue; }
+      return j;
+    }
+    if(depth===0 && FDELIM.indexOf(c) >= 0) break;
+    j--;
+  }
+  return j + 1;
+}
+function operandRight(t, i){
+  let depth = 0, j = i + 1;
+  while(j < t.length){
+    const c = t[j];
+    if(c==='('){ depth++; j++; continue; }
+    if(c===')'){ if(depth > 0){ depth--; j++; continue; } break; }
+    if(depth===0 && FDELIM.indexOf(c) >= 0) break;
+    j++;
+  }
+  return j;
+}
+function stripOuter(x){
+  if(x.length < 3) return x;
+  if(!((x[0]==='(' && x[x.length-1]===')') || (x[0]==='（' && x[x.length-1]==='）'))) return x;
+  let d = 0;
+  for(let k=0;k<x.length;k++){
+    if(x[k]==='(' || x[k]==='（') d++;
+    if(x[k]===')' || x[k]==='）') d--;
+    if(d===0 && k < x.length-1) return x;
+  }
+  return x.slice(1,-1);
+}
+function supify(t){
+  t = String(t).replace(/\^\{([^}]*)\}/g, '^($1)');   // e^{2x} → e^(2x)
+  t = t.replace(/\^\(([^)]*)\)/g, '<sup>$1</sup>');            // ^(-2) → 上标 -2，不带括号
+  return t.replace(/\^(−?[0-9]+[A-Za-z0-9]*|[+\-]?[A-Za-z0-9]+)/g, '<sup>$1</sup>');
+}
+function fracScan(t){
+  let out = '', i = 0, last = 0;
+  while(i < t.length){
+    if(t[i] === '/'){
+      const ls = operandLeft(t, i), re = operandRight(t, i);
+      let num = t.slice(ls, i), den = t.slice(i+1, re);
+      if(num.trim() && den.trim() && num.length <= 26 && den.length <= 26){
+        // (1/a) 这种整体带括号的写法
+        if(num[0]==='(' && den[den.length-1]===')' && num[1]!==')'){
+          num = num.slice(1); den = den.slice(0,-1);
+          out += supify(t.slice(last,ls)) + '(<span class="fr"><span>' + supify(num) + '</span><span>' + supify(den) + '</span></span>)';
+          last = re; i = re; continue;
+        }
+        out += supify(t.slice(last, ls)) +
+          '<span class="fr"><span>' + supify(stripOuter(num)) + '</span><span>' + supify(stripOuter(den)) + '</span></span>';
+        last = re; i = re; continue;
+      }
+    }
+    i++;
+  }
+  return out + supify(t.slice(last));
+}
+function enhance(root){
+  if(!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while(walker.nextNode()){
+    const n = walker.currentNode;
+    const p = n.parentNode;
+    if(!p) continue;
+    if(p.closest && p.closest('.fr')) continue;
+    if(p.nodeName === 'SUP' || p.nodeName === 'SUB') continue;
+    if(n.nodeValue && (n.nodeValue.indexOf('/') >= 0 || n.nodeValue.indexOf('^') >= 0)) nodes.push(n);
+  }
+  nodes.forEach(n => {
+    const html = fracScan(n.nodeValue);
+    if(html === n.nodeValue.replace(/[<>&]/g, '')) return;
+    const box = document.createElement('span');
+    box.innerHTML = html;
+    n.parentNode.replaceChild(box, n);
+  });
+}
+
+/* 每个板块的背法提示 */
+const FQ_TIPS = {
+  e:'七个基本（sin x、tan x、arcsin x、arctan x、ln(1+x)、e<sup>x</sup>−1、1−cos x）先记"乘除能换"；三阶四条只背系数：x−sin x 是 1/6，tan x−x 是 1/3，tan x−sin x 是 1/2，x−arctan x 是 1/3。',
+  d:'三角四条先记符号：tan→sec²（正），cot→−csc²（负），sec→sec·tan（正），csc→−csc·cot（负）；反三角两个分母是 1+x²（arctan）和 √(1−x²)（arcsin），别对调；微分就是把导数后面乘 dx。',
+  t:'三级倒着推：平方关系 → 二倍角 → 降幂。降幂忘了就现场从 cos 2x 反解，比硬背稳。',
+  i1:'先记"原函数就是本行"的四个：e<sup>x</sup>、sin→−cos、cos→sin、sec²→tan；再记两条反三角；带 a 的统统除 a。',
+  i2:'tan、cot、sec、csc 四条里，sec、csc 带 ln，cot 带正号、tan 带负号；a²±x² 三兄弟按"arctan、arcsin、ln"顺序记。',
+  p:'分部只背两句话：多项式配 e<sup>ax</sup>、sin ax、cos ax 时让多项式当 u；遇 ln x、arctan x、arcsin x 让它们当 u。结果现场推，不必硬背。',
+  k:'这一组全是边界条件：充分 vs 必要、存在 vs 唯一、无界 vs 无穷大、未定式能不能直接代——判错的都是这些词。'
+};
+
+/* ---------- 刷题 ---------- */
+const MODES = [
+  {id:'all',  n:'混合随机'},
+  {id:'s',    n:'单选'},
+  {id:'j',    n:'判断'},
+  {id:'f',    n:'填空'},
+  {id:'ch0',  n:'老师重点·全部'},
+  {id:'ch1',  n:'第1章 函数'},
+  {id:'ch2',  n:'第2章 极限'},
+  {id:'ch3',  n:'第3章 导数'},
+  {id:'ch4',  n:'第4章 应用'},
+  {id:'ch5',  n:'第5章 积分'}
+];
+const COUNTS = [8, 12, 20, 0]; // 0 = 全部
+let modeSel = 'all', countSel = 12, run = null;
+let zone = 'quiz';                       // 'quiz' | 'fq'
+const Z = s => document.getElementById(zone + s);
+const qsel = sel => document.querySelectorAll('#' + zone + sel);
+let curMode = 'all', curCount = 12;
+
+function renderQuizSetup(){
+  document.getElementById('bankTotal').textContent = BANK.length;
+  document.getElementById('teacherTotal').textContent = TEACHER.length;
+  document.getElementById('modeList').innerHTML = '<div class="grid2">' + MODES.map(m => {
+    const n = (m.id==='all') ? BANK.length
+      : (m.id.indexOf('ch')===0)
+        ? (+m.id.slice(2)===0 ? TEACHER.length : TEACHER.filter(x => x.ch === +m.id.slice(2)).length)
+        : BANK.filter(x => x.t===m.id).length;
+    return '<button class="btn' + (modeSel===m.id?' primary':'') + '" onclick="setMode(\'' + m.id + '\')"><span>' + m.n + '</span><span class="muted">' + n + ' 题</span></button>';
+  }).join('') + '</div>';
+  document.getElementById('countList').innerHTML = COUNTS.map(c =>
+    '<button class="btn' + (countSel===c?' primary':'') + '" onclick="setCount(' + c + ')">' + (c===0?'全部':c + ' 题') + '</button>').join('');
+  const wn = Object.keys(S.wrong).length;
+  document.getElementById('wrongN').textContent = wn;
+  document.getElementById('wrongN2').textContent = wn;
+}
+function setMode(m){ modeSel = m; renderQuizSetup(); }
+function setCount(c){ countSel = c; renderQuizSetup(); }
+
+function pickQuestions(mode, count){
+  let pool;
+  if(mode.indexOf('ch')===0){
+    const c = +mode.slice(2);
+    pool = (c===0) ? TEACHER.slice() : TEACHER.filter(x => x.ch===c);
+  } else {
+    pool = BANK.filter(x => mode==='all' || x.t===mode);
+  }
+  pool = pool.map((q,i) => ({q, r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.q);
+  if(count>0) pool = pool.slice(0, Math.min(count, pool.length));
+  return pool;
+}
+function startQuiz(){
+  zone = 'quiz';
+  const qs = pickQuestions(modeSel, countSel);
+  run = {qs, i:0, right:0, answered:false, log:[]};
+  curMode = modeSel; curCount = countSel;
+  Z('Setup').style.display='none';
+  Z('End').style.display='none';
+  Z('Run').style.display='block';
+  renderQuestion();
+}
+function startWrong(mode){
+  const ids = Object.keys(S.wrong);
+  if(!ids.length){ alert('错题本是空的，先刷几题吧。'); return; }
+  zone = 'quiz';
+  const qs = ids.map(k => ALL[+k]).filter(Boolean);
+  if(!qs.length){ S.wrong = {}; save(); renderQuizSetup(); alert('错题记录已失效，已清空。'); return; }
+  if(mode === 'review'){
+    run = {qs, i:0, review:true};
+    Z('Setup').style.display='none';
+    Z('End').style.display='none';
+    Z('Run').style.display='block';
+    renderReview();
+    return;
+  }
+  run = {qs, i:0, right:0, answered:false, log:[]};
+  Z('Setup').style.display='none';
+  Z('End').style.display='none';
+  Z('Run').style.display='block';
+  renderQuestion();
+}
+function renderReview(){
+  const q = run.qs[run.i];
+  const n = S.wrong[idxOf(q)] || 1;
+  const box = Z('Run');
+  box.innerHTML = '<div class="qbox">' +
+      '<div class="rvtop"><span>错题复习 ' + (run.i+1) + ' / ' + run.qs.length + '</span><span class="wbadge">错过 ' + n + ' 次</span></div>' +
+      '<div class="rvq">' + q.q + '</div>' +
+      (q.t==='r'
+        ? '<div class="fbhead"><span class="anslab">参考答案</span></div><div class="rAns">' + q.a + '</div>'
+        : '<div class="fbhead"><span class="anslab">正确答案</span><b class="ansval mono">' + answerText(q) + '</b></div>') +
+      exBlock(q) + kpBlock(q) +
+    '</div>' +
+    '<div class="rvrow"><button class="btn" onclick="rvPrev()">上一条</button>' +
+    '<button class="btn primary" onclick="rvNext()">下一条</button></div>' +
+    '<button class="btn wide" style="margin-top:8px" onclick="backSetup()">退出复习</button>';
+  enhance(box);
+  scrollToQ();
+}
+function rvNext(){ if(run.i+1 < run.qs.length){ run.i++; renderReview(); } else { backSetup(); } }
+function rvPrev(){ if(run.i > 0){ run.i--; renderReview(); } }
+
+function idxOf(q){ return ALL.indexOf(q); }
+
+function renderQuestion(){
+  const q = run.qs[run.i];
+  const box = Z('Run');
+  const pct = Math.round(run.i/run.qs.length*100);
+  let body = '';
+  if(q.t==='r'){
+    body = '<p class="muted" style="margin:2px 0 10px">老师的重点题。先在纸上写完整过程，再点开参考答案逐项对，最后如实自评。</p>' +
+           '<button class="btn primary wide revealbtn" onclick="revealR()">看参考答案</button>';
+  } else if(q.t==='f'){
+    body = '<input class="fill fillInput" autocomplete="off" inputmode="text" placeholder="输入答案，如 1/2、e^-2、2lnx+3" onkeydown="if(event.key===\'Enter\')submitFill()">' +
+           '<div class="row" style="margin-top:10px"><button class="btn primary" style="flex:1" onclick="submitFill()">确认</button>' +
+           '<button class="btn" onclick="skipQ()">不会，看答案</button></div>';
+  } else if(q.t==='j'){
+    body = '<button class="opt" onclick="answerJ(1,this)"><span class="tag">√</span><span>正确</span></button>' +
+           '<button class="opt" onclick="answerJ(0,this)"><span class="tag">×</span><span>错误</span></button>';
+  } else {
+    const opts = q.o.map((t,k)=>({t,k})).map(x=>({x, r:Math.random()})).sort((a,b)=>a.r-b.r).map(y=>y.x);
+    run.order = opts;
+    body = opts.map((op, n) =>
+      '<button class="opt" data-k="' + op.k + '" onclick="answerS(' + op.k + ',this)"><span class="tag">' + 'ABCD'[n] + '</span><span class="mono">' + op.t + '</span></button>').join('');
+  }
+  box.innerHTML = '<div class="qbox">' +
+    '<div class="qnum"><span>' + (run.i+1) + ' / ' + run.qs.length + '</span>' +
+    '<span>已答对 ' + run.right + ' ' + wrongBadge(q) + '</span>' +
+    (run.i>0 && !run.log[run.i] ? '<button class="endx" onclick="prevQ()">◀ 上一题</button>' : '') +
+    '<button class="endx" onclick="endQuiz(true)">结束本轮</button></div>' +
+    '<div class="bar" style="margin-bottom:12px"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="qtext">' + q.q + '</div>' + body + '<div class="fbwrap"></div>' +
+    '</div>';
+  enhance(box);
+  const fi = box.querySelector('.fillInput');
+  if(fi){ setTimeout(() => { try{ fi.focus({preventScroll:true}); }catch(e){} }, 80); }
+  if(run.log[run.i]) replayFb(run.log[run.i], box);   // 回看已做过的题：直接摊开当时的解析
+  refreshHeader();
+}
+
+function markAnswer(ok){
+  const q = run.qs[run.i];
+  const id = idxOf(q);
+  if(!run.log[run.i]){                       // 回看过的题再作答不重复计分
+    S.stats.total++;
+    if(ok){ S.stats.right++; run.right++; delete S.wrong[id]; }
+    else { S.wrong[id] = (S.wrong[id]||0) + 1; }
+    save(); refreshHeader();
+  }
+  return ok;
+}
+function exBlock(q){
+  const lines = String(q.e || '').split('。').map(x => x.trim()).filter(Boolean);
+  if(q.ex2) lines.push(q.ex2);
+  return '<div class="ex"><div class="ext">解析</div>' + lines.map((t, n) =>
+    '<p><i>' + (n+1) + '</i><span>' + (/[。？！]$/.test(t) ? t : t + '。') + '</span></p>').join('') + '</div>';
+}
+function kpBlock(q){
+  return q.kp ? '<div class="kp"><b>知识点小记</b>' + q.kp + '</div>' : '';
+}
+function wrongBadge(q){
+  const n = S.wrong[idxOf(q)] || 0;
+  return n ? '<span class="wbadge">错过 ' + n + ' 次</span>' : '';
+}
+function fbHtml(q, ok, extra, rmode){
+  if(q.t==='r'){
+    return '<div class="fb ' + (ok===false?'no':'ok') + '">' +
+        '<div class="fbhead"><span class="anslab">参考答案</span>' + (ok===false?'<span class="wbadge">已记入错题</span>':'') + '</div>' +
+        '<div class="rAns">' + q.a + '</div>' +
+        exBlock(q) + kpBlock(q) +
+      '</div>';
+  }
+  const fold = (zone==='fq')
+    ? '<details><summary>背法 / 回公式表 ▾</summary>' +
+      (FQ_TIPS[q.g] ? '<p style="margin:4px 0 0">' + FQ_TIPS[q.g] + '</p>' : '') +
+      (fiOf(q.g) >= 0 ? '<button class="btn wide" style="margin-top:8px" onclick="formulaJump(' + fiOf(q.g) + ')">打开对应公式表</button>' : '') +
+      '</details>'
+    : '';
+  return '<div class="fb ' + (ok?'ok':'no') + '">' +
+      '<div class="fbhead"><span class="mark">' + (ok?'✓ 答对':'✕ 答错') + '</span>' +
+      '<span class="anslab">正确答案</span><b class="ansval mono">' + answerText(q) + '</b>' + wrongBadge(q) + '</div>' +
+      (extra ? '<p class="muted" style="margin:6px 0 0">' + extra + '</p>' : '') +
+      exBlock(q) + kpBlock(q) + fold +
+    '</div>';
+}
+function navRow(replay){
+  const last = run.i + 1 >= run.qs.length;
+  return '<div class="navrow">' +
+    '<button class="btn" ' + (run.i===0?'disabled ':'') + 'onclick="prevQ()">上一题</button>' +
+    (replay
+      ? '<button class="btn primary" onclick="redoQ()">重做本题</button>'
+      : '<button class="btn primary" onclick="nextQ()">' + (last ? '看结果' : '下一题') + '</button>') +
+    '</div>';
+}
+function showFb(ok, extra, rmode){
+  const q = run.qs[run.i];
+  if(!run.log[run.i]) run.log[run.i] = {ok:ok, extra:extra, r:rmode};
+  const fbx = Z('Run').querySelector('.fbwrap');
+  fbx.innerHTML = fbHtml(q, ok, extra, rmode) + (rmode ? selfJudge() : navRow(false));
+  qsel('Run .opt').forEach(b => b.classList.add('dim'));
+  enhance(fbx);
+  autoScroll(fbx);
+}
+function revealR(){
+  if(run.answered) return;
+  run.answered = true;
+  const b = Z('Run').querySelector('.revealbtn');
+  if(b){ b.disabled = true; b.textContent = '参考答案已展开'; }
+  showFb(true, '', true);
+}
+function selfJudge(){
+  return '<div class="navrow">' +
+    '<button class="btn" onclick="judgeR(0)">✗ 不会</button>' +
+    '<button class="btn primary" onclick="judgeR(1)">✓ 会做</button>' +
+    '</div>';
+}
+function judgeR(good){
+  const q = run.qs[run.i], id = idxOf(q);
+  if(run.log[run.i]) run.log[run.i].ok = !!good;
+  S.stats.total++;
+  if(good){ S.stats.right++; run.right++; delete S.wrong[id]; }
+  else { S.wrong[id] = (S.wrong[id]||0) + 1; }
+  save(); refreshHeader();
+  const fbx = Z('Run').querySelector('.fbwrap');
+  if(fbx) fbx.innerHTML = fbHtml(q, !!good, '', true) + navRow(false);
+  enhance(fbx || document.createElement('div'));
+  setTimeout(nextQ, 220);
+}
+function replayFb(lg, box){
+  const q = run.qs[run.i];
+  run.answered = true;
+  const fbx = box.querySelector('.fbwrap');
+  fbx.innerHTML = '<p class="muted" style="margin:2px 0 8px">这道题第 ' + (run.i+1) + ' 题，已经做过了，下面是当时的记录。</p>' +
+    fbHtml(q, lg.ok, lg.extra, lg.r) + navRow(true);
+  const inp = box.querySelector('.fillInput');
+  if(inp){ inp.disabled = true; inp.classList.add('diminput'); }
+  qsel('Run .opt').forEach(b => b.classList.add('dim'));
+  enhance(fbx);
+}
+function prevQ(){
+  if(run.i === 0) return;
+  run.i--; run.answered = false; renderQuestion(); scrollToQ();
+}
+function redoQ(){
+  delete run.log[run.i];
+  run.answered = false;
+  renderQuestion(); scrollToQ();
+}
+function autoScroll(fbx){
+  const fb = fbx.querySelector('.fb');
+  if(!fb) return;
+  const hh = document.querySelector('header').offsetHeight || 0;
+  const r = fb.getBoundingClientRect();
+  const limit = innerHeight - 62 - 10;       // 吸附按钮 + 底部导航
+  const deficit = r.bottom - limit;          // 需要让反馈底部露出多少
+  if(deficit > 0){
+    const alignTop = window.scrollY + r.top - hh - 8;   // 把反馈顶贴到标题栏下
+    const justEnough = window.scrollY + deficit;        // 刚好露出底部
+    const target = Math.max(0, Math.min(alignTop, justEnough));
+    window.scrollTo({top: target, behavior:'smooth'});
+  }
+}
+function scrollToQ(){
+  const box = Z('Run').querySelector('.qbox');
+  if(!box) return;
+  const hh = document.querySelector('header').offsetHeight || 0;
+  window.scrollTo({top: box.getBoundingClientRect().top + window.scrollY - hh - 6, behavior:'smooth'});
+}
+function answerText(q){
+  if(q.t==='r') return q.a;
+  if(q.t==='j') return q.a ? '正确 √' : '错误 ×';
+  if(q.t==='f') return q.a[0];
+  return q.o[q.a];
+}
+function formulaJump(fi){
+  go('formula');
+  const accs = document.querySelectorAll('#formulaList .acc');
+  accs.forEach((a, k) => a.classList.toggle('open', k === fi));
+  if(accs[fi]) setTimeout(() => accs[fi].scrollIntoView({block:'start', behavior:'smooth'}), 60);
+}
+function answerS(k, el){
+  if(run.answered) return;
+  run.answered = true;
+  const q = run.qs[run.i];
+  const ok = k === q.a;
+  el.classList.remove('dim'); el.classList.add(ok?'right':'wrong');
+  if(!ok){
+    qsel('Run .opt').forEach(b => { if(+b.dataset.k===q.a) b.classList.add('right'); });
+  }
+  markAnswer(ok);
+  showFb(ok);
+}
+function answerJ(v, el){
+  if(run.answered) return;
+  run.answered = true;
+  const q = run.qs[run.i];
+  const ok = (v === q.a);
+  el.classList.add(ok?'right':'wrong');
+  markAnswer(ok);
+  showFb(ok);
+}
+function norm(s){
+  let x = String(s)
+    .replace(/[\s\u00A0\u3000]+/g,'')
+    .replace(/[−–—]/g,'-').replace(/[×·]/g,'*')
+    .replace(/[（]/g,'(').replace(/[）]/g,')')
+    .replace(/[［【]/g,'(').replace(/[］】]/g,')').replace(/[\[]/g,'(').replace(/[\]]/g,')')
+    .replace(/[，、,]/g,'')                       // 逗号不参与判分：(-1,1) 与 (-1 1) 等价
+    .replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4')
+    .replace(/[﹣－]/g,'-')
+    .replace(/^(答案|答|原式|结果为)[:：=]?/,'')
+    .replace(/^[a-z]'?\(?[a-z0-9]*\)?[=:]/,'')     // x= / y= / f(x)= / f'(0)=
+    .toLowerCase();
+  // 区间写法 a<x<b → (a,b)；[a,b] 与 (a,b) 视为同一区间
+  const m = x.match(/^(-?[\d.]+)<x<(-?[\d.]+)$/);
+  if(m) x = '(' + m[1] + ',' + m[2] + ')';
+  return x.replace(/[，、,]/g,'');
+}
+function numEq(a, b){
+  const v = x => { const t = norm(x);
+    const m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    if(m) return (+m[1]) / (+m[2]);
+    if(/^-?\d+(?:\.\d+)?$/.test(t)) return +t;
+    return null; };
+  const p = v(a), q = v(b);
+  return p !== null && q !== null && Math.abs(p - q) < 1e-6;
+}
+function submitFill(){
+  if(run.answered) return;
+  const q = run.qs[run.i];
+  const inp = Z('Run').querySelector('.fillInput');
+  const v = inp ? inp.value : '';
+  if(!v.trim()){ return; }
+  const nv = norm(v);
+  const ok = q.a.some(a => norm(a) === nv || numEq(a, v));
+  run.answered = true;
+  markAnswer(ok);
+  showFb(ok, ok ? '' : '（你的答案是 ' + v + '）');
+}
+function skipQ(){
+  if(run.answered) return;
+  run.answered = true;
+  markAnswer(false);
+  showFb(false, '（没做，按错题记一次）');
+}
+function nextQ(){
+  run.answered = false;
+  run.i++;
+  if(run.i >= run.qs.length){ endQuiz(); return; }
+  renderQuestion();
+  scrollToQ();
+}
+function endQuiz(early){
+  const total = early ? run.i + (run.answered?1:0) : run.qs.length;
+  const pct = total ? Math.round(run.right/total*100) : 0;
+  Z('Run').style.display='none';
+  Z('End').style.display='block';
+  let tip = '正确率 ' + pct + '%。';
+  if(pct>=85) tip += '这个状态可以去考试了，早点睡。';
+  else if(pct>=70) tip += '基本盘稳了，把错题解析再看一遍。';
+  else if(pct>=50) tip += '公式还没记住，回去把公式表前两节背一遍再来。';
+  else tip += '先别刷题了，回去背等价无穷小和导数表，背完再刷。';
+  Z('End').innerHTML =
+    '<div class="qbox"><h2>本轮结束</h2>' +
+    '<div class="stat" style="margin:12px 0"><div><b>' + run.right + '</b><span>答对</span></div>' +
+    '<div><b>' + total + '</b><span>总题数</span></div>' +
+    '<div><b>' + pct + '%</b><span>正确率</span></div></div>' +
+    '<p class="muted">' + tip + '</p>' +
+    '<button class="btn primary wide" onclick="restart()">再来一轮</button>' +
+    '<button class="btn wide" style="margin-top:8px" onclick="backSetup()">回到设置</button>' +
+    '</div>';
+  refreshHeader();
+}
+function backSetup(){
+  Z('End').style.display='none';
+  Z('Setup').style.display='block';
+  if(zone==='fq') renderFqSetup(); else renderQuizSetup();
+}
+function restart(){ if(zone==='fq') startFq(); else startQuiz(); }
+
+/* ---------- 计算题 ---------- */
+function renderCalc(){
+  document.getElementById('calcList').innerHTML = CALCS.map((c,i) => {
+    const steps = c.steps.map(s => '<div><div class="mono">' + s + '</div></div>').join('');
+    return '<div class="acc" onclick="if(event.target.closest(\'.noacc\')===null)this.classList.toggle(\'open\')">' +
+      '<div class="hd"><span><span class="n">' + (i+1) + '</span><span class="chip">' + c.tag + '</span></span><span class="arw">▶</span></div>' +
+      '<div class="bd"><div class="qtext mono">' + c.q + '</div>' +
+      '<div class="steps">' + steps + '</div>' +
+      '<div class="ans">答案：<b class="mono">' + c.ans + '</b></div></div></div>';
+  }).join('');
+  enhance(document.getElementById('calcList'));
+}
+
+/* ---------- 打卡 ---------- */
+function renderCheck(){
+  let total = 0, done = 0;
+  const html = CHECKS.map((sec, gi) => {
+    const items = sec.items.map((t, ii) => {
+      const id = gi + '-' + ii;
+      const isd = !!S.checks[id];
+      total++; if(isd) done++;
+      return '<div class="ck' + (isd?' done':'') + '" onclick="toggleCk(\'' + id + '\')">' +
+        '<div class="box">' + (isd?'✓':'') + '</div><div class="txt">' + t + '</div></div>';
+    }).join('');
+    return '<div class="card"><h2>' + sec.g + '</h2>' + items + '</div>';
+  }).join('');
+  document.getElementById('checkList').innerHTML = html;
+  document.getElementById('ckBar').style.width = (total? Math.round(done/total*100):0) + '%';
+  document.getElementById('ckText').textContent = done + ' / ' + total + ' 已完成';
+  window.__ck = {total, done};
+}
+function toggleCk(id){
+  S.checks[id] = !S.checks[id];
+  save(); renderCheck();
+}
+function resetAll(){
+  if(!confirm('清空所有刷题记录、错题本和打卡进度？')) return;
+  S = defState(); save(); refreshHeader(); renderCheck(); renderQuizSetup();
+}
+
+/* ---------- 启动 ---------- */
+renderTabs();
+refreshHeader();
+document.getElementById('v-home').classList.add('on');
+</script>
+</body>
+</html>
